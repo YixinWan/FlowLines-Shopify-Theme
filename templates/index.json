@@ -59,7 +59,7 @@
             "open_in_new_tab": false,
             "placeholder": "",
             "padding-block-start": 0,
-            "padding-block-end": 16,
+            "padding-block-end": 20,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
@@ -68,7 +68,7 @@
               "type": "text",
               "name": "t:names.header",
               "settings": {
-                "text": "<h3><br/>Created by our first testers<br/><br/></h3>",
+                "text": "<h3>Created by our first testers</h3>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -801,15 +801,15 @@
       "settings": {
         "auto_scroll": true,
         "continuous_speed": 50,
-        "columns": 3,
+        "columns": 4,
         "mobile_columns": "1",
         "section_width": "full-width",
-        "columns_gap": 12,
+        "columns_gap": 14,
         "background_color": "#ffffff",
         "icons_style": "chevron",
         "icons_shape": "circle",
-        "padding-block-start": 36,
-        "padding-block-end": 64
+        "padding-block-start": 24,
+        "padding-block-end": 44
       }
     },
     "17830645551c9338ce": {
