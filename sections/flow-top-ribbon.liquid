@@ -20,7 +20,7 @@
 </div>
 <style>
 .fl-top-ribbon{background:#514b46;color:#fff;width:100%;font-family:inherit;border-bottom:1px solid rgba(255,255,255,.12)}
-.fl-top-ribbon__inner{max-width:1480px;margin:auto;min-height:32px;padding:0 42px;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:16px}
+.fl-top-ribbon__inner{max-width:1480px;margin:auto;min-height:32px;padding:0 20px;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:16px}
 .fl-top-ribbon__socials{display:flex;align-items:center;gap:18px;min-height:32px}
 .fl-top-ribbon__socials a,.fl-top-ribbon__inactive{width:18px;height:24px;display:inline-flex;align-items:center;justify-content:center;color:#fff;opacity:.88;transition:opacity .2s ease,transform .2s ease}
 .fl-top-ribbon__socials a:hover{opacity:1;transform:translateY(-1px)}
@@ -34,7 +34,7 @@
 #header-component[transparent][data-sticky-state="active"] .header__row{--color-foreground:#17232c;--color-foreground-rgb:23,35,44;--color-border:#17232c;--color-border-rgb:23,35,44;--color-account-icon:#17232c}
 #header-component[transparent][data-sticky-state="active"]{--header-logo-display:block;--header-logo-inverse-display:none}
 #header-component[transparent][data-sticky-state="active"] .flow-header-nav a{color:#17232c}
-@media(max-width:749px){.fl-top-ribbon__inner{min-height:32px;padding:0 15px;grid-template-columns:1fr auto 1fr;gap:7px}.fl-top-ribbon__socials{gap:9px}.fl-top-ribbon__socials a,.fl-top-ribbon__inactive{width:15px}.fl-top-ribbon__socials svg{width:12px;height:12px}.fl-top-ribbon__message{font-size:10px;letter-spacing:0}#header-group > .header-section:has(> #header-component[sticky="always"]){top:32px}}
+@media(max-width:749px){.fl-top-ribbon__inner{min-height:32px;padding:0 10px;grid-template-columns:1fr auto 1fr;gap:7px}.fl-top-ribbon__socials{gap:9px}.fl-top-ribbon__socials a,.fl-top-ribbon__inactive{width:15px}.fl-top-ribbon__socials svg{width:12px;height:12px}.fl-top-ribbon__message{font-size:10px;letter-spacing:0}#header-group > .header-section:has(> #header-component[sticky="always"]){top:32px}}
 </style>
 {% schema %}
 {"name":"Flowlines top ribbon","settings":[{"type":"text","id":"message","label":"Center message","default":"Welcome to Flowlines"},{"type":"url","id":"facebook_url","label":"Facebook profile URL"},{"type":"url","id":"instagram_url","label":"Instagram profile URL"},{"type":"url","id":"youtube_url","label":"YouTube channel URL"}],"presets":[{"name":"Flowlines top ribbon"}],"enabled_on":{"groups":["header"]}}
