@@ -112,6 +112,19 @@ assign fg = section.settings[fk]
 .fl-breakout__paper-pop img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%;clip-path:polygon(23% 18%,85% 28%,77% 69%,13% 54%);transform:scale(1.12)}
 .fl-breakout__item--5:hover .fl-breakout__paper-pop{transform:translateY(-20px) rotate(1deg) scale(1.1)}
 @media(max-width:720px){.fl-breakout__paper-pop{top:-55px;left:-17%;width:134%;height:calc(100% + 105px)}.fl-breakout__item--5 .fl-breakout__photo{inset:76px 34px 22px}}
+
+/* Refined tote and paper: clean floating compositions without polygon artifacts. */
+.fl-breakout__item--1 .fl-breakout__backplate{inset:105px 16px 45px;background:#ece7e2!important;opacity:1;border-radius:38px;transform:rotate(-7deg)}
+.fl-breakout__item--1 .fl-breakout__photo{inset:122px 42px 48px;border-radius:34px;transform:rotate(4deg);opacity:.65}
+.fl-breakout__item--1 .fl-breakout__cutout{top:-160px;bottom:-95px;left:-22%;width:144%;filter:drop-shadow(0 24px 17px #342c2b30)}
+.fl-breakout__item--1:hover .fl-breakout__cutout{transform:translateY(-25px) scale(1.11) rotate(-2deg)}
+.fl-breakout__item--5 .fl-breakout__paper-pop{display:none}
+.fl-breakout__item--5 .fl-breakout__backplate{inset:50px 25px 22px;background:#e9ece8!important;opacity:1;transform:rotate(8deg);border-radius:28px}
+.fl-breakout__item--5 .fl-breakout__photo{inset:-55px 9px 25px;opacity:1;filter:none;border:9px solid #fff;transform:rotate(-7deg);border-radius:16px;box-shadow:0 24px 40px #30282030}
+.fl-breakout__item--5 .fl-breakout__photo img{opacity:1;object-position:50% 30%;filter:none;transform:scale(1.2);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.fl-breakout__item--5:hover .fl-breakout__photo{transform:rotate(-3deg) translateY(-13px) scale(1.05)}
+.fl-breakout__item--5:hover .fl-breakout__photo img{transform:scale(1.27)}
+@media(max-width:720px){.fl-breakout__item--1 .fl-breakout__cutout{top:-105px;bottom:-58px;left:-20%;width:140%}.fl-breakout__item--5 .fl-breakout__photo{inset:-35px 13px 22px;border-width:6px}}
 </style>
 <script>
 (function(){
