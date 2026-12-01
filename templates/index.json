@@ -1110,10 +1110,22 @@
     "flow_faq_compact": {
       "type": "flow-faq-compact",
       "settings": {}
+    },
+    "flow_breakout_gallery": {
+      "type": "flow-artwork-breakout",
+      "settings": {
+        "image_1": "shopify://shop_images/flowlines-canvas-tote-graphic.png",
+        "overlay_1": "shopify://shop_images/flowlines-artwork-yellow-flowers.png",
+        "image_2": "shopify://shop_images/flowlines-phone-case-graphic.png",
+        "overlay_2": "shopify://shop_images/flowlines-artwork-colorful-friends.png",
+        "image_3": "shopify://shop_images/flowlines-ceramic-plate-graphic.png",
+        "overlay_3": "shopify://shop_images/flowlines-artwork-red-apple.png"
+      }
     }
   },
   "order": [
     "flow_hero_slider",
+    "flow_breakout_gallery",
     "flow_email_signup",
     "flow_creation_pains",
     "flow_starter_cards",

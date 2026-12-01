@@ -1,0 +1,115 @@
+<section class="fl-breakout" id="flowlines-featured-art" aria-labelledby="fl-breakout-title-{{ section.id }}">
+  <div class="fl-breakout__inner">
+    <div class="fl-breakout__intro">
+      <div>
+        <span class="fl-breakout__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        <h2 id="fl-breakout-title-{{ section.id }}">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      </div>
+      <div class="fl-breakout__aside">
+        <p>{{ section.settings.description | escape }}</p>
+        <a href="{{ section.settings.cta_link | default: '/#flowlines-community' }}">{{ section.settings.cta_label | escape }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="fl-breakout__gallery" role="list" aria-label="Featured creative projects">
+      {% for i in (1..3) %}
+        {% liquid
+          assign image_key = 'image_' | append: i
+          assign overlay_key = 'overlay_' | append: i
+          assign title_key = 'title_' | append: i
+          assign caption_key = 'caption_' | append: i
+          assign image = section.settings[image_key]
+          assign overlay = section.settings[overlay_key]
+        %}
+        <article class="fl-breakout__item fl-breakout__item--{{ i }}" role="listitem">
+          <div class="fl-breakout__stage">
+            <div class="fl-breakout__backplate" aria-hidden="true"></div>
+            <div class="fl-breakout__photo">
+              {% if image != blank %}
+                {{ image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '400,600,800,1100', sizes: '(max-width: 720px) 83vw, 32vw', alt: section.settings[title_key] }}
+              {% else %}
+                {{ 'image' | placeholder_svg_tag: 'fl-breakout__placeholder' }}
+              {% endif %}
+            </div>
+            {% if overlay != blank %}
+              <div class="fl-breakout__floating-art">
+                {{ overlay | image_url: width: 400 | image_tag: loading: 'lazy', widths: '160,240,400', sizes: '170px', alt: '' }}
+              </div>
+            {% endif %}
+            <span class="fl-breakout__spark fl-breakout__spark--one" aria-hidden="true">✳</span>
+            <span class="fl-breakout__spark fl-breakout__spark--two" aria-hidden="true">✳</span>
+          </div>
+          <div class="fl-breakout__caption">
+            <h3>{{ section.settings[title_key] | escape }}</h3>
+            <p>{{ section.settings[caption_key] | escape }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <p class="fl-breakout__note">{{ section.settings.note | escape }}</p>
+  </div>
+</section>
+<style>
+.fl-breakout{background:#fffcf7;color:#302b28;padding:clamp(68px,8vw,124px) 0 88px;overflow:hidden}
+.fl-breakout__inner{max-width:1480px;padding:0 clamp(22px,3.8vw,58px);margin:0 auto}
+.fl-breakout__intro{display:flex;justify-content:space-between;align-items:flex-end;gap:56px;margin-bottom:84px}
+.fl-breakout__eyebrow{display:block;color:#9d7466;font-size:12px;letter-spacing:.21em;font-weight:750;margin-bottom:22px}
+.fl-breakout h2{font-family:var(--font-heading--family,inherit);font-size:clamp(44px,5.8vw,88px);font-weight:650;line-height:1.02;letter-spacing:-.055em;margin:0;max-width:850px}
+.fl-breakout__aside{max-width:275px;flex:0 0 25%;padding-bottom:9px}
+.fl-breakout__aside p{font-size:17px;line-height:1.55;color:#716a64;margin:0 0 20px}
+.fl-breakout__aside a{font-size:14px;font-weight:700;color:#302b28;text-decoration:none;border-bottom:1px solid #9d8b80;padding-bottom:5px}
+.fl-breakout__aside a:focus-visible{outline:2px solid #514b46;outline-offset:4px}
+.fl-breakout__gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(25px,3.3vw,56px);align-items:start}
+.fl-breakout__item{min-width:0}
+.fl-breakout__item--2{margin-top:46px}
+.fl-breakout__item--3{margin-top:17px}
+.fl-breakout__stage{height:clamp(330px,35vw,495px);position:relative;isolation:isolate}
+.fl-breakout__backplate{position:absolute;inset:40px 10px 32px;border-radius:34px;background:#ebe7df;transform:rotate(-3deg);z-index:-1}
+.fl-breakout__item--2 .fl-breakout__backplate{background:#e9e5e2;transform:rotate(3deg)}
+.fl-breakout__item--3 .fl-breakout__backplate{background:#e1e8e5;transform:rotate(-2deg)}
+.fl-breakout__photo{position:absolute;inset:8px 22px 24px 18px;border-radius:28px;overflow:hidden;box-shadow:0 19px 50px rgba(67,55,43,.12);transform:rotate(-2deg);transition:transform .45s cubic-bezier(.2,.75,.2,1)}
+.fl-breakout__item--2 .fl-breakout__photo{top:0;right:12px;bottom:26px;left:12px;transform:rotate(2deg)}
+.fl-breakout__item--3 .fl-breakout__photo{top:12px;right:18px;left:18px;transform:rotate(-1deg)}
+.fl-breakout__photo img,.fl-breakout__placeholder{width:100%;height:100%;object-fit:cover;display:block}
+.fl-breakout__floating-art{position:absolute;right:-8%;bottom:-11%;width:43%;aspect-ratio:1;z-index:3;background:#fff;padding:8px;border-radius:10px;box-shadow:0 15px 34px rgba(59,49,40,.22);transform:rotate(13deg);transition:transform .45s cubic-bezier(.2,.75,.2,1)}
+.fl-breakout__floating-art img{width:100%;height:100%;object-fit:cover;border-radius:5px;display:block}
+.fl-breakout__item--2 .fl-breakout__floating-art{left:-7%;right:auto;bottom:-9%;transform:rotate(-12deg)}
+.fl-breakout__item--3 .fl-breakout__floating-art{right:-5%;bottom:-7%;transform:rotate(9deg)}
+.fl-breakout__spark{position:absolute;color:#b58e7c;z-index:4;line-height:1;font-size:42px}
+.fl-breakout__spark--one{right:-3%;top:-7%;transform:rotate(18deg)}
+.fl-breakout__spark--two{left:-5%;bottom:8%;font-size:23px;color:#b5bfb8}
+.fl-breakout__item:hover .fl-breakout__photo{transform:rotate(0) translateY(-7px)}
+.fl-breakout__item:hover .fl-breakout__floating-art{transform:rotate(4deg) translateY(-8px)}
+.fl-breakout__caption{margin-top:84px;position:relative;z-index:2}
+.fl-breakout__caption h3{font-size:23px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}
+.fl-breakout__caption p{font-size:15px;color:#7a716a;line-height:1.5;margin:0}
+.fl-breakout__note{margin:68px 0 0;text-align:center;font-size:12px;color:#9a938c}
+@media(max-width:900px){.fl-breakout__intro{margin-bottom:64px}.fl-breakout h2{font-size:clamp(42px,6vw,70px)}.fl-breakout__gallery{gap:16px}.fl-breakout__stage{height:300px}.fl-breakout__photo{inset:8px 8px 20px}.fl-breakout__caption h3{font-size:20px}}
+@media(max-width:720px){.fl-breakout{padding:64px 0 62px}.fl-breakout__inner{padding:0 18px}.fl-breakout__intro{display:block;margin-bottom:44px}.fl-breakout h2{font-size:clamp(41px,11vw,57px)}.fl-breakout__aside{max-width:340px;padding:0;margin-top:21px}.fl-breakout__aside p{font-size:15px;margin-bottom:14px}.fl-breakout__gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:24px;padding:12px 28px 35px 5px;margin-right:-18px;scrollbar-width:thin}.fl-breakout__item{flex:0 0 min(79vw,340px);scroll-snap-align:start;margin-top:0}.fl-breakout__stage{height:min(92vw,390px)}.fl-breakout__floating-art{right:-4%;width:40%}.fl-breakout__caption{margin-top:60px}.fl-breakout__note{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.fl-breakout__photo,.fl-breakout__floating-art{transition:none}.fl-breakout__gallery{scroll-behavior:auto}}
+</style>
+{% schema %}
+{
+  "name":"Breakout gallery",
+  "settings":[
+    {"type":"text","id":"eyebrow","label":"Small heading","default":"MADE BY IMAGINATION"},
+    {"type":"textarea","id":"heading","label":"Main heading","default":"Your ideas.\nOut of the frame."},
+    {"type":"textarea","id":"description","label":"Description","default":"A little inspiration becomes something you can hold, share, and call your own."},
+    {"type":"text","id":"cta_label","label":"Link label","default":"Explore the creations"},
+    {"type":"url","id":"cta_link","label":"Link destination"},
+    {"type":"text","id":"note","label":"Small note","default":"Creative inspiration and artwork examples."},
+    {"type":"image_picker","id":"image_1","label":"Card 1 main photo"},
+    {"type":"image_picker","id":"overlay_1","label":"Card 1 overlapping artwork"},
+    {"type":"text","id":"title_1","label":"Card 1 title","default":"Canvas stories"},
+    {"type":"text","id":"caption_1","label":"Card 1 caption","default":"A blank tote, a new beginning."},
+    {"type":"image_picker","id":"image_2","label":"Card 2 main photo"},
+    {"type":"image_picker","id":"overlay_2","label":"Card 2 overlapping artwork"},
+    {"type":"text","id":"title_2","label":"Card 2 title","default":"Everyday art"},
+    {"type":"text","id":"caption_2","label":"Card 2 caption","default":"Make something personal."},
+    {"type":"image_picker","id":"image_3","label":"Card 3 main photo"},
+    {"type":"image_picker","id":"overlay_3","label":"Card 3 overlapping artwork"},
+    {"type":"text","id":"title_3","label":"Card 3 title","default":"A colorful moment"},
+    {"type":"text","id":"caption_3","label":"Card 3 caption","default":"Small details, big joy."}
+  ],
+  "presets":[{"name":"Breakout gallery"}]
+}
+{% endschema %}
