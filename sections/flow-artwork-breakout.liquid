@@ -12,6 +12,7 @@ assign fg = section.settings[fk]
 %}
 <article class="fl-breakout__item fl-breakout__item--{{ i }}{% if fg == blank %} fl-breakout__item--plain{% endif %}" role="listitem">
 <div class="fl-breakout__stage"><div class="fl-breakout__backplate"></div><div class="fl-breakout__photo">{% if img != blank %}{{ img | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400,600,800,1000', sizes: '(max-width: 720px) 78vw, 32vw', alt: section.settings[tk] }}{% endif %}</div>
+{% if i == 4 and img != blank %}<div class="fl-breakout__denim-detail" aria-hidden="true">{{ img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350,500,700', sizes: '240px', alt: '' }}</div><div class="fl-breakout__denim-stamp" aria-hidden="true"><span>ONE OF<br>ONE</span><small>HAND PAINTED</small></div>{% endif %}
 {% if fg != blank %}<div class="fl-breakout__cutout">{{ fg | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 720px) 87vw, 38vw', alt: '' }}</div>{% endif %}</div>
 <div class="fl-breakout__caption"><h3>{{ section.settings[tk] | escape }}</h3><p>{{ section.settings[ck] | escape }}</p></div></article>
 {% endfor %}</div>
@@ -88,6 +89,19 @@ assign fg = section.settings[fk]
 .fl-breakout__caption{position:relative}
 @media(max-width:720px){.fl-breakout__gallery{padding-top:122px;padding-bottom:143px;margin-top:-20px;margin-bottom:-76px}.fl-breakout__item:nth-child(6n+1){--rise:-20px}.fl-breakout__item:nth-child(6n+2){--rise:40px}.fl-breakout__item:nth-child(6n+3){--rise:-17px}.fl-breakout__item:nth-child(6n+4){--rise:50px}.fl-breakout__item:nth-child(6n+5){--rise:-25px}.fl-breakout__item:nth-child(6n+6){--rise:36px}}
 @media(prefers-reduced-motion:reduce){.fl-breakout__item{transition:none}}
+
+/* Denim card: two-scale editorial collage, showcasing the artwork itself. */
+.fl-breakout__item--4 .fl-breakout__stage{isolation:isolate}
+.fl-breakout__item--4 .fl-breakout__backplate{inset:44px 16px 18px;background:#dfe9e8!important;transform:rotate(-8deg);border-radius:20px;opacity:1}
+.fl-breakout__item--4 .fl-breakout__photo{inset:40px 46px 25px 16px;transform:rotate(5deg);border:10px solid #fff;border-radius:12px;box-shadow:0 18px 35px #273f4140;overflow:hidden}
+.fl-breakout__item--4 .fl-breakout__photo img{object-position:50% 49%;transform:scale(1.11);transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.fl-breakout__denim-detail{position:absolute;z-index:4;right:-24px;bottom:-53px;width:49%;aspect-ratio:1;border:9px solid #fff;border-radius:50%;overflow:hidden;box-shadow:0 18px 42px #26394043;transform:rotate(-13deg);transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.fl-breakout__denim-detail img{width:100%;height:100%;display:block;object-fit:cover;object-position:80% 48%;transform:scale(2.2);filter:saturate(1.08)}
+.fl-breakout__denim-stamp{position:absolute;z-index:5;top:0;left:-21px;width:105px;height:105px;border-radius:50%;background:#dbe9a7;color:#344c39;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;transform:rotate(-16deg);box-shadow:0 7px 22px #293e2425}
+.fl-breakout__denim-stamp span{font-weight:800;font-size:23px;line-height:.92;letter-spacing:-.065em}.fl-breakout__denim-stamp small{font-size:8px;font-weight:700;letter-spacing:.11em}
+.fl-breakout__item--4:hover .fl-breakout__photo img{transform:scale(1.2)}
+.fl-breakout__item--4:hover .fl-breakout__denim-detail{transform:translate(5px,-18px) rotate(3deg) scale(1.13)}
+@media(max-width:720px){.fl-breakout__denim-detail{right:-4px;bottom:-26px;width:47%;border-width:6px}.fl-breakout__denim-stamp{left:0;width:76px;height:76px}.fl-breakout__denim-stamp span{font-size:18px}.fl-breakout__denim-stamp small{font-size:6px}.fl-breakout__item--4 .fl-breakout__photo{border-width:7px}}
 </style>
 <script>
 (function(){
