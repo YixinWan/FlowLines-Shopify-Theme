@@ -14,7 +14,7 @@ assign fg = section.settings[fk]
 <div class="fl-breakout__stage"><div class="fl-breakout__backplate"></div><div class="fl-breakout__photo">{% if img != blank %}{{ img | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400,600,800,1000', sizes: '(max-width: 720px) 78vw, 32vw', alt: section.settings[tk] }}{% endif %}</div>
 {% if i == 5 and img != blank %}<div class="fl-breakout__paper-pop" aria-hidden="true">{{ img | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450,700,900', sizes: '(max-width: 720px) 85vw, 40vw', alt: '' }}</div>{% endif %}
 {% if i == 4 and img != blank %}<div class="fl-breakout__denim-detail" aria-hidden="true">{{ img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350,500,700', sizes: '240px', alt: '' }}</div><div class="fl-breakout__denim-stamp" aria-hidden="true"><span>ONE OF<br>ONE</span><small>HAND PAINTED</small></div>{% endif %}
-{% if fg != blank %}<div class="fl-breakout__cutout">{{ fg | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 720px) 87vw, 38vw', alt: '' }}</div>{% endif %}</div>
+{% if i == 1 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-canvas-tote-cutout-v2.png?v=1796113043" loading="lazy" alt=""></div>{% elsif i == 5 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-paper-artwork-cutout.png?v=1796113053" loading="lazy" alt=""></div>{% elsif fg != blank %}<div class="fl-breakout__cutout">{{ fg | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 720px) 87vw, 38vw', alt: '' }}</div>{% endif %}</div>
 <div class="fl-breakout__caption"><h3>{{ section.settings[tk] | escape }}</h3><p>{{ section.settings[ck] | escape }}</p></div></article>
 {% endfor %}</div>
 <p class="fl-breakout__note">{{ section.settings.note | escape }}</p></div></section>
@@ -125,6 +125,17 @@ assign fg = section.settings[fk]
 .fl-breakout__item--5:hover .fl-breakout__photo{transform:rotate(-3deg) translateY(-13px) scale(1.05)}
 .fl-breakout__item--5:hover .fl-breakout__photo img{transform:scale(1.27)}
 @media(max-width:720px){.fl-breakout__item--1 .fl-breakout__cutout{top:-105px;bottom:-58px;left:-20%;width:140%}.fl-breakout__item--5 .fl-breakout__photo{inset:-35px 13px 22px;border-width:6px}}
+
+/* Genuine transparent foreground layers over quiet photo frames. */
+.fl-breakout__item--1 .fl-breakout__cutout--new{top:-123px;bottom:-93px;left:-12%;width:124%;filter:drop-shadow(0 23px 16px #382a2935)}
+.fl-breakout__item--5 .fl-breakout__paper-pop{display:none!important}
+.fl-breakout__item--5 .fl-breakout__photo{inset:105px 35px 48px;transform:rotate(4deg);border:0;border-radius:30px;opacity:.43;box-shadow:0 16px 30px #30282019}
+.fl-breakout__item--5 .fl-breakout__photo img{transform:none;object-fit:cover;object-position:center;opacity:.55;filter:saturate(.55)}
+.fl-breakout__item--5 .fl-breakout__backplate{inset:105px 16px 44px;background:#e9eae5!important;transform:rotate(-5deg);border-radius:32px}
+.fl-breakout__item--5 .fl-breakout__cutout--new{top:-135px;bottom:-90px;left:-23%;width:146%;filter:drop-shadow(0 23px 17px #312c2a35);transform:rotate(3deg)}
+.fl-breakout__item--5:hover .fl-breakout__cutout--new{transform:translateY(-18px) rotate(0deg) scale(1.13)}
+.fl-breakout__item--5:hover .fl-breakout__photo,.fl-breakout__item--5:hover .fl-breakout__photo img{transform:none}
+@media(max-width:720px){.fl-breakout__item--1 .fl-breakout__cutout--new{top:-92px;bottom:-60px;left:-10%;width:120%}.fl-breakout__item--5 .fl-breakout__cutout--new{top:-105px;bottom:-70px;left:-19%;width:140%}}
 </style>
 <script>
 (function(){
