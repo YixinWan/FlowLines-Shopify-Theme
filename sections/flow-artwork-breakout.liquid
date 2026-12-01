@@ -15,7 +15,7 @@ assign fg = section.settings[fk]
 {% if fg != blank %}<div class="fl-breakout__cutout">{{ fg | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 720px) 87vw, 38vw', alt: '' }}</div>{% endif %}</div>
 <div class="fl-breakout__caption"><h3>{{ section.settings[tk] | escape }}</h3><p>{{ section.settings[ck] | escape }}</p></div></article>
 {% endfor %}</div>
-<div class="fl-breakout__controls"><button type="button" class="fl-breakout__prev" aria-label="Previous artwork">←</button><span class="fl-breakout__progress">01 / 06</span><button type="button" class="fl-breakout__next" aria-label="Next artwork">→</button></div><p class="fl-breakout__note">{{ section.settings.note | escape }}</p></div></section>
+<p class="fl-breakout__note">{{ section.settings.note | escape }}</p></div></section>
 <style>
 .fl-breakout{background:#fffcf7;color:#302b28;padding:90px 0 72px;overflow:hidden}.fl-breakout__inner{max-width:1480px;margin:auto;padding:0 clamp(20px,4vw,58px)}
 .fl-breakout__intro{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:20px}.fl-breakout__intro small{font-size:12px;font-weight:700;letter-spacing:.2em;color:#987363}
@@ -31,8 +31,76 @@ assign fg = section.settings[fk]
 .fl-breakout__caption{margin-top:80px}.fl-breakout__item--plain .fl-breakout__caption{margin-top:45px}.fl-breakout__caption h3{font-size:23px;margin:0 0 8px}.fl-breakout__caption p{font-size:15px;color:#766d66;margin:0}
 .fl-breakout__controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:32px}.fl-breakout__controls button{width:46px;height:46px;border:1px solid #bfb2a6;border-radius:50%;background:white;color:#302b28;font-size:23px;cursor:pointer}.fl-breakout__controls button:hover{transform:scale(1.1);background:#f2ece5}.fl-breakout__controls button:focus-visible{outline:3px solid #302b28;outline-offset:3px}.fl-breakout__progress{font-size:12px;letter-spacing:.13em;color:#706760}.fl-breakout__note{text-align:center;font-size:12px;color:#918a84;margin:26px 0 0}
 @media(max-width:900px){.fl-breakout__item{flex-basis:calc((100% - 30px)/2)}}@media(max-width:720px){.fl-breakout{padding:65px 0}.fl-breakout__inner{padding:0 18px}.fl-breakout__intro{display:block}.fl-breakout__intro p{font-size:15px}.fl-breakout h2{font-size:clamp(40px,11vw,58px)}.fl-breakout__gallery{gap:23px;padding:88px 25px 68px 6px;margin:0 -18px -33px 0}.fl-breakout__item{flex:0 0 min(78vw,335px)}.fl-breakout__stage{height:min(92vw,365px)}.fl-breakout__item--1 .fl-breakout__cutout{top:-78px;bottom:-42px}.fl-breakout__item--2 .fl-breakout__cutout{top:-66px;bottom:-40px}.fl-breakout__item--3 .fl-breakout__cutout{top:-38px;bottom:-42px}}@media(prefers-reduced-motion:reduce){.fl-breakout__gallery{scroll-behavior:auto}.fl-breakout__cutout{transition:none}}
+
+/* Instagram-style continuous artwork strip — no controls or pagination. */
+.fl-breakout{background:#fff;color:#51241b;padding:110px 0 96px}
+.fl-breakout__inner{max-width:none;padding:0}
+.fl-breakout__intro{max-width:1440px;padding:0 clamp(22px,4vw,65px);margin:0 auto 96px;align-items:end}
+.fl-breakout__intro small{color:#8d594b;font-weight:500;letter-spacing:.13em}
+.fl-breakout h2{color:#542318;font-weight:500;letter-spacing:-.055em;font-size:clamp(52px,6.3vw,94px)}
+.fl-breakout__intro p{color:#713d32;font-size:20px;max-width:310px;font-weight:400}
+.fl-breakout__gallery{gap:clamp(30px,4.5vw,76px);margin:0;padding:100px 20px 78px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none!important;scroll-behavior:auto!important}
+.fl-breakout__item{flex:0 0 clamp(320px,36vw,560px)}
+.fl-breakout__stage{height:clamp(380px,35vw,520px)}
+.fl-breakout__backplate{background:transparent!important;box-shadow:none}
+.fl-breakout__photo{inset:98px 28px 24px;border-radius:30px;box-shadow:none}
+.fl-breakout__photo img{opacity:.87;filter:none}
+.fl-breakout__item--2 .fl-breakout__cutout{top:-80px;bottom:-36px;left:-3%;width:106%}
+.fl-breakout__item--3 .fl-breakout__cutout{top:-62px;bottom:-34px;left:-8%;width:116%}
+.fl-breakout__item--plain .fl-breakout__photo{inset:22px 16px 16px}
+.fl-breakout__item--plain .fl-breakout__photo img{opacity:1}
+.fl-breakout__caption{margin-top:85px;padding:0 18px}
+.fl-breakout__item--plain .fl-breakout__caption{margin-top:40px}
+.fl-breakout__caption h3{font-size:18px;font-weight:600;letter-spacing:-.02em;color:#542318}
+.fl-breakout__caption p{font-size:13px;color:#8e756e}
+.fl-breakout__note{margin:5px 0 0;color:#947c75}
+@media(max-width:720px){
+.fl-breakout{padding:72px 0}
+.fl-breakout__intro{padding:0 20px;margin-bottom:40px}
+.fl-breakout h2{font-size:clamp(45px,11vw,62px)}
+.fl-breakout__intro p{font-size:16px}
+.fl-breakout__gallery{gap:27px;padding:79px 14px 45px}
+.fl-breakout__item{flex:0 0 80vw}
+.fl-breakout__stage{height:90vw}
+.fl-breakout__caption,.fl-breakout__item--plain .fl-breakout__caption{margin-top:30px}
+}
+@media(prefers-reduced-motion:reduce){.fl-breakout__gallery{scroll-behavior:auto!important}}
 </style>
-<script>(function(){const root=document.getElementById('flowlines-featured-art');if(!root||root.dataset.ready)return;root.dataset.ready='1';const rail=root.querySelector('.fl-breakout__gallery'),cards=[...rail.querySelectorAll('.fl-breakout__item')],label=root.querySelector('.fl-breakout__progress'),reduce=matchMedia('(prefers-reduced-motion: reduce)');let index=0,paused=false;function go(n){index=(n+cards.length)%cards.length;rail.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:reduce.matches?'instant':'smooth'});label.textContent=String(index+1).padStart(2,'0')+' / 06'}root.querySelector('.fl-breakout__prev').addEventListener('click',()=>go(index-1));root.querySelector('.fl-breakout__next').addEventListener('click',()=>go(index+1));rail.addEventListener('pointerenter',()=>paused=true);rail.addEventListener('pointerleave',()=>paused=false);root.addEventListener('focusin',()=>paused=true);root.addEventListener('focusout',()=>paused=false);const timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);return}if(!paused&&!reduce.matches&&!document.hidden)go(index+1)},4200)})();</script>
+<script>
+(function(){
+  const root=document.getElementById('flowlines-featured-art');
+  if(!root || root.dataset.marqueeReady) return;
+  root.dataset.marqueeReady='1';
+  const rail=root.querySelector('.fl-breakout__gallery');
+  const original=[...rail.children];
+  if(!original.length) return;
+  for(const item of original){
+    const clone=item.cloneNode(true);
+    clone.setAttribute('aria-hidden','true');
+    clone.removeAttribute('role');
+    rail.appendChild(clone);
+  }
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=false,last=0,raf=0,resumeTimer;
+  const limit=()=>rail.children[original.length].offsetLeft-rail.children[0].offsetLeft;
+  function tick(t){
+    if(!root.isConnected){cancelAnimationFrame(raf);return}
+    if(!paused&&!reduced.matches&&!document.hidden){
+      const elapsed=Math.min(t-last,40);
+      rail.scrollLeft+=elapsed*.036;
+      if(rail.scrollLeft>=limit())rail.scrollLeft-=limit();
+    }
+    last=t;raf=requestAnimationFrame(tick);
+  }
+  rail.addEventListener('pointerenter',()=>paused=true);
+  rail.addEventListener('pointerleave',()=>paused=false);
+  rail.addEventListener('focusin',()=>paused=true);
+  rail.addEventListener('focusout',()=>paused=false);
+  rail.addEventListener('touchstart',()=>{clearTimeout(resumeTimer);paused=true},{passive:true});
+  rail.addEventListener('touchend',()=>{resumeTimer=setTimeout(()=>paused=false,1800)},{passive:true});
+  raf=requestAnimationFrame(tick);
+})();
+</script>
 {% schema %}
 {"name":"Breakout gallery","settings":[
 {"type":"text","id":"eyebrow","label":"Small heading","default":"MADE BY IMAGINATION"},
