@@ -4027,3 +4027,9 @@ body:has(#header-component[transparent]) #header-component[transparent] .flow-he
 /* Explicit navigation contrast for the floating hero header */
 body:has(#header-component[transparent]) #header-component[transparent]:not(:hover):not(:focus-within):not([data-sticky-state=active]) .flow-header-nav a{color:#fff}
 body:has(#header-component[transparent]) #header-component[transparent]:is(:hover,:focus-within) .flow-header-nav a{color:#17232c}
+/* Flowlines: persistent navigation beneath the social ribbon, including transparent hero state. */
+#header-group > .header-section:has(> #header-component[sticky="always"]){position:sticky;top:32px;z-index:99}
+#header-component[transparent][data-sticky-state="active"] .header__underlay-closed{height:100%;background:#fff}
+#header-component[transparent][data-sticky-state="active"] .header__row{--color-foreground:#17232c;--color-foreground-rgb:23,35,44;--color-border:#17232c;--color-border-rgb:23,35,44}
+#header-component[transparent][data-sticky-state="active"] .flow-header-nav a{color:#17232c}
+#header-component[transparent][data-sticky-state="active"]{--header-logo-display:block;--header-logo-inverse-display:none}
