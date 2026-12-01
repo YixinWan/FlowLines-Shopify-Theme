@@ -65,6 +65,29 @@ assign fg = section.settings[fk]
 .fl-breakout__caption,.fl-breakout__item--plain .fl-breakout__caption{margin-top:30px}
 }
 @media(prefers-reduced-motion:reduce){.fl-breakout__gallery{scroll-behavior:auto!important}}
+
+/* Editorial collage: deliberately staggered cutouts with tactile paper layers. */
+.fl-breakout__gallery{padding-top:166px;padding-bottom:177px;margin-top:-38px;margin-bottom:-105px}
+.fl-breakout__item{--rise:0px;--angle:0deg;transform:translateY(var(--rise)) rotate(var(--angle));transform-origin:50% 62%;transition:transform .46s cubic-bezier(.16,1,.3,1)}
+.fl-breakout__item:nth-child(6n+1){--rise:-38px;--angle:-1.8deg}
+.fl-breakout__item:nth-child(6n+2){--rise:68px;--angle:1.6deg}
+.fl-breakout__item:nth-child(6n+3){--rise:-23px;--angle:-2.2deg}
+.fl-breakout__item:nth-child(6n+4){--rise:88px;--angle:2.4deg}
+.fl-breakout__item:nth-child(6n+5){--rise:-48px;--angle:1.3deg}
+.fl-breakout__item:nth-child(6n+6){--rise:57px;--angle:-1.5deg}
+.fl-breakout__item:hover{transform:translateY(calc(var(--rise) - 12px)) rotate(0deg) scale(1.065);z-index:10}
+.fl-breakout__backplate{background:#efe7e1!important;opacity:.8;inset:90px 18px 35px;border-radius:32px;transform:rotate(5deg);box-shadow:0 12px 30px #3c27150b}
+.fl-breakout__item:nth-child(3n+2) .fl-breakout__backplate{background:#e8e7e2!important;transform:rotate(-5deg)}
+.fl-breakout__item:nth-child(3n+3) .fl-breakout__backplate{background:#e7eee9!important;transform:rotate(3deg)}
+.fl-breakout__photo{box-shadow:0 12px 28px #3b27151c}
+.fl-breakout__photo img{opacity:.79}
+.fl-breakout__item--plain .fl-breakout__backplate{inset:35px 18px 20px}
+.fl-breakout__item--plain .fl-breakout__photo{inset:17px 24px 25px;transform:rotate(-1.4deg)}
+.fl-breakout__item:nth-child(even).fl-breakout__item--plain .fl-breakout__photo{transform:rotate(1.5deg)}
+.fl-breakout__item--plain:hover .fl-breakout__photo{transform:scale(1.05) rotate(0)}
+.fl-breakout__caption{position:relative}
+@media(max-width:720px){.fl-breakout__gallery{padding-top:122px;padding-bottom:143px;margin-top:-20px;margin-bottom:-76px}.fl-breakout__item:nth-child(6n+1){--rise:-20px}.fl-breakout__item:nth-child(6n+2){--rise:40px}.fl-breakout__item:nth-child(6n+3){--rise:-17px}.fl-breakout__item:nth-child(6n+4){--rise:50px}.fl-breakout__item:nth-child(6n+5){--rise:-25px}.fl-breakout__item:nth-child(6n+6){--rise:36px}}
+@media(prefers-reduced-motion:reduce){.fl-breakout__item{transition:none}}
 </style>
 <script>
 (function(){
@@ -87,7 +110,7 @@ assign fg = section.settings[fk]
     if(!root.isConnected){cancelAnimationFrame(raf);return}
     if(!paused&&!reduced.matches&&!document.hidden){
       const elapsed=Math.min(t-last,40);
-      rail.scrollLeft+=elapsed*.036;
+      rail.scrollLeft+=elapsed*.067;
       if(rail.scrollLeft>=limit())rail.scrollLeft-=limit();
     }
     last=t;raf=requestAnimationFrame(tick);
