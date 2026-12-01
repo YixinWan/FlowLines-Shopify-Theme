@@ -1114,12 +1114,15 @@
     "flow_breakout_gallery": {
       "type": "flow-artwork-breakout",
       "settings": {
-        "image_1": "shopify://shop_images/flowlines-canvas-tote-graphic.png",
+        "image_1": "shopify://shop_images/flow-tote-original.jpg",
         "overlay_1": "shopify://shop_images/flowlines-artwork-yellow-flowers.png",
-        "image_2": "shopify://shop_images/flowlines-phone-case-graphic.png",
+        "foreground_1": "shopify://shop_images/flow-tote-cutout.png",
+        "image_2": "shopify://shop_images/flow-phone-original.jpg",
         "overlay_2": "shopify://shop_images/flowlines-artwork-colorful-friends.png",
-        "image_3": "shopify://shop_images/flowlines-ceramic-plate-graphic.png",
-        "overlay_3": "shopify://shop_images/flowlines-artwork-red-apple.png"
+        "foreground_2": "shopify://shop_images/flow-phone-cutout.png",
+        "image_3": "shopify://shop_images/flow-plate-original.jpg",
+        "overlay_3": "shopify://shop_images/flowlines-artwork-red-apple.png",
+        "foreground_3": "shopify://shop_images/flow-plate-cutout.png"
       }
     }
   },

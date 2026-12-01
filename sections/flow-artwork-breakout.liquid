@@ -15,10 +15,12 @@
         {% liquid
           assign image_key = 'image_' | append: i
           assign overlay_key = 'overlay_' | append: i
+          assign foreground_key = 'foreground_' | append: i
           assign title_key = 'title_' | append: i
           assign caption_key = 'caption_' | append: i
           assign image = section.settings[image_key]
           assign overlay = section.settings[overlay_key]
+          assign foreground = section.settings[foreground_key]
         %}
         <article class="fl-breakout__item fl-breakout__item--{{ i }}" role="listitem">
           <div class="fl-breakout__stage">
@@ -30,9 +32,14 @@
                 {{ 'image' | placeholder_svg_tag: 'fl-breakout__placeholder' }}
               {% endif %}
             </div>
-            {% if overlay != blank %}
+            {% if overlay != blank and foreground == blank %}
               <div class="fl-breakout__floating-art">
                 {{ overlay | image_url: width: 400 | image_tag: loading: 'lazy', widths: '160,240,400', sizes: '170px', alt: '' }}
+              </div>
+            {% endif %}
+            {% if foreground != blank %}
+              <div class="fl-breakout__cutout">
+                {{ foreground | image_url: width: 1200 | image_tag: loading: "lazy", widths: "400,700,1000,1200", sizes: "(max-width: 720px) 95vw, 38vw", alt: "", class: "fl-breakout__cutout-image" }}
               </div>
             {% endif %}
             <span class="fl-breakout__spark fl-breakout__spark--one" aria-hidden="true">✳</span>
@@ -86,6 +93,19 @@
 @media(max-width:900px){.fl-breakout__intro{margin-bottom:64px}.fl-breakout h2{font-size:clamp(42px,6vw,70px)}.fl-breakout__gallery{gap:16px}.fl-breakout__stage{height:300px}.fl-breakout__photo{inset:8px 8px 20px}.fl-breakout__caption h3{font-size:20px}}
 @media(max-width:720px){.fl-breakout{padding:64px 0 62px}.fl-breakout__inner{padding:0 18px}.fl-breakout__intro{display:block;margin-bottom:44px}.fl-breakout h2{font-size:clamp(41px,11vw,57px)}.fl-breakout__aside{max-width:340px;padding:0;margin-top:21px}.fl-breakout__aside p{font-size:15px;margin-bottom:14px}.fl-breakout__gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:24px;padding:12px 28px 35px 5px;margin-right:-18px;scrollbar-width:thin}.fl-breakout__item{flex:0 0 min(79vw,340px);scroll-snap-align:start;margin-top:0}.fl-breakout__stage{height:min(92vw,390px)}.fl-breakout__floating-art{right:-4%;width:40%}.fl-breakout__caption{margin-top:60px}.fl-breakout__note{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.fl-breakout__photo,.fl-breakout__floating-art{transition:none}.fl-breakout__gallery{scroll-behavior:auto}}
+/* The unclipped transparent subject sits above the rounded photo window. */
+.fl-breakout__photo{top:76px;bottom:36px;left:23px;right:23px;transform:none;background:#e9e6e0}
+.fl-breakout__photo img{opacity:.38;filter:saturate(.68);object-position:center}
+.fl-breakout__cutout{position:absolute;z-index:5;top:-38px;bottom:-37px;left:-12%;width:124%;pointer-events:none;filter:drop-shadow(0 15px 15px rgba(44,37,31,.16));transition:transform .45s ease}
+.fl-breakout__cutout-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.fl-breakout__item--1 .fl-breakout__cutout{top:-70px;bottom:-48px;left:-7%;width:114%}
+.fl-breakout__item--2 .fl-breakout__cutout{top:-58px;bottom:-56px;left:-18%;width:136%}
+.fl-breakout__item--3 .fl-breakout__cutout{top:-20px;bottom:-39px;left:-19%;width:138%}
+.fl-breakout__item:hover .fl-breakout__cutout{transform:translateY(-7px) scale(1.018)}
+.fl-breakout__caption{margin-top:70px}
+@media(max-width:900px){.fl-breakout__cutout{top:-25px;bottom:-28px}.fl-breakout__item--1 .fl-breakout__cutout{top:-42px;bottom:-25px}.fl-breakout__item--2 .fl-breakout__cutout{top:-39px;bottom:-42px}.fl-breakout__photo{top:48px;bottom:22px}}
+@media(max-width:720px){.fl-breakout__gallery{padding-top:55px;overflow-x:auto;overflow-y:visible}.fl-breakout__stage{height:min(95vw,380px)}.fl-breakout__caption{margin-top:54px}.fl-breakout__cutout{top:-45px;bottom:-35px}.fl-breakout__item--1 .fl-breakout__cutout{top:-54px;bottom:-32px}.fl-breakout__item--2 .fl-breakout__cutout{top:-54px;bottom:-44px}.fl-breakout__item--3 .fl-breakout__cutout{top:-25px;bottom:-25px}}
+@media(prefers-reduced-motion:reduce){.fl-breakout__cutout{transition:none}}
 </style>
 {% schema %}
 {
@@ -99,14 +119,17 @@
     {"type":"text","id":"note","label":"Small note","default":"Creative inspiration and artwork examples."},
     {"type":"image_picker","id":"image_1","label":"Card 1 main photo"},
     {"type":"image_picker","id":"overlay_1","label":"Card 1 overlapping artwork"},
+    {"type":"image_picker","id":"foreground_1","label":"Card 1 transparent breakout subject"},
     {"type":"text","id":"title_1","label":"Card 1 title","default":"Canvas stories"},
     {"type":"text","id":"caption_1","label":"Card 1 caption","default":"A blank tote, a new beginning."},
     {"type":"image_picker","id":"image_2","label":"Card 2 main photo"},
     {"type":"image_picker","id":"overlay_2","label":"Card 2 overlapping artwork"},
+    {"type":"image_picker","id":"foreground_2","label":"Card 2 transparent breakout subject"},
     {"type":"text","id":"title_2","label":"Card 2 title","default":"Everyday art"},
     {"type":"text","id":"caption_2","label":"Card 2 caption","default":"Make something personal."},
     {"type":"image_picker","id":"image_3","label":"Card 3 main photo"},
     {"type":"image_picker","id":"overlay_3","label":"Card 3 overlapping artwork"},
+    {"type":"image_picker","id":"foreground_3","label":"Card 3 transparent breakout subject"},
     {"type":"text","id":"title_3","label":"Card 3 title","default":"A colorful moment"},
     {"type":"text","id":"caption_3","label":"Card 3 caption","default":"Small details, big joy."}
   ],
