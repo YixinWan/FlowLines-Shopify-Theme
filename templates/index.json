@@ -1155,8 +1155,8 @@
           "settings": {
             "image": "shopify://shop_images/flowlines-artwork-lakeside-village.png",
             "image_alt": "Colorful artwork created with Flowlines",
-            "heading": "Create art of your own",
-            "description": "Explore color, characters, and scenes, then make the finished piece yours."
+            "heading": "Make art for your world",
+            "description": "Create original scenes and bring your ideas onto everyday pieces, turning personal inspiration into art you can keep close."
           }
         },
         "gifts": {
@@ -1171,10 +1171,10 @@
         "everyday": {
           "type": "use_case",
           "settings": {
-            "image": "shopify://shop_images/flow-phone-original.jpg",
-            "image_alt": "A phone case customized with original artwork",
-            "heading": "Add your own touch",
-            "description": "Bring original drawings to everyday objects and make them feel uniquely yours."
+            "image": "shopify://shop_images/flowlines-product-studio.jpg",
+            "image_alt": "Flowlines projector in a calm creative studio",
+            "heading": "Enjoy a calming creative flow",
+            "description": "Settle into a relaxed, soothing, immersive process as light guides each step and making becomes a moment to unwind."
           }
         }
       },
