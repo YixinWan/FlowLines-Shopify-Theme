@@ -9,80 +9,6 @@
  */
 {
   "sections": {
-    "flow_hero_slider": {
-      "type": "flow-hero-slideshow",
-      "settings": {
-        "image_1": "shopify://shop_images/flowlines-projection-demo.jpg",
-        "title_1": "Find your flow.\nPaint your masterpiece.",
-        "text_1": "An intelligent drawing assistant that helps beginners create original artwork on paper.",
-        "image_2": "shopify://shop_images/flowlines-creative-session.jpg",
-        "title_2": "Your ideas.\nBeautifully brought to life.",
-        "text_2": "Turn inspiration into artwork, one creative step at a time.",
-        "image_3": "shopify://shop_images/flowlines-product-studio.jpg",
-        "title_3": "From first sketch\nto final color.",
-        "text_3": "Enjoy the process of making something truly your own."
-      }
-    },
-    "flow_breakout_gallery": {
-      "type": "flow-artwork-breakout",
-      "settings": {
-        "eyebrow": "MADE BY IMAGINATION",
-        "heading": "Your ideas.\nOut of the frame.",
-        "description": "A little inspiration becomes something you can hold, share, and call your own.",
-        "note": "Creative inspiration and artwork examples.",
-        "cta_link": "",
-        "cta_label": "Explore the creations",
-        "image_1": "shopify://shop_images/flow-tote-original.jpg",
-        "foreground_1": "shopify://shop_images/flow-tote-cutout.png",
-        "title_1": "Canvas stories",
-        "caption_1": "A blank tote, a new beginning.",
-        "image_2": "shopify://shop_images/flow-phone-original.jpg",
-        "foreground_2": "shopify://shop_images/flow-phone-cutout.png",
-        "title_2": "Everyday art",
-        "caption_2": "Make something personal.",
-        "image_3": "shopify://shop_images/flow-plate-original.jpg",
-        "foreground_3": "shopify://shop_images/flow-plate-cutout.png",
-        "title_3": "A colorful moment",
-        "caption_3": "Small details, big joy.",
-        "image_4": "shopify://shop_images/flow-jeans-art.jpg",
-        "title_4": "Painted denim",
-        "caption_4": "Wear your own artwork.",
-        "image_5": "shopify://shop_images/flow-paper-art.jpg",
-        "title_5": "Drawn by hand",
-        "caption_5": "Ideas on paper.",
-        "image_6": "shopify://shop_images/flow-orange-phone-art.jpg",
-        "title_6": "Color everywhere",
-        "caption_6": "A phone case made personal."
-      }
-    },
-    "flow_email_signup": {
-      "type": "flow-email-signup",
-      "settings": {}
-    },
-    "flow_creation_pains": {
-      "type": "flow-creation-pains",
-      "settings": {
-        "image_1": "shopify://shop_images/flowlines-pain-blank-page-2026.png",
-        "image_2": "shopify://shop_images/flowlines-pain-proportions-2026.png",
-        "image_3": "shopify://shop_images/flowlines-pain-colors-2026.png",
-        "image_4": "shopify://shop_images/flowlines-pain-next-step-2026.png"
-      }
-    },
-    "flow_starter_cards": {
-      "type": "flow-start-cards",
-      "settings": {}
-    },
-    "flow_app_journey": {
-      "type": "flow-app-journey",
-      "settings": {}
-    },
-    "flow_video_showcase": {
-      "type": "flow-video-showcase",
-      "settings": {
-        "display_mode": "animated_flow",
-        "video": "shopify://files/videos/flowlines-video-draft.mp4"
-      }
-    },
     "custom_liquid_ncRHBb": {
       "type": "custom-liquid",
       "name": "t:names.custom_liquid",
@@ -93,19 +19,6 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
-    },
-    "flow_creative_outcome": {
-      "type": "flow-creative-outcome",
-      "settings": {}
-    },
-    "flow_community": {
-      "type": "flow-community-wall",
-      "settings": {}
-    },
-    "flow_motion_reels": {
-      "type": "flow-motion-reels",
-      "disabled": true,
-      "settings": {}
     },
     "carousel_74ccmQ": {
       "type": "carousel",
@@ -899,10 +812,6 @@
         "padding-block-end": 44
       }
     },
-    "flow_faq_compact": {
-      "type": "flow-faq-compact",
-      "settings": {}
-    },
     "17830645551c9338ce": {
       "type": "_blocks",
       "blocks": {
@@ -1138,16 +1047,108 @@
         "button": "Get early updates",
         "link": "/#waitlist"
       }
+    },
+    "flow_motion_reels": {
+      "type": "flow-motion-reels",
+      "disabled": true,
+      "settings": {}
+    },
+    "flow_community": {
+      "type": "flow-community-wall",
+      "settings": {}
+    },
+    "flow_hero_slider": {
+      "type": "flow-hero-slideshow",
+      "settings": {
+        "image_1": "shopify://shop_images/flowlines-projection-demo.jpg",
+        "title_1": "Find your flow.\nPaint your masterpiece.",
+        "text_1": "An intelligent drawing assistant that helps beginners create original artwork on paper.",
+        "image_2": "shopify://shop_images/flowlines-creative-session.jpg",
+        "title_2": "Your ideas.\nBeautifully brought to life.",
+        "text_2": "Turn inspiration into artwork, one creative step at a time.",
+        "image_3": "shopify://shop_images/flowlines-product-studio.jpg",
+        "title_3": "From first sketch\nto final color.",
+        "text_3": "Enjoy the process of making something truly your own."
+      }
+    },
+    "flow_email_signup": {
+      "type": "flow-email-signup",
+      "settings": {}
+    },
+    "flow_starter_cards": {
+      "type": "flow-start-cards",
+      "settings": {}
+    },
+    "flow_video_showcase": {
+      "type": "flow-video-showcase",
+      "settings": {
+        "display_mode": "animated_flow",
+        "video": "shopify://files/videos/flowlines-video-draft.mp4"
+      }
+    },
+    "flow_creative_surfaces": {
+      "type": "flow-creative-surfaces",
+      "settings": {}
+    },
+    "flow_app_journey": {
+      "type": "flow-app-journey",
+      "settings": {}
+    },
+    "flow_creation_pains": {
+      "type": "flow-creation-pains",
+      "settings": {
+        "image_1": "shopify://shop_images/flowlines-pain-blank-page-2026.png",
+        "image_2": "shopify://shop_images/flowlines-pain-proportions-2026.png",
+        "image_3": "shopify://shop_images/flowlines-pain-colors-2026.png",
+        "image_4": "shopify://shop_images/flowlines-pain-next-step-2026.png"
+      }
+    },
+    "flow_creative_outcome": {
+      "type": "flow-creative-outcome",
+      "settings": {}
+    },
+    "flow_faq_compact": {
+      "type": "flow-faq-compact",
+      "settings": {}
+    },
+    "flow_breakout_gallery": {
+      "type": "flow-artwork-breakout",
+      "settings": {
+        "image_1": "shopify://shop_images/flow-tote-original.jpg",
+        "foreground_1": "shopify://shop_images/flow-tote-cutout.png",
+        "image_2": "shopify://shop_images/flow-phone-original.jpg",
+        "foreground_2": "shopify://shop_images/flow-phone-cutout.png",
+        "image_3": "shopify://shop_images/flow-plate-original.jpg",
+        "foreground_3": "shopify://shop_images/flow-plate-cutout.png",
+        "image_4": "shopify://shop_images/flow-jeans-art.jpg",
+        "image_5": "shopify://shop_images/flow-paper-art.jpg",
+        "image_6": "shopify://shop_images/flow-orange-phone-art.jpg"
+      }
+    },
+    "flow_trust_marquee": {
+      "type": "flow-trust-marquee",
+      "name": "Flowlines trust marquee",
+      "settings": {
+        "brand_name": "Flowlines",
+        "certification_name": "",
+        "presale_claim": "",
+        "duration": 35,
+        "accessibility_label": "Flowlines brand and verified trust information",
+        "pause_label": "Pause",
+        "play_label": "Play"
+      }
     }
   },
   "order": [
     "flow_hero_slider",
+    "flow_trust_marquee",
     "flow_breakout_gallery",
     "flow_email_signup",
     "flow_creation_pains",
     "flow_starter_cards",
     "flow_app_journey",
     "flow_video_showcase",
+    "flow_creative_surfaces",
     "custom_liquid_ncRHBb",
     "flow_creative_outcome",
     "flow_community",
