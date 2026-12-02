@@ -1,103 +1,91 @@
 <span id="how-it-works" class="fl-anchor" aria-hidden="true"></span>
 <section class="fl-app" id="flow-app-journey-{{ section.id }}" aria-labelledby="fl-app-heading-{{ section.id }}">
- <div class="fl-app__inner">
-  <div class="fl-app__intro">
-    <div><p class="fl-app__eyebrow">DESIGNED TO CREATE TOGETHER</p><h2 id="fl-app-heading-{{ section.id }}">From your screen to your hands.</h2></div>
-    <p>Choose a reference, shape your idea in the Flowlines app, then follow each step as you make it real.</p>
+  <div class="fl-app__inner">
+    <p class="fl-app__eyebrow">DESIGNED TO CREATE TOGETHER</p>
+    <h2 id="fl-app-heading-{{ section.id }}">From your screen to your hands.</h2>
+    <p class="fl-app__lead">Three simple steps. One creative idea, brought to life.</p>
+    <div class="fl-app__cards" aria-label="How Flowlines works">
+      <article class="fl-app__card is-active" data-step-card>
+        <img src="{{ 'flowlines-app-1-choose.gif' | file_img_url: '900x' }}" alt="Flowlines app: choose a painting style or design" loading="lazy" width="750" height="680">
+        <div class="fl-app__shade" aria-hidden="true"></div>
+        <div class="fl-app__content">
+          <span class="fl-app__number">01 / THE IDEA</span>
+          <h3>Choose your design</h3>
+          <p>Select an image or find inspiration to get started.</p>
+          <span class="fl-app__expand" aria-hidden="true">↗</span>
+        </div>
+        <button class="fl-app__hit" type="button" aria-label="Expand step 1: Choose your design" aria-expanded="true"></button>
+      </article>
+      <article class="fl-app__card" data-step-card>
+        <img src="{{ 'flowlines-app-2-edit.gif' | file_img_url: '900x' }}" alt="Flowlines app: adjust the artwork before creating" loading="lazy" width="750" height="680">
+        <div class="fl-app__shade" aria-hidden="true"></div>
+        <div class="fl-app__content">
+          <span class="fl-app__number">02 / MAKE IT YOURS</span>
+          <h3>Personalize your art</h3>
+          <p>Adjust your image and make the details your own.</p>
+          <span class="fl-app__expand" aria-hidden="true">↗</span>
+        </div>
+        <button class="fl-app__hit" type="button" aria-label="Expand step 2: Personalize your art" aria-expanded="false"></button>
+      </article>
+      <article class="fl-app__card" data-step-card>
+        <img src="{{ 'flowlines-app-draw-3-step-by-step.gif' | file_img_url: '900x' }}" alt="Flowlines app: follow the guided drawing steps" loading="lazy" width="750" height="680">
+        <div class="fl-app__shade" aria-hidden="true"></div>
+        <div class="fl-app__content">
+          <span class="fl-app__number">03 / BRING IT TO LIFE</span>
+          <h3>Create step by step</h3>
+          <p>Follow the drawing guide and bring your idea onto paper.</p>
+          <span class="fl-app__expand" aria-hidden="true">↗</span>
+        </div>
+        <button class="fl-app__hit" type="button" aria-label="Expand step 3: Create step by step" aria-expanded="false"></button>
+      </article>
+    </div>
+    <p class="fl-app__footnote">Illustrative app walkthrough. The display shows the creative workflow, not a promise of direct projection onto every material.</p>
   </div>
-  <div class="fl-app__showcase">
-   <div class="fl-app__guide">
-    <div class="fl-app__phase"><span class="fl-app__phase-number">01</span><div><small>THE APP</small><strong>Make it yours</strong></div></div>
-    <div class="fl-app__steps" role="group" aria-label="Flowlines app walkthrough steps">
-      <button class="fl-app__step is-active" type="button" data-index="0" aria-pressed="true"><span>01</span><span><strong>Choose a design</strong><small>Start with a favorite image or idea.</small></span><span aria-hidden="true">↗</span></button>
-      <button class="fl-app__step" type="button" data-index="1" aria-pressed="false"><span>02</span><span><strong>Make it your own</strong><small>Adjust the artwork before drawing.</small></span><span aria-hidden="true">↗</span></button>
-      <button class="fl-app__step" type="button" data-index="2" aria-pressed="false"><span>03</span><span><strong>Explore the style</strong><small>Find the look you love.</small></span><span aria-hidden="true">↗</span></button>
-    </div>
-    <div class="fl-app__phase fl-app__phase--second"><span class="fl-app__phase-number">02</span><div><small>ON YOUR SURFACE</small><strong>Bring it to life</strong></div></div>
-    <div class="fl-app__steps" role="group" aria-label="Guided drawing walkthrough steps">
-      <button class="fl-app__step" type="button" data-index="3" aria-pressed="false"><span>04</span><span><strong>Set the canvas</strong><small>Prepare the drawing area.</small></span><span aria-hidden="true">↗</span></button>
-      <button class="fl-app__step" type="button" data-index="4" aria-pressed="false"><span>05</span><span><strong>Begin with the sketch</strong><small>Build your first lines.</small></span><span aria-hidden="true">↗</span></button>
-      <button class="fl-app__step" type="button" data-index="5" aria-pressed="false"><span>06</span><span><strong>Follow the steps</strong><small>Create at your own pace.</small></span><span aria-hidden="true">↗</span></button>
-      <button class="fl-app__step" type="button" data-index="6" aria-pressed="false"><span>07</span><span><strong>Bring in color</strong><small>Make every detail yours.</small></span><span aria-hidden="true">↗</span></button>
-    </div>
-   </div>
-   <div class="fl-app__visual">
-    <div class="fl-app__screen">
-      <span class="fl-app__screen-top"><i></i><span>FLOWLINES / APP GUIDE</span><span data-count>01 / 07</span></span>
-      <div class="fl-app__media">
-        <img data-app-preview src="{{ 'flowlines-app-1-choose.gif' | file_img_url: '750x' }}" alt="Animated walkthrough of choosing an illustration in the Flowlines app" width="750" height="640" loading="lazy">
-      </div>
-      <div class="fl-app__screen-bottom"><span data-stage>CHOOSE</span><span class="fl-app__live"><i></i> STEP PREVIEW</span></div>
-    </div>
-    <div class="fl-app__visual-caption"><strong data-title>Choose a design</strong><p data-description>Start with a favorite image or idea.</p><div><button type="button" data-prev aria-label="Previous app step">←</button><button type="button" data-next aria-label="Next app step">→</button></div></div>
-   </div>
-  </div>
-  <p class="fl-app__footnote">Illustrative app walkthrough. The display shows the creative workflow, not a promise of direct projection onto every material.</p>
- </div>
 </section>
 <style>
-.fl-app{padding:96px 28px 102px;background:linear-gradient(180deg,#f7f9fa,#f0f4f6);color:#252b2e}
-.fl-app__inner{max-width:1450px;margin:0 auto}
-.fl-app__intro{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:42px}
-.fl-app__eyebrow{font-size:11px;letter-spacing:.18em;font-weight:750;color:#d87550;margin:0 0 14px}
-.fl-app h2{font-size:clamp(36px,4.5vw,64px);letter-spacing:-.055em;font-weight:760;line-height:1.04;max-width:740px;margin:0}
-.fl-app__intro>p{max-width:350px;color:#646b70;font-size:16px;line-height:1.55;margin:0}
-.fl-app__showcase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px;align-items:stretch}
-.fl-app__guide{padding:34px 34px 32px;border-radius:24px;background:#fff;border:1px solid #e3e9ed;box-shadow:0 14px 40px rgba(22,46,62,.035)}
-.fl-app__phase{display:flex;align-items:center;gap:15px;margin:0 0 17px}
-.fl-app__phase-number{display:grid;place-items:center;width:43px;height:43px;background:#dce9ef;border-radius:13px;color:#1f4c66;font-size:16px;font-weight:750}
-.fl-app__phase small{display:block;font-size:10px;letter-spacing:.16em;color:#88949c;font-weight:700;margin-bottom:3px}
-.fl-app__phase strong{font-size:20px;font-weight:720;letter-spacing:-.03em}
-.fl-app__phase--second{margin-top:22px}
-.fl-app__steps{display:grid;gap:6px}
-.fl-app__step{width:100%;text-align:left;display:grid;grid-template-columns:24px 1fr 20px;align-items:center;gap:13px;border:1px solid transparent;background:transparent;border-radius:12px;padding:10px 14px;color:#27343e;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.fl-app__step>span:first-child{color:#9aa7af;font-size:12px;font-weight:730}
-.fl-app__step strong{display:block;font-size:15px;letter-spacing:-.015em;font-weight:690}
-.fl-app__step small{display:block;color:#7c8991;font-size:12px;margin-top:3px;line-height:1.4}
-.fl-app__step>span:last-child{font-size:18px;color:#a6b1b9}
-.fl-app__step:hover{background:#f3f7f9;transform:translateX(3px)}
-.fl-app__step.is-active{background:#eaf2f6;border-color:#d1e0e8}
-.fl-app__step.is-active>span:first-child,.fl-app__step.is-active>span:last-child{color:#d87550}
-.fl-app__step:focus-visible,.fl-app__visual-caption button:focus-visible{outline:3px solid #d87550;outline-offset:3px}
-.fl-app__visual{min-width:0;display:flex;flex-direction:column}
-.fl-app__screen{display:flex;flex:1;flex-direction:column;min-height:600px;border-radius:26px;background:linear-gradient(160deg,#20394b,#122839);overflow:hidden;color:#e9f0f4;box-shadow:0 20px 48px rgba(14,43,60,.16)}
-.fl-app__screen-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px 26px;color:#c4d1d9;font-size:10px;font-weight:750;letter-spacing:.13em}
-.fl-app__screen-top i{width:8px;height:8px;border-radius:50%;background:#d87550;box-shadow:0 0 0 5px rgba(216,117,80,.13)}
-.fl-app__media{display:grid;place-items:center;flex:1;min-height:0;margin:0 26px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:radial-gradient(ellipse at 50% 42%,#e4eaf0,#b6c6d1 90%)}
-.fl-app__media img{width:100%;height:100%;max-height:500px;object-fit:contain;display:block}
-.fl-app__screen-bottom{display:flex;justify-content:space-between;padding:19px 26px 23px;font-size:10px;letter-spacing:.13em;font-weight:720;color:#bdcdd6}
-.fl-app__live{display:inline-flex;align-items:center;gap:7px}.fl-app__live i{width:6px;height:6px;border-radius:50%;background:#e1a98c}
-.fl-app__visual-caption{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;padding:23px 3px 0}
-.fl-app__visual-caption strong{font-size:22px;letter-spacing:-.03em}
-.fl-app__visual-caption p{grid-column:1;margin:4px 0 0;color:#6a7982;font-size:14px}
-.fl-app__visual-caption>div{grid-column:2;grid-row:1/3;display:flex;gap:9px}
-.fl-app__visual-caption button{border:1px solid #cbd6dd;border-radius:50%;background:#fff;color:#193345;cursor:pointer;width:43px;height:43px;font-size:23px}
-.fl-app__visual-caption button:hover{background:#193345;color:#fff}
-.fl-app__footnote{color:#909da5;font-size:11px;margin:22px 0 0}
-@media(max-width:900px){.fl-app{padding:72px 20px}.fl-app__intro{display:block}.fl-app__intro>p{margin-top:16px}.fl-app__showcase{grid-template-columns:1fr}.fl-app__guide{padding:25px}.fl-app__screen{min-height:480px}}
-@media(max-width:600px){.fl-app{padding:62px 16px}.fl-app h2{font-size:38px}.fl-app__guide{padding:18px}.fl-app__screen{min-height:460px}.fl-app__screen-top{padding:18px 16px}.fl-app__media{margin:0 15px}.fl-app__screen-bottom{padding:15px 17px}.fl-app__step{padding:10px}.fl-app__visual-caption strong{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.fl-app__step{transition:none}}
-.fl-app__intro{margin-bottom:30px}.fl-app__intro>p{display:none}.fl-app__showcase{grid-template-columns:minmax(275px,.7fr) minmax(0,1.7fr);gap:36px}.fl-app__guide{padding:24px 22px;border-color:#e9eef1;box-shadow:none}.fl-app__phase{margin-bottom:11px}.fl-app__phase--second{margin-top:17px}.fl-app__phase strong{font-size:18px}.fl-app__phase-number{width:37px;height:37px;border-radius:12px}.fl-app__steps{gap:2px}.fl-app__step{padding:9px 10px;gap:9px}.fl-app__step small{display:none}.fl-app__visual{position:relative}.fl-app__screen{position:relative;min-height:610px;border-radius:0;overflow:visible;background:transparent;color:#263844;box-shadow:none}.fl-app__screen-top{position:absolute;top:16px;right:16px;z-index:2;padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.88);color:#526571;box-shadow:0 4px 16px rgba(40,64,80,.08)}.fl-app__screen-top>i,.fl-app__screen-top>span:first-of-type{display:none}.fl-app__media{margin:0;border:0;border-radius:24px;background:radial-gradient(ellipse at 48% 40%,#f7f9fa 5%,#e3ebf0 80%,#d7e2e9 100%);box-shadow:inset 0 1px 2px rgba(255,255,255,.8)}.fl-app__media img{max-height:610px}.fl-app__screen-bottom{display:none}.fl-app__visual-caption{padding:14px 4px 0;display:block;text-align:center}.fl-app__visual-caption strong{font-size:19px}.fl-app__visual-caption p{display:none}.fl-app__visual-caption>div{position:absolute;top:44%;left:24px;right:24px;display:flex;justify-content:space-between;pointer-events:none;z-index:3}.fl-app__visual-caption button{pointer-events:auto;width:52px;height:52px;border:1px solid rgba(211,221,227,.8);background:rgba(255,255,255,.92);border-radius:50%;color:#263f50;box-shadow:0 8px 24px rgba(19,47,65,.13);transition:transform .2s,background .2s}.fl-app__visual-caption button:hover{transform:scale(1.09);background:#193345;color:white}@media(max-width:900px){.fl-app__showcase{grid-template-columns:1fr;gap:22px}.fl-app__screen{min-height:480px}.fl-app__guide{padding:18px}.fl-app__visual-caption>div{top:45%}}@media(max-width:600px){.fl-app__screen{min-height:390px}.fl-app__media{margin:0}.fl-app__media img{max-height:390px}.fl-app__visual-caption>div{left:12px;right:12px}.fl-app__visual-caption button{width:43px;height:43px}}
+.fl-app{background:#fcfbf9;color:#452d28;padding:98px clamp(20px,5vw,82px) 88px}
+.fl-app__inner{max-width:1500px;margin:0 auto}
+.fl-app__eyebrow{font-size:11px;letter-spacing:.19em;font-weight:700;color:#96746a;margin:0 0 15px}
+.fl-app h2{font-size:clamp(37px,4.7vw,67px);line-height:1.06;letter-spacing:-.055em;font-weight:650;margin:0;max-width:980px}
+.fl-app__lead{font-size:16px;color:#8b766e;margin:14px 0 44px}
+.fl-app__cards{display:flex;gap:15px;width:100%;height:clamp(410px,43vw,590px);min-width:0}
+.fl-app__card{position:relative;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;background:#e9e6e2;isolation:isolate;transition:flex-grow .65s cubic-bezier(.2,.77,.2,1),transform .4s,box-shadow .4s;flex-grow:1}
+.fl-app__card.is-active{flex-grow:2.25;box-shadow:0 18px 40px #4930261c}
+.fl-app__card>img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.04);transition:transform .7s cubic-bezier(.2,.77,.2,1),filter .5s;filter:saturate(.85)}
+.fl-app__card.is-active>img{transform:scale(1);filter:saturate(1)}
+.fl-app__shade{position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,transparent 29%,#241c19a0 72%,#17120fe8 100%);pointer-events:none}
+.fl-app__content{position:absolute;z-index:2;left:clamp(20px,2.4vw,39px);right:clamp(20px,2.4vw,39px);bottom:30px;color:white;pointer-events:none}
+.fl-app__number{display:block;font-size:11px;font-weight:750;letter-spacing:.15em;color:#f2d8c5;margin-bottom:12px;white-space:nowrap}
+.fl-app__content h3{font-size:clamp(21px,2.3vw,36px);font-weight:550;letter-spacing:-.045em;line-height:1.12;margin:0;max-width:460px}
+.fl-app__content p{font-size:14px;line-height:1.5;color:#f7eae3;margin:15px 58px 0 0;max-width:400px;opacity:0;max-height:0;overflow:hidden;transform:translateY(8px);transition:opacity .35s,transform .35s,max-height .35s}
+.fl-app__card.is-active .fl-app__content p{opacity:1;max-height:110px;transform:translateY(0)}
+.fl-app__expand{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#c8afa0;color:#35231e;font-size:26px;opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s}
+.fl-app__card.is-active .fl-app__expand{opacity:1;transform:scale(1)}
+.fl-app__hit{position:absolute;inset:0;z-index:3;border:0;background:transparent;cursor:pointer;width:100%;height:100%;padding:0}
+.fl-app__hit:focus-visible{outline:3px solid #fff;outline-offset:-7px;border-radius:24px}
+.fl-app__footnote{margin:24px 0 0;font-size:11px;color:#9a8b83;line-height:1.55}
+@media(max-width:850px){.fl-app__cards{height:490px;gap:10px}.fl-app__card.is-active{flex-grow:2.7}.fl-app__card{border-radius:19px}.fl-app__content{left:17px;right:17px;bottom:22px}.fl-app__content h3{font-size:22px}.fl-app__number{font-size:10px}.fl-app__expand{width:36px;height:36px;font-size:22px}.fl-app__content p{margin-right:32px;font-size:12px}}
+@media(max-width:600px){.fl-app{padding:66px 17px}.fl-app h2{font-size:clamp(34px,9vw,46px)}.fl-app__lead{margin-bottom:25px;font-size:14px}.fl-app__cards{height:auto;flex-direction:column;gap:11px}.fl-app__card{flex:auto;height:112px;min-height:112px;transition:height .5s cubic-bezier(.2,.77,.2,1),box-shadow .35s;border-radius:18px}.fl-app__card.is-active{height:390px}.fl-app__content{left:20px;right:20px;bottom:20px}.fl-app__content h3{font-size:25px}.fl-app__card:not(.is-active) .fl-app__number{margin-bottom:5px}.fl-app__card:not(.is-active) .fl-app__content h3{font-size:21px}.fl-app__card.is-active .fl-app__content p{margin-right:45px}.fl-app__card>img{object-position:center 40%}}
+@media(prefers-reduced-motion:reduce){.fl-app__card,.fl-app__card>img,.fl-app__content p,.fl-app__expand{transition:none}}
 </style>
 <script>
 (() => {
-const root=document.getElementById('flow-app-journey-{{ section.id }}');
-if(!root||root.dataset.ready)return;root.dataset.ready='true';
-const files=['flowlines-app-1-choose.gif','flowlines-app-2-edit.gif','flowlines-app-3-style.gif','flowlines-app-draw-1-adjust-the-canvas.gif','flowlines-app-draw-2-start-with-the-sketch.gif','flowlines-app-draw-3-step-by-step.gif','flowlines-app-draw-4-color-match.gif'];
-const urls=[
-{% for file in (1..7) %}{% case file %}{% when 1 %}"{{ 'flowlines-app-1-choose.gif' | file_img_url: '750x' }}"{% when 2 %},"{{ 'flowlines-app-2-edit.gif' | file_img_url: '750x' }}"{% when 3 %},"{{ 'flowlines-app-3-style.gif' | file_img_url: '750x' }}"{% when 4 %},"{{ 'flowlines-app-draw-1-adjust-the-canvas.gif' | file_img_url: '750x' }}"{% when 5 %},"{{ 'flowlines-app-draw-2-start-with-the-sketch.gif' | file_img_url: '750x' }}"{% when 6 %},"{{ 'flowlines-app-draw-3-step-by-step.gif' | file_img_url: '750x' }}"{% when 7 %},"{{ 'flowlines-app-draw-4-color-match.gif' | file_img_url: '750x' }}"{% endcase %}{% endfor %}
-];
-const names=['Choose a design','Make it your own','Explore the style','Set the canvas','Begin with the sketch','Follow the steps','Bring in color'];
-const descriptions=['Start with a favorite image or idea.','Adjust the artwork before drawing.','Find the look you love.','Prepare the drawing area.','Build your first lines.','Create at your own pace.','Make every detail yours.'];
-const stages=['CHOOSE','EDIT','STYLE','CANVAS','SKETCH','GUIDE','COLOR'];
-const buttons=[...root.querySelectorAll('[data-index]')];
-const image=root.querySelector('[data-app-preview]');
-let active=0;
-function show(i){active=(i+7)%7;buttons.forEach((b,j)=>{let on=j===active;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
-image.src=urls[active];image.alt='Animated Flowlines app walkthrough: '+names[active];root.querySelector('[data-title]').textContent=names[active];root.querySelector('[data-description]').textContent=descriptions[active];root.querySelector('[data-count]').textContent=String(active+1).padStart(2,'0')+' / 07';root.querySelector('[data-stage]').textContent=stages[active];}
-buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
-root.querySelector('[data-prev]').addEventListener('click',()=>show(active-1));
-root.querySelector('[data-next]').addEventListener('click',()=>show(active+1));
+  const root=document.getElementById('flow-app-journey-{{ section.id }}');
+  if(!root || root.dataset.expandReady)return;
+  root.dataset.expandReady='1';
+  const cards=[...root.querySelectorAll('[data-step-card]')];
+  function activate(index){
+    cards.forEach((card,i)=>{
+      const active=i===index;
+      card.classList.toggle('is-active',active);
+      card.querySelector('button').setAttribute('aria-expanded',String(active));
+    });
+  }
+  cards.forEach((card,index)=>{
+    card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')activate(index)});
+    card.querySelector('button').addEventListener('click',()=>activate(index));
+    card.querySelector('button').addEventListener('focus',()=>activate(index));
+  });
 })();
 </script>
 {% schema %}
