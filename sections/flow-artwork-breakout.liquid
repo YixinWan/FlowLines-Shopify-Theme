@@ -1,7 +1,7 @@
 <section class="fl-breakout" id="flowlines-featured-art" aria-labelledby="art-heading-{{ section.id }}">
 <div class="fl-breakout__inner"><header class="fl-breakout__intro"><div><small>{{ section.settings.eyebrow | escape }}</small><h2 id="art-heading-{{ section.id }}">{{ section.settings.heading | escape | newline_to_br }}</h2></div><p>{{ section.settings.description | escape }}</p></header>
 <div class="fl-breakout__gallery" role="list" aria-label="Featured artwork" tabindex="0">
-{% for i in (1..6) %}
+{% for i in (1..4) %}
 {% liquid
 assign ik = 'image_' | append: i
 assign fk = 'foreground_' | append: i
