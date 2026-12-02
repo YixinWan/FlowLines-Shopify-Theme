@@ -1146,8 +1146,8 @@
           "settings": {
             "image": "shopify://shop_images/flowlines-creative-session.jpg",
             "image_alt": "A person enjoying a Flowlines guided creative session",
-            "heading": "Find your first idea",
-            "description": "Turn a favorite picture or inspiration into a guided drawing on paper."
+            "heading": "No experience needed",
+            "description": "Start creating with simple, guided steps—even if you have never drawn before."
           }
         },
         "artwork": {
@@ -1155,17 +1155,8 @@
           "settings": {
             "image": "shopify://shop_images/flowlines-artwork-lakeside-village.png",
             "image_alt": "Colorful artwork created with Flowlines",
-            "heading": "Make art for your world",
-            "description": "Create original scenes and bring your ideas onto everyday pieces, turning personal inspiration into art you can keep close."
-          }
-        },
-        "gifts": {
-          "type": "use_case",
-          "settings": {
-            "image": "shopify://shop_images/flow-tote-original.jpg",
-            "image_alt": "A custom illustrated tote made with Flowlines",
-            "heading": "Make a thoughtful gift",
-            "description": "Use a personal idea to create a one-of-a-kind keepsake for someone you love."
+            "heading": "Make something uniquely yours",
+            "description": "Use Flowlines to turn your own ideas into one-of-a-kind artwork."
           }
         },
         "everyday": {
@@ -1181,7 +1172,6 @@
       "block_order": [
         "beginners",
         "artwork",
-        "gifts",
         "everyday"
       ],
       "name": "Flowlines use cases",
