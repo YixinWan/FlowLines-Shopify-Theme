@@ -1137,6 +1137,57 @@
         "pause_label": "Pause",
         "play_label": "Play"
       }
+    },
+    "flow_use_cases": {
+      "type": "flow-use-cases",
+      "blocks": {
+        "beginners": {
+          "type": "use_case",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-creative-session.jpg",
+            "image_alt": "A person enjoying a Flowlines guided creative session",
+            "heading": "Find your first idea",
+            "description": "Turn a favorite picture or inspiration into a guided drawing on paper."
+          }
+        },
+        "artwork": {
+          "type": "use_case",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-lakeside-village.png",
+            "image_alt": "Colorful artwork created with Flowlines",
+            "heading": "Create art of your own",
+            "description": "Explore color, characters, and scenes, then make the finished piece yours."
+          }
+        },
+        "gifts": {
+          "type": "use_case",
+          "settings": {
+            "image": "shopify://shop_images/flow-tote-original.jpg",
+            "image_alt": "A custom illustrated tote made with Flowlines",
+            "heading": "Make a thoughtful gift",
+            "description": "Use a personal idea to create a one-of-a-kind keepsake for someone you love."
+          }
+        },
+        "everyday": {
+          "type": "use_case",
+          "settings": {
+            "image": "shopify://shop_images/flow-phone-original.jpg",
+            "image_alt": "A phone case customized with original artwork",
+            "heading": "Add your own touch",
+            "description": "Bring original drawings to everyday objects and make them feel uniquely yours."
+          }
+        }
+      },
+      "block_order": [
+        "beginners",
+        "artwork",
+        "gifts",
+        "everyday"
+      ],
+      "name": "Flowlines use cases",
+      "settings": {
+        "heading": "What we can do with flowlines"
+      }
     }
   },
   "order": [
@@ -1144,6 +1195,7 @@
     "flow_trust_marquee",
     "flow_breakout_gallery",
     "flow_email_signup",
+    "flow_use_cases",
     "flow_creation_pains",
     "flow_starter_cards",
     "flow_app_journey",
