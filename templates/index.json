@@ -71,6 +71,21 @@
         "caption_6": "A phone case made personal."
       }
     },
+    "flow_email_signup": {
+      "type": "flow-email-signup",
+      "settings": {}
+    },
+    "custom_liquid_FFRAgW": {
+      "type": "custom-liquid",
+      "name": "t:names.custom_liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"flowlines-motion-heading\">\n  <h2>Less Scrolling. More Creating.</h2>\n  <p>\n    Make time for yourself. See how Flowlines One\n    makes creating easier.\n  </p>\n</div>\n\n<style>\n  .flowlines-motion-heading {\n    text-align: center;\n    padding: 64px 20px 24px;\n    background: #ffffff;\n  }\n\n  .flowlines-motion-heading h2 {\n    font-size: clamp(30px, 4vw, 56px);\n    font-weight: 700;\n    line-height: 1.15;\n    letter-spacing: -0.035em;\n    color: #222222;\n    margin: 0 0 16px;\n  }\n\n  .flowlines-motion-heading p {\n    font-size: clamp(15px, 1.4vw, 19px);\n    line-height: 1.6;\n    color: #666666;\n    max-width: 650px;\n    margin: 0 auto;\n  }\n</style>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "flow_video_showcase": {
       "type": "flow-video-showcase",
       "custom_css": [
@@ -81,10 +96,6 @@
         "display_mode": "video",
         "video": "shopify://files/videos/flowlines-video-draft.mp4"
       }
-    },
-    "flow_email_signup": {
-      "type": "flow-email-signup",
-      "settings": {}
     },
     "flow_first_strokes": {
       "type": "flow-first-strokes",
@@ -1302,6 +1313,7 @@
     "flow_trust_marquee",
     "flow_breakout_gallery",
     "flow_email_signup",
+    "custom_liquid_FFRAgW",
     "flow_video_showcase",
     "flow_first_strokes",
     "flow_use_cases",
