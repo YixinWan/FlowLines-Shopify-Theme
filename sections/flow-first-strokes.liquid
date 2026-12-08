@@ -33,6 +33,25 @@
             {% endif %}
           {% endfor %}
         </div>
+        {% if section.settings.fun_art != blank %}
+          <div class="flow-first-strokes__column">
+            <h3>{{ section.settings.fun_heading | escape }}</h3>
+            {% for block in section.blocks %}
+              {% if block.type == 'fun_card' %}
+                <figure class="flow-first-strokes__card" {{ block.shopify_attributes }}>
+                  <div class="flow-first-strokes__crop flow-first-strokes__fun-crop" data-crop="{{ block.settings.crop }}">
+                    {% if block.settings.image != blank %}
+                      {{ block.settings.image | image_url: width: 1200 | image_tag: class: 'flow-first-strokes__single', alt: block.settings.alt, loading: 'lazy' }}
+                    {% else %}
+                      {{ section.settings.fun_art | image_url: width: 1866 | image_tag: class: 'flow-first-strokes__atlas', alt: block.settings.alt, loading: 'lazy' }}
+                    {% endif %}
+                  </div>
+                  <figcaption>{{ block.settings.caption | escape }}</figcaption>
+                </figure>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
     {% endif %}
   </div>
@@ -68,9 +87,12 @@
     {"type":"text","id":"image_url","label":"Image URL","default":"https://cdn.shopify.com/s/files/1/0825/9462/7823/files/7b2848752375_wide_well_lit_promotional_webpage_section_with_a.png?v=1796629335"},
     {"type":"text","id":"image_alt","label":"Image description","default":"A child and an adult creating landscape artwork side by side"},
     {"type":"text","id":"start_heading","label":"Start heading","default":"START"},
-    {"type":"image_picker","id":"start_art","label":"START image source"}
+    {"type":"image_picker","id":"start_art","label":"START image source"},
+    {"type":"text","id":"fun_heading","label":"Fun heading","default":"FUN"},
+    {"type":"image_picker","id":"fun_art","label":"FUN image source"}
   ],
-  "blocks":[{"type":"start_card","name":"Start card","settings":[{"type":"image_picker","id":"image","label":"Individual image (optional)"},{"type":"select","id":"crop","label":"Source position","options":[{"value":"tl","label":"Top left"},{"value":"tr","label":"Top right"},{"value":"bl","label":"Bottom left"},{"value":"br","label":"Bottom right"}],"default":"tl"},{"type":"text","id":"alt","label":"Image description"},{"type":"text","id":"caption","label":"Caption"}]}],
+  "blocks":[{"type":"start_card","name":"Start card","settings":[{"type":"image_picker","id":"image","label":"Individual image (optional)"},{"type":"select","id":"crop","label":"Source position","options":[{"value":"tl","label":"Top left"},{"value":"tr","label":"Top right"},{"value":"bl","label":"Bottom left"},{"value":"br","label":"Bottom right"}],"default":"tl"},{"type":"text","id":"alt","label":"Image description"},{"type":"text","id":"caption","label":"Caption"}]},
+    {"type":"fun_card","name":"Fun card","settings":[{"type":"image_picker","id":"image","label":"Individual image (optional)"},{"type":"select","id":"crop","label":"Source position","options":[{"value":"tl","label":"Top left"},{"value":"tr","label":"Top right"},{"value":"bl","label":"Bottom left"},{"value":"br","label":"Bottom right"}],"default":"tl"},{"type":"text","id":"alt","label":"Image description"},{"type":"text","id":"caption","label":"Caption"}]}],
   "presets": [{"name":"Flowlines first strokes"}]
 }
 {% endschema %}

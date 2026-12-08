@@ -1214,13 +1214,49 @@
             "alt": "A smiling woman holding her cartoon self-portrait",
             "caption": "Create something you’re proud of."
           }
+        },
+        "fun_surfaces": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "tl",
+            "alt": "Artwork on paper, canvas, wood, fabric, ceramic, wall and clear plastic",
+            "caption": "Turn everyday surfaces into your canvas."
+          }
+        },
+        "fun_inspiration": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "tr",
+            "alt": "Family, pets, travel memories, music and playful illustrations",
+            "caption": "Draw whatever makes you happy."
+          }
+        },
+        "fun_editing": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "bl",
+            "alt": "Portrait editing from background cleanup to illustration",
+            "caption": "Reimagine your favorite photos."
+          }
+        },
+        "fun_collage": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "br",
+            "alt": "A creative collage combining photos, a landscape and decorative motifs",
+            "caption": "Mix and match to make it yours."
+          }
         }
       },
       "block_order": [
         "start_guidance",
         "start_simplify",
         "start_materials",
-        "start_confidence"
+        "start_confidence",
+        "fun_surfaces",
+        "fun_inspiration",
+        "fun_editing",
+        "fun_collage"
       ],
       "name": "Flowlines first strokes",
       "settings": {
@@ -1228,7 +1264,9 @@
         "image_url": "https://cdn.shopify.com/s/files/1/0825/9462/7823/files/00842a4d2a4a_a_bright_warm_overhead_flat_lay_scene_on_a_wooden.png?v=1796632276",
         "image_alt": "A child and an adult creating landscape artwork side by side",
         "start_heading": "START",
-        "start_art": "shopify://shop_images/8a651c7f1da5_a_clean_warm_photorealistic_styled_product_featu.png"
+        "start_art": "shopify://shop_images/8a651c7f1da5_a_clean_warm_photorealistic_styled_product_featu.png",
+        "fun_heading": "FUN",
+        "fun_art": "shopify://shop_images/3c7ab54ebda3_chat-file.png"
       }
     }
   },
