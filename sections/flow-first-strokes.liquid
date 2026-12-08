@@ -34,6 +34,7 @@
           {% endfor %}
         </div>
         {% if section.settings.fun_art != blank %}
+          <span class="flow-first-strokes__with">{{ section.settings.with_heading | escape }}</span>
           <div class="flow-first-strokes__column">
             <h3>{{ section.settings.fun_heading | escape }}</h3>
             {% for block in section.blocks %}
@@ -65,7 +66,7 @@
   .flow-first-strokes__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
   @media(max-width:760px){.flow-first-strokes{padding:42px 18px 54px}.flow-first-strokes h2{font-size:clamp(30px,8vw,40px);margin-bottom:20px}.flow-first-strokes__media{border-radius:10px}.flow-first-strokes__media img{height:100%}}
   @media(prefers-reduced-motion:reduce){.flow-first-strokes__media img{transition:none}}
-  .flow-first-strokes__features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:clamp(36px,5vw,64px)}
+  .flow-first-strokes__features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;gap:clamp(76px,9vw,128px);margin-top:clamp(36px,5vw,64px)}
   .flow-first-strokes__column h3{text-align:center;margin:0 0 24px;font-size:clamp(30px,4vw,52px);font-weight:650;color:#202326}
   .flow-first-strokes__card{margin:0 0 24px}
   .flow-first-strokes__crop{position:relative;aspect-ratio:905/362;overflow:hidden;border-radius:14px;background:#f3f1ed}
@@ -77,6 +78,9 @@
   .flow-first-strokes__crop[data-crop="br"] .flow-first-strokes__atlas{left:-104.09%;top:-112.43%}
   .flow-first-strokes__card figcaption{text-align:center;margin:12px 0 0;color:#202326;font-size:clamp(15px,1.4vw,19px);line-height:1.5}
   @media(max-width:760px){.flow-first-strokes__features{grid-template-columns:1fr}.flow-first-strokes__crop{border-radius:10px}}
+  .flow-first-strokes__column h3{line-height:1.2}
+  .flow-first-strokes__with{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;height:clamp(36px,4.8vw,62.4px);font-size:clamp(18px,2vw,27px);font-weight:400;line-height:1.2;color:#202326}
+  @media(max-width:760px){.flow-first-strokes__with{position:static;transform:none;height:auto;font-size:20px;margin:16px 0 12px}.flow-first-strokes__features{gap:0}.flow-first-strokes__column:last-child h3{margin-top:0}}
 </style>
 
 {% schema %}
@@ -88,6 +92,7 @@
     {"type":"text","id":"image_alt","label":"Image description","default":"A child and an adult creating landscape artwork side by side"},
     {"type":"text","id":"start_heading","label":"Start heading","default":"START"},
     {"type":"image_picker","id":"start_art","label":"START image source"},
+    {"type":"text","id":"with_heading","label":"Connecting word","default":"with"},
     {"type":"text","id":"fun_heading","label":"Fun heading","default":"FUN"},
     {"type":"image_picker","id":"fun_art","label":"FUN image source"}
   ],
