@@ -71,10 +71,6 @@
         "caption_6": "A phone case made personal."
       }
     },
-    "flow_email_signup": {
-      "type": "flow-email-signup",
-      "settings": {}
-    },
     "flow_video_showcase": {
       "type": "flow-video-showcase",
       "custom_css": [
@@ -85,6 +81,10 @@
         "display_mode": "video",
         "video": "shopify://files/videos/flowlines-video-draft.mp4"
       }
+    },
+    "flow_email_signup": {
+      "type": "flow-email-signup",
+      "settings": {}
     },
     "flow_first_strokes": {
       "type": "flow-first-strokes",
