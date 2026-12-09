@@ -1,5 +1,5 @@
 <section class="fl-breakout" id="flowlines-featured-art" aria-labelledby="art-heading-{{ section.id }}">
-<div class="fl-breakout__inner"><header class="fl-breakout__intro"><div><small>{{ section.settings.eyebrow | escape }}</small><h2 id="art-heading-{{ section.id }}">{{ section.settings.heading | escape | newline_to_br }}</h2></div><p>{{ section.settings.description | escape }}</p></header>
+<div class="fl-breakout__inner"><header class="fl-breakout__intro"><div><h2 id="art-heading-{{ section.id }}">{{ section.settings.heading | escape | newline_to_br }}</h2></div><p>{{ section.settings.description | escape }}</p></header>
 <div class="fl-breakout__gallery" role="list" aria-label="Featured artwork" tabindex="0">
 {% for i in (1..4) %}
 {% liquid
@@ -167,7 +167,6 @@ assign fg = section.settings[fk]
 </script>
 {% schema %}
 {"name":"Breakout gallery","settings":[
-{"type":"text","id":"eyebrow","label":"Small heading","default":"CREATIVE GALLERY"},
 {"type":"textarea","id":"heading","label":"Main heading","default":"Your ideas. Out of the frame."},
 {"type":"textarea","id":"description","label":"Description","default":"Real creations by our users, in everyday life."},
 {"type":"url","id":"cta_link","label":"Explore link"},
@@ -230,4 +229,12 @@ assign fg = section.settings[fk]
 .fl-breakout__stage{height:clamp(307px,28.4vw,434px)}
 .fl-breakout__gallery{padding-bottom:170px}
 @media(max-width:720px){.fl-breakout{padding-top:24px}.fl-breakout h2{font-size:clamp(32px,8vw,42px)}.fl-breakout__item{flex-basis:80vw}.fl-breakout__stage{height:86vw}.fl-breakout__gallery{padding-bottom:140px}}
+</style>
+<style>
+.fl-breakout{padding-top:18px;padding-bottom:14px}
+.fl-breakout h2{margin:0 auto 12px}
+.fl-breakout__gallery{padding-top:92px;padding-bottom:128px}
+.fl-breakout__item{flex-basis:clamp(298px,31.4vw,486px)}
+.fl-breakout__stage{height:clamp(322px,29.8vw,456px)}
+@media(max-width:720px){.fl-breakout{padding-top:16px;padding-bottom:10px}.fl-breakout h2{margin:0 auto 12px}.fl-breakout__gallery{padding-top:82px;padding-bottom:105px}.fl-breakout__item{flex-basis:84vw}.fl-breakout__stage{height:90vw}}
 </style>
