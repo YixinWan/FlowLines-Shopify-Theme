@@ -5,7 +5,7 @@
   <div class="fl-hero__shade"></div>
   <div class="fl-hero__content">
     <span class="fl-hero__eyebrow">FLOWLINES · CREATE WITH CONFIDENCE</span>
-    <h1>{{ section.settings.title_1 | escape }}</h1>
+    <h1>{{ section.settings.title_1 | escape | newline_to_br }}</h1>
     <p>{{ section.settings.text_1 | escape }}</p>
     <a class="fl-hero__cta" href="/#waitlist">Join Waitlist <span aria-hidden="true">↗</span></a>
   </div>
@@ -23,5 +23,11 @@
 @media(max-width:749px){#flow-hero-{{ section.id }}{height:650px}#flow-hero-{{ section.id }} .fl-hero__image{object-position:60% center}#flow-hero-{{ section.id }} .fl-hero__shade{background:linear-gradient(0deg,rgba(10,18,22,.68),rgba(10,18,22,.28) 78%)}#flow-hero-{{ section.id }} .fl-hero__content{padding:72px 24px 100px}#flow-hero-{{ section.id }} h1{font-size:clamp(38px,10vw,52px)}#flow-hero-{{ section.id }} p{font-size:18px}}
 </style>
 {% schema %}
-{"name":"Flowlines hero","settings":[{"type":"image_picker","id":"image_1","label":"Hero image"},{"type":"text","id":"title_1","label":"Headline","default":"Find your flow. Paint your masterpiece."},{"type":"text","id":"text_1","label":"Description","default":"An intelligent drawing assistant that helps beginners create original artwork on paper."}],"presets":[{"name":"Flowlines hero"}]}
+{"name":"Flowlines hero","settings":[{"type":"image_picker","id":"image_1","label":"Hero image"},{"type":"textarea","id":"title_1","label":"Headline","default":"Find your flow. Paint your masterpiece."},{"type":"text","id":"text_1","label":"Description","default":"An intelligent drawing assistant that helps beginners create original artwork on paper."}],"presets":[{"name":"Flowlines hero"}]}
 {% endschema %}
+<style>
+#flow-hero-{{ section.id }} h1{max-width:1000px;font-size:clamp(44px,5vw,72px);white-space:nowrap}
+#flow-hero-{{ section.id }} .fl-hero__cta{background:#514b46;color:#fff}
+#flow-hero-{{ section.id }} .fl-hero__cta:hover{background:#37312d;color:#fff}
+@media(max-width:749px){#flow-hero-{{ section.id }} h1{font-size:clamp(22px,7vw,32px);letter-spacing:-.055em}}
+</style>
