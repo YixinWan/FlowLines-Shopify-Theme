@@ -3,7 +3,7 @@
     <div class="fl-signup__copy"><span>{{ section.settings.eyebrow | escape }}</span><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.intro | escape }}</p></div>
     <div class="fl-signup__form">
       <ul class="fl-signup__benefits" role="list">
-        <li>{{ section.settings.benefit_1 | escape }}</li><li>{{ section.settings.benefit_2 | escape }}</li><li>{{ section.settings.benefit_3 | escape }}</li><li>{{ section.settings.benefit_4 | escape }}</li>
+        <li>{{ section.settings.benefit_2 | escape }}</li><li>{{ section.settings.benefit_3 | escape }}</li><li>{{ section.settings.benefit_4 | escape }}</li>
       </ul>
       {% form 'customer', id: 'FlowlinesEarlySignup' %}
         <input type="hidden" name="contact[tags]" value="newsletter,flowlines-early-access">
@@ -14,13 +14,13 @@
   </div>
 </section>
 <style>
-.fl-signup{background:#24221f;color:#fff;padding:26px 40px 32px}
+.fl-signup{background:#514b46;color:#fff;padding:22px 40px 25px}
 .fl-signup__inner{max-width:1420px;margin:0 auto;display:grid;grid-template-columns: minmax(0, .78fr) minmax(0,1.22fr);gap:8%;align-items:start}
 .fl-signup__copy>span{font-size:11px;letter-spacing:.17em;font-weight:700;color:#e0c4a0}
 .fl-signup h2{font-family:Georgia,serif;font-size:clamp(36px,3.3vw,50px);font-weight:400;letter-spacing:-.045em;line-height:1;margin:13px 0 17px;max-width:390px}
 .fl-signup__copy p{font-size:15px;line-height:1.5;margin:0;max-width:460px}
-.fl-signup__benefits{list-style:none;padding:0;margin:0 0 20px}
-.fl-signup__benefits li{position:relative;border-top:1px solid #655f58;padding:11px 0 11px 28px;font-size:15px;line-height:1.4}
+.fl-signup__benefits{list-style:none;padding:0;margin:0 0 12px}
+.fl-signup__benefits li{position:relative;border-top:1px solid #655f58;padding:8px 0 8px 28px;font-size:15px;line-height:1.4}
 .fl-signup__benefits li:last-child{border-bottom:1px solid #655f58}
 .fl-signup__benefits li::before{content:"*";position:absolute;left:0;color:#e0c4a0}
 .fl-signup__fields{display:flex;background:#f4f0e8;border-radius:5px;padding:3px;min-height:58px}
@@ -28,9 +28,9 @@
 .fl-signup__fields button{border:0;border-radius:4px;background:#d5ba8d;color:#1d1b18;padding:0 38px;font-weight:700;cursor:pointer}
 .fl-signup__fields :focus-visible{outline:2px solid #fff;outline-offset:3px}
 .fl-signup__message{font-size:13px;color:#d7efdc}.fl-signup__message--error{color:#ffd0c9}
-@media(max-width:800px){.fl-signup{padding:45px 20px}.fl-signup__inner{grid-template-columns:1fr;gap:28px}}
+@media(max-width:800px){.fl-signup{padding:32px 20px}.fl-signup__inner{grid-template-columns:1fr;gap:28px}}
 @media(max-width:480px){.fl-signup__fields{flex-direction:column;gap:3px}.fl-signup__fields input,.fl-signup__fields button{min-height:52px;width:100%}}
 </style>
 {% schema %}
-{"name":"Flowlines email signup","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"THE EARLY CIRCLE"},{"type":"text","id":"heading","label":"Heading","default":"Join the Flowlines waitlist."},{"type":"textarea","id":"intro","label":"Intro","default":"Be among the first to create with Flowlines One and help shape what comes next."},{"type":"text","id":"benefit_1","label":"Benefit 1","default":"Early access to new product features"},{"type":"text","id":"benefit_2","label":"Benefit 2","default":"A chance to be selected for free early product testing, with a product sent to you"},{"type":"text","id":"benefit_3","label":"Benefit 3","default":"Special early-member pricing when Flowlines One launches"},{"type":"text","id":"benefit_4","label":"Benefit 4","default":"Invitation to the official Flowlines Facebook group"},{"type":"text","id":"email_placeholder","label":"Email placeholder","default":"Enter your email"},{"type":"text","id":"button_label","label":"Button label","default":"Join waitlist"}],"presets":[{"name":"Flowlines email signup"}]}
+{"name":"Flowlines email signup","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"THE EARLY CIRCLE"},{"type":"text","id":"heading","label":"Heading","default":"Join the Flowlines waitlist."},{"type":"textarea","id":"intro","label":"Intro","default":"Be among the first to create with Flowlines One and help shape what comes next."},{"type":"text","id":"benefit_2","label":"Benefit 2","default":"A chance to be selected for free early product testing, with a product sent to you"},{"type":"text","id":"benefit_3","label":"Benefit 3","default":"Special early-member pricing when Flowlines One launches"},{"type":"text","id":"benefit_4","label":"Benefit 4","default":"Invitation to the official Flowlines Facebook group"},{"type":"text","id":"email_placeholder","label":"Email placeholder","default":"Enter your email"},{"type":"text","id":"button_label","label":"Button label","default":"Join waitlist"}],"presets":[{"name":"Flowlines email signup"}]}
 {% endschema %}

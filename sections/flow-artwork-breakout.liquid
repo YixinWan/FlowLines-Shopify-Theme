@@ -17,7 +17,7 @@ assign fg = section.settings[fk]
 {% if i == 1 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-canvas-tote-cutout-v2.png?v=1796113043" loading="lazy" alt=""></div>{% elsif i == 5 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-paper-artwork-cutout.png?v=1796113053" loading="lazy" alt=""></div>{% elsif fg != blank %}<div class="fl-breakout__cutout">{{ fg | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 720px) 87vw, 38vw', alt: '' }}</div>{% endif %}</div>
 <div class="fl-breakout__caption"><h3>{{ section.settings[tk] | escape }}</h3><p>{{ section.settings[ck] | escape }}</p></div></article>
 {% endfor %}</div>
-<button class="fl-breakout__pause" type="button" aria-pressed="false">Pause gallery</button><p class="fl-breakout__note">{{ section.settings.note | escape }}</p></div></section>
+<p class="fl-breakout__note">{{ section.settings.note | escape }}</p></div></section>
 <style>
 .fl-breakout{background:#fffcf7;color:#302b28;padding:90px 0 72px;overflow:hidden}.fl-breakout__inner{max-width:1480px;margin:auto;padding:0 clamp(20px,4vw,58px)}
 .fl-breakout__intro{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:20px}.fl-breakout__intro small{font-size:12px;font-weight:700;letter-spacing:.2em;color:#987363}
@@ -152,24 +152,17 @@ assign fg = section.settings[fk]
     rail.appendChild(clone);
   }
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let paused=false,last=0,raf=0,resumeTimer,explicitPause=false;
+  let last=0,raf=0;
   const limit=()=>rail.children[original.length].offsetLeft-rail.children[0].offsetLeft;
   function tick(t){
     if(!root.isConnected){cancelAnimationFrame(raf);return}
-    if(!paused&&!explicitPause&&!reduced.matches&&!document.hidden){
+    if(!reduced.matches&&!document.hidden){
       const elapsed=Math.min(t-last,40);
       rail.scrollLeft+=elapsed*.067;
       if(rail.scrollLeft>=limit())rail.scrollLeft-=limit();
     }
     last=t;raf=requestAnimationFrame(tick);
   }
-  rail.addEventListener('pointerenter',()=>paused=true);
-  rail.addEventListener('pointerleave',()=>paused=false);
-  rail.addEventListener('focusin',()=>paused=true);
-  rail.addEventListener('focusout',()=>paused=false);
-  rail.addEventListener('touchstart',()=>{clearTimeout(resumeTimer);paused=true},{passive:true});
-  rail.addEventListener('touchend',()=>{resumeTimer=setTimeout(()=>paused=false,1800)},{passive:true});
-  root.querySelector(".fl-breakout__pause").addEventListener("click",function(){explicitPause=!explicitPause;this.textContent=explicitPause?"Play gallery":"Pause gallery";this.setAttribute("aria-pressed",String(explicitPause));});
   raf=requestAnimationFrame(tick);
 })();
 </script>
@@ -197,4 +190,15 @@ assign fg = section.settings[fk]
 .fl-breakout__stage{height:clamp(266px,24.5vw,364px)}
 @media(max-width:720px){.fl-breakout h2{font-size:clamp(32px,7.7vw,43px)}.fl-breakout__item{flex-basis:56vw}.fl-breakout__stage{height:63vw}}
 </style>
-<style>.fl-breakout__pause{display:block;margin:12px auto 0;padding:8px 15px;border:1px solid #8d594b;border-radius:20px;background:#fff;color:#542318;cursor:pointer}.fl-breakout__pause:focus-visible{outline:2px solid #542318;outline-offset:3px}</style>
+<style>
+/* Scale the artwork itself as well as the cards; keep caption text untouched. */
+.fl-breakout{padding-top:48px;padding-bottom:32px}
+.fl-breakout__intro{margin-bottom:20px}
+.fl-breakout h2{font-size:clamp(30px,3.1vw,46px)}
+.fl-breakout__gallery{padding-top:48px;padding-bottom:58px;margin-top:0;margin-bottom:-35px;gap:clamp(18px,2.5vw,40px)}
+.fl-breakout__item{flex-basis:clamp(190px,20vw,310px)}
+.fl-breakout__stage{height:clamp(205px,19vw,290px);transform:scale(.7);transform-origin:center center}
+.fl-breakout__caption,.fl-breakout__item--plain .fl-breakout__caption{margin-top:6px}
+.fl-breakout__note{margin-top:4px}
+@media(max-width:720px){.fl-breakout{padding-top:40px;padding-bottom:30px}.fl-breakout__intro{margin-bottom:12px}.fl-breakout h2{font-size:clamp(27px,6vw,36px)}.fl-breakout__gallery{padding-top:40px;padding-bottom:52px;margin-bottom:-25px;gap:14px}.fl-breakout__item{flex-basis:54vw}.fl-breakout__stage{height:58vw}.fl-breakout__caption,.fl-breakout__item--plain .fl-breakout__caption{margin-top:0}}
+</style>

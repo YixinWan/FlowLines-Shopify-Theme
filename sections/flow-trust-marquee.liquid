@@ -26,39 +26,19 @@
       <div class="flow-trust__group" aria-hidden="true">{{ trust_items }}</div>
     </div>
   </div>
-  <button class="flow-trust__toggle" type="button" aria-pressed="false" data-trust-toggle>
-    <span data-trust-toggle-label>{{ section.settings.pause_label | escape }}</span>
-  </button>
-  <script>
-    (() => {
-      const root = document.currentScript.closest('[data-flow-trust]');
-      if (!root || root.dataset.trustReady) return;
-      root.dataset.trustReady = 'true';
-      const button = root.querySelector('[data-trust-toggle]');
-      const label = root.querySelector('[data-trust-toggle-label]');
-      button?.addEventListener('click', () => {
-        const paused = root.classList.toggle('is-paused');
-        button.setAttribute('aria-pressed', String(paused));
-        label.textContent = paused ? {{ section.settings.play_label | json }} : {{ section.settings.pause_label | json }};
-      });
-    })();
-  </script>
 </section>
 <style>
-  .flow-trust{position:relative;overflow:hidden;background:#f3f1ed;color:#51483f;border-block:1px solid #ddd8d1;padding:13px 0 28px}
+  .flow-trust{position:relative;overflow:hidden;background:#f3f1ed;color:#51483f;border-block:1px solid #ddd8d1;padding:13px 0 13px}
   .flow-trust__viewport{overflow:hidden}
   .flow-trust__track{display:flex;width:max-content;animation:flow-trust-scroll {{ section.settings.duration }}s linear infinite}
-  .flow-trust:hover .flow-trust__track,.flow-trust:focus-within .flow-trust__track,.flow-trust.is-paused .flow-trust__track{animation-play-state:paused}
+  .flow-trust:focus-within .flow-trust__track{animation-play-state:paused}
   .flow-trust__group{display:flex;align-items:center;gap:clamp(28px,5vw,72px);padding-inline:clamp(28px,5vw,72px);white-space:nowrap}
   .flow-trust__item{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px;font-weight:500;letter-spacing:.045em}
   .flow-trust__brand img{width:auto;max-width:150px;max-height:36px;object-fit:contain}
   .flow-trust__wordmark{font-size:18px;font-weight:700;letter-spacing:.08em}
   .flow-trust__certification img{width:auto;max-width:70px;max-height:34px;object-fit:contain}
   .flow-trust__separator{font-size:24px;color:#a29789}
-  .flow-trust__toggle{position:absolute;right:12px;bottom:5px;border:0;background:transparent;color:#51483f;font:inherit;font-size:11px;text-decoration:underline;text-underline-offset:3px;padding:4px 8px;cursor:pointer}
-  .flow-trust__toggle:focus-visible{outline:2px solid #51483f;outline-offset:2px}
   @keyframes flow-trust-scroll{to{transform:translateX(-50%)}}
-  @media(max-width:700px){.flow-trust{padding-top:10px}.flow-trust__group{gap:28px;padding-inline:28px}.flow-trust__item{font-size:12px;gap:8px}.flow-trust__wordmark{font-size:16px}.flow-trust__toggle{right:8px;bottom:3px}}
   @media(prefers-reduced-motion:reduce){.flow-trust__track{animation:none}}
 </style>
 {% schema %}
@@ -71,9 +51,7 @@
     {"type":"text","id":"certification_name","label":"Certification organization name","default":"Add verified organization name"},
     {"type":"text","id":"presale_claim","label":"Verified pre-sale claim","default":"Add verified pre-sale total"},
     {"type":"checkbox","id":"show_presale_claim","label":"Show verified pre-sale claim","default":false},{"type":"range","id":"duration","label":"Scroll duration","min":20,"max":80,"step":5,"unit":"s","default":35},
-    {"type":"text","id":"accessibility_label","label":"Accessibility label","default":"Flowlines brand and verified trust information"},
-    {"type":"text","id":"pause_label","label":"Pause control label","default":"Pause"},
-    {"type":"text","id":"play_label","label":"Play control label","default":"Play"}
+    {"type":"text","id":"accessibility_label","label":"Accessibility label","default":"Flowlines brand and verified trust information"}
   ],
   "presets":[{"name":"Flowlines trust marquee"}]
 }
