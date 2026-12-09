@@ -11,6 +11,7 @@
   "sections": {
     "flow_hero_slider": {
       "type": "flow-hero-slideshow",
+      "name": "Hero",
       "settings": {
         "image_1": "shopify://shop_images/flowlines-creative-session.jpg",
         "title_1": "Find your flow.\nPaint your masterpiece.",
@@ -19,7 +20,7 @@
     },
     "flow_trust_marquee": {
       "type": "flow-trust-marquee",
-      "name": "Flowlines trust marquee",
+      "name": "Trust marquee",
       "settings": {
         "brand_logo": "shopify://shop_images/flowlines.png",
         "brand_name": "Flowlines",
@@ -63,6 +64,7 @@
     },
     "flow_video_showcase": {
       "type": "flow-video-showcase",
+      "name": "TVC",
       "settings": {
         "display_mode": "video",
         "video": "shopify://files/videos/Flowlines-demo短片.mp4",
@@ -72,6 +74,7 @@
     },
     "flow_email_signup": {
       "type": "flow-email-signup",
+      "name": "Email signup",
       "settings": {
         "eyebrow": "THE EARLY CIRCLE",
         "heading": "Join the Flowlines waitlist.",
@@ -129,7 +132,7 @@
         "everyday",
         "more_ways"
       ],
-      "name": "Flowlines use cases",
+      "name": "Main values",
       "settings": {
         "heading": "What You Can Do With Flowlines",
         "link_label": "",
