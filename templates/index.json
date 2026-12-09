@@ -62,6 +62,14 @@
         "caption_6": "A phone case made personal."
       }
     },
+    "flow_video_showcase": {
+      "type": "flow-video-showcase",
+      "name": "TVC",
+      "settings": {
+        "display_mode": "video",
+        "video": "shopify://files/videos/flowlines-video-draft.mp4"
+      }
+    },
     "flow_email_signup": {
       "type": "flow-email-signup",
       "settings": {
@@ -302,14 +310,6 @@
     "flow_app_journey": {
       "type": "flow-app-journey",
       "settings": {}
-    },
-    "flow_video_showcase": {
-      "type": "flow-video-showcase",
-      "name": "TVC",
-      "settings": {
-        "display_mode": "animated_flow",
-        "video": "shopify://files/videos/flowlines-video-draft.mp4"
-      }
     },
     "flow_creative_surfaces": {
       "type": "flow-creative-surfaces",
