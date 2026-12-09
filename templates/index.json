@@ -206,6 +206,7 @@
         "comparison_6",
         "comparison_7"
       ],
+      "name": "Pain points",
       "settings": {
         "eyebrow": "THE CREATIVE BLOCK",
         "title_first": "You have the idea.",
@@ -305,6 +306,83 @@
         "with_heading": "with",
         "fun_heading": "FUN",
         "fun_art": "shopify://shop_images/3c7ab54ebda3_chat-file.png"
+      }
+    },
+    "flow_creation_pains_LrHRYY": {
+      "type": "flow-creation-pains",
+      "blocks": {
+        "comparison_XaCWra": {
+          "type": "comparison",
+          "settings": {
+            "title": "Draw your own images",
+            "body": "Tired of fixed designs and long waits? Use your own images and start anytime.",
+            "pain": "shopify://shop_images/1c57c6ee55aa_chat-file.png",
+            "solution": "shopify://shop_images/fd40a2e6e4d4_chat-file.png"
+          }
+        },
+        "comparison_4WU3A8": {
+          "type": "comparison",
+          "settings": {
+            "title": "Get the shapes right",
+            "body": "Struggling with proportions? Follow the projected outlines.",
+            "pain": "shopify://shop_images/ac6828dc3598_chat-file.png",
+            "solution": "shopify://shop_images/4b62813041cc_chat-file.png"
+          }
+        },
+        "comparison_BmR6nL": {
+          "type": "comparison",
+          "settings": {
+            "title": "Know your next step",
+            "body": "Not sure where to start? Follow simple, guided steps.",
+            "pain": "shopify://shop_images/610f8038c457_chat-file.png",
+            "solution": "shopify://shop_images/154f00c0b0b5_mug.png"
+          }
+        },
+        "comparison_7wQyAc": {
+          "type": "comparison",
+          "settings": {
+            "title": "Create with confidence",
+            "body": "Less frustration. More artwork you’re proud of.",
+            "pain": "shopify://shop_images/d4bab81e4a7d_chat-file.png",
+            "solution": "shopify://shop_images/5de24cef30fd_chat-file.png"
+          }
+        },
+        "comparison_JwTqnK": {
+          "type": "comparison",
+          "settings": {
+            "title": "Grow together",
+            "body": "Share freely with a supportive creative community.",
+            "pain": "shopify://shop_images/30ca59f36ce4_chat-file.png",
+            "solution": "shopify://shop_images/e4563c0c2556_chat-file.png"
+          }
+        },
+        "comparison_dW4fxD": {
+          "type": "comparison",
+          "settings": {
+            "title": "See your progress",
+            "body": "Capture each creation and watch yourself grow.",
+            "pain": "shopify://shop_images/8e791781e794_a_black_and_white_photo_of_a_cozy_indoor_art_works.png",
+            "solution": "shopify://shop_images/c68d97fca0e9_a_warm_cozy_indoor_scene_a_young_adult_white_li.png"
+          }
+        }
+      },
+      "block_order": [
+        "comparison_XaCWra",
+        "comparison_4WU3A8",
+        "comparison_BmR6nL",
+        "comparison_7wQyAc",
+        "comparison_JwTqnK",
+        "comparison_dW4fxD"
+      ],
+      "settings": {
+        "eyebrow": "THE CREATIVE BLOCK",
+        "title_first": "You have the idea.",
+        "title_second": "Where do you begin?",
+        "intro": "Turn creative challenges into moments of joy.",
+        "outro_first": "The hardest part is starting.",
+        "outro_second": "Flowlines helps you take the first step.",
+        "link_label": "Discover your creative toolkit ↘",
+        "link_url": ""
       }
     },
     "flow_starter_cards": {
@@ -1385,6 +1463,7 @@
     "flow_use_cases",
     "flow_creation_pains",
     "flow_first_strokes",
+    "flow_creation_pains_LrHRYY",
     "flow_starter_cards",
     "flow_app_journey",
     "flow_creative_surfaces",
