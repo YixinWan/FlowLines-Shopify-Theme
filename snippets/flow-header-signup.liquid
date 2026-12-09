@@ -5,7 +5,7 @@
     <div class="flow-header-signup__fields">
       <label class="visually-hidden" for="FlowlinesHeaderEmail">Email address</label>
       <input id="FlowlinesHeaderEmail" type="email" name="contact[email]" placeholder="Your email" autocomplete="email" required value="{{ form.email | escape }}">
-      <button type="submit">Subscribe</button>
+      <button type="submit">Join Waitlist</button>
     </div>
     {% if form.posted_successfully? %}
       <span class="flow-header-signup__feedback" role="status">You're on the list!</span>
