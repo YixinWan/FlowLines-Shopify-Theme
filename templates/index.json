@@ -86,6 +86,136 @@
         "button_label": "Join waitlist"
       }
     },
+    "flow_use_cases": {
+      "type": "flow-use-cases",
+      "blocks": {
+        "beginners": {
+          "type": "use_case",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-creative-session.jpg",
+            "image_alt": "A person enjoying a Flowlines guided creative session",
+            "heading": "No experience needed",
+            "description": "Start creating with simple, guided steps—even if you have never drawn before."
+          }
+        },
+        "artwork": {
+          "type": "use_case",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-lakeside-village.png",
+            "image_alt": "Colorful artwork created with Flowlines",
+            "heading": "Make something uniquely yours",
+            "description": "Use Flowlines to turn your own ideas into one-of-a-kind artwork."
+          }
+        },
+        "everyday": {
+          "type": "use_case",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-product-studio.jpg",
+            "image_alt": "Flowlines projector in a calm creative studio",
+            "heading": "Enjoy a calming creative flow",
+            "description": "Settle into a relaxed, soothing, immersive process as light guides each step and making becomes a moment to unwind."
+          }
+        },
+        "more_ways": {
+          "type": "use_case",
+          "settings": {
+            "image": "shopify://shop_images/807c5bb1d3c0_a_bright_warm_sunlit_tabletop_still_life_of_pain.png",
+            "image_alt": "Hand-painted tote bag, ceramic mug and plate, phone case, wooden keychain and paper artwork",
+            "heading": "More ways to create",
+            "description": "Draw on different surfaces and turn all kinds of materials and ideas into playful projects."
+          }
+        }
+      },
+      "block_order": [
+        "beginners",
+        "artwork",
+        "everyday",
+        "more_ways"
+      ],
+      "name": "Main values",
+      "settings": {
+        "heading": "What Flowlines Can Do",
+        "link_label": "",
+        "link_url": ""
+      }
+    },
+    "flow_creation_pains": {
+      "type": "flow-creation-pains",
+      "blocks": {
+        "comparison_2": {
+          "type": "comparison",
+          "settings": {
+            "title": "Draw your own images",
+            "body": "Tired of fixed designs and long waits? Use your own images and start anytime.",
+            "pain": "shopify://shop_images/1c57c6ee55aa_chat-file.png",
+            "solution": "shopify://shop_images/fd40a2e6e4d4_chat-file.png"
+          }
+        },
+        "comparison_3": {
+          "type": "comparison",
+          "settings": {
+            "title": "Get the shapes right",
+            "body": "Struggling with proportions? Follow the projected outlines.",
+            "pain": "shopify://shop_images/ac6828dc3598_chat-file.png",
+            "solution": "shopify://shop_images/4b62813041cc_chat-file.png"
+          }
+        },
+        "comparison_4": {
+          "type": "comparison",
+          "settings": {
+            "title": "Know your next step",
+            "body": "Not sure where to start? Follow simple, guided steps.",
+            "pain": "shopify://shop_images/610f8038c457_chat-file.png",
+            "solution": "shopify://shop_images/154f00c0b0b5_mug.png"
+          }
+        },
+        "comparison_5": {
+          "type": "comparison",
+          "settings": {
+            "title": "Create with confidence",
+            "body": "Less frustration. More artwork you’re proud of.",
+            "pain": "shopify://shop_images/d4bab81e4a7d_chat-file.png",
+            "solution": "shopify://shop_images/5de24cef30fd_chat-file.png"
+          }
+        },
+        "comparison_6": {
+          "type": "comparison",
+          "settings": {
+            "title": "Grow together",
+            "body": "Share freely with a supportive creative community.",
+            "pain": "shopify://shop_images/30ca59f36ce4_chat-file.png",
+            "solution": "shopify://shop_images/e4563c0c2556_chat-file.png"
+          }
+        },
+        "comparison_7": {
+          "type": "comparison",
+          "settings": {
+            "title": "See your progress",
+            "body": "Capture each creation and watch yourself grow.",
+            "pain": "shopify://shop_images/8e791781e794_a_black_and_white_photo_of_a_cozy_indoor_art_works.png",
+            "solution": "shopify://shop_images/c68d97fca0e9_a_warm_cozy_indoor_scene_a_young_adult_white_li.png"
+          }
+        }
+      },
+      "block_order": [
+        "comparison_2",
+        "comparison_3",
+        "comparison_4",
+        "comparison_5",
+        "comparison_6",
+        "comparison_7"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "title_first": "You have the idea.",
+        "title_second": "Where do you begin?",
+        "intro": "Turn creative challenges into moments of joy.",
+        "outro_first": "The hardest part is starting.",
+        "outro_second": "Flowlines helps you take the first step.",
+        "link_label": "Discover your creative toolkit ↘",
+        "link_url": ""
+      }
+    },
     "flow_first_strokes": {
       "type": "flow-first-strokes",
       "blocks": {
@@ -176,136 +306,6 @@
         "fun_art": "shopify://shop_images/3c7ab54ebda3_chat-file.png"
       }
     },
-    "flow_use_cases": {
-      "type": "flow-use-cases",
-      "blocks": {
-        "beginners": {
-          "type": "use_case",
-          "settings": {
-            "image": "shopify://shop_images/flowlines-creative-session.jpg",
-            "image_alt": "A person enjoying a Flowlines guided creative session",
-            "heading": "No experience needed",
-            "description": "Start creating with simple, guided steps—even if you have never drawn before."
-          }
-        },
-        "artwork": {
-          "type": "use_case",
-          "settings": {
-            "image": "shopify://shop_images/flowlines-artwork-lakeside-village.png",
-            "image_alt": "Colorful artwork created with Flowlines",
-            "heading": "Make something uniquely yours",
-            "description": "Use Flowlines to turn your own ideas into one-of-a-kind artwork."
-          }
-        },
-        "everyday": {
-          "type": "use_case",
-          "settings": {
-            "image": "shopify://shop_images/flowlines-product-studio.jpg",
-            "image_alt": "Flowlines projector in a calm creative studio",
-            "heading": "Enjoy a calming creative flow",
-            "description": "Settle into a relaxed, soothing, immersive process as light guides each step and making becomes a moment to unwind."
-          }
-        },
-        "more_ways": {
-          "type": "use_case",
-          "settings": {
-            "image": "shopify://shop_images/807c5bb1d3c0_a_bright_warm_sunlit_tabletop_still_life_of_pain.png",
-            "image_alt": "Hand-painted tote bag, ceramic mug and plate, phone case, wooden keychain and paper artwork",
-            "heading": "More ways to create",
-            "description": "Draw on different surfaces and turn all kinds of materials and ideas into playful projects."
-          }
-        }
-      },
-      "block_order": [
-        "beginners",
-        "artwork",
-        "everyday",
-        "more_ways"
-      ],
-      "name": "Flowlines use cases",
-      "settings": {
-        "heading": "What Flowlines Can Do",
-        "link_label": "",
-        "link_url": ""
-      }
-    },
-    "flow_creation_pains": {
-      "type": "flow-creation-pains",
-      "blocks": {
-        "comparison_2": {
-          "type": "comparison",
-          "settings": {
-            "title": "Draw your own images",
-            "body": "Tired of fixed designs and long waits? Use your own images and start anytime.",
-            "pain": "shopify://shop_images/1c57c6ee55aa_chat-file.png",
-            "solution": "shopify://shop_images/fd40a2e6e4d4_chat-file.png"
-          }
-        },
-        "comparison_3": {
-          "type": "comparison",
-          "settings": {
-            "title": "Get the shapes right",
-            "body": "Struggling with proportions? Follow the projected outlines.",
-            "pain": "shopify://shop_images/ac6828dc3598_chat-file.png",
-            "solution": "shopify://shop_images/4b62813041cc_chat-file.png"
-          }
-        },
-        "comparison_4": {
-          "type": "comparison",
-          "settings": {
-            "title": "Know your next step",
-            "body": "Not sure where to start? Follow simple, guided steps.",
-            "pain": "shopify://shop_images/610f8038c457_chat-file.png",
-            "solution": "shopify://shop_images/154f00c0b0b5_mug.png"
-          }
-        },
-        "comparison_5": {
-          "type": "comparison",
-          "settings": {
-            "title": "Create with confidence",
-            "body": "Less frustration. More artwork you’re proud of.",
-            "pain": "shopify://shop_images/d4bab81e4a7d_chat-file.png",
-            "solution": "shopify://shop_images/5de24cef30fd_chat-file.png"
-          }
-        },
-        "comparison_6": {
-          "type": "comparison",
-          "settings": {
-            "title": "Grow together",
-            "body": "Share freely with a supportive creative community.",
-            "pain": "shopify://shop_images/30ca59f36ce4_chat-file.png",
-            "solution": "shopify://shop_images/e4563c0c2556_chat-file.png"
-          }
-        },
-        "comparison_7": {
-          "type": "comparison",
-          "settings": {
-            "title": "See your progress",
-            "body": "Capture each creation and watch yourself grow.",
-            "pain": "shopify://shop_images/8e791781e794_a_black_and_white_photo_of_a_cozy_indoor_art_works.png",
-            "solution": "shopify://shop_images/c68d97fca0e9_a_warm_cozy_indoor_scene_a_young_adult_white_li.png"
-          }
-        }
-      },
-      "block_order": [
-        "comparison_2",
-        "comparison_3",
-        "comparison_4",
-        "comparison_5",
-        "comparison_6",
-        "comparison_7"
-      ],
-      "settings": {
-        "eyebrow": "THE CREATIVE BLOCK",
-        "title_first": "You have the idea.",
-        "title_second": "Where do you begin?",
-        "intro": "Turn creative challenges into moments of joy.",
-        "outro_first": "The hardest part is starting.",
-        "outro_second": "Flowlines helps you take the first step.",
-        "link_label": "Discover your creative toolkit ↘",
-        "link_url": ""
-      }
-    },
     "flow_starter_cards": {
       "type": "flow-start-cards",
       "settings": {}
@@ -335,6 +335,7 @@
     },
     "flow_community": {
       "type": "flow-community-wall",
+      "disabled": true,
       "settings": {}
     },
     "flow_motion_reels": {
@@ -1119,7 +1120,7 @@
           ]
         }
       },
-      "name": "t:names.carousel",
+      "name": "Testers artwork",
       "settings": {
         "auto_scroll": true,
         "continuous_speed": 50,
@@ -1136,6 +1137,7 @@
     },
     "flow_faq_compact": {
       "type": "flow-faq-compact",
+      "disabled": true,
       "settings": {}
     },
     "17830645551c9338ce": {
@@ -1381,9 +1383,9 @@
     "flow_breakout_gallery",
     "flow_video_showcase",
     "flow_email_signup",
-    "flow_first_strokes",
     "flow_use_cases",
     "flow_creation_pains",
+    "flow_first_strokes",
     "flow_starter_cards",
     "flow_app_journey",
     "flow_creative_surfaces",
