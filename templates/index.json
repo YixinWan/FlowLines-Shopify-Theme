@@ -11,6 +11,7 @@
   "sections": {
     "flow_hero_slider": {
       "type": "flow-hero-slideshow",
+      "name": "Hero",
       "settings": {
         "image_1": "shopify://shop_images/flowlines-creative-session.jpg",
         "title_1": "Find your flow. Paint your masterpiece.",
@@ -19,7 +20,7 @@
     },
     "flow_trust_marquee": {
       "type": "flow-trust-marquee",
-      "name": "Flowlines trust marquee",
+      "name": "Trust marquee",
       "settings": {
         "brand_logo": "shopify://shop_images/flowlines.png",
         "brand_name": "Flowlines",
@@ -34,7 +35,6 @@
     "flow_breakout_gallery": {
       "type": "flow-artwork-breakout",
       "settings": {
-        "eyebrow": "CREATIVE GALLERY",
         "heading": "Your ideas. Out of the frame.",
         "description": "Real creations by our users, in everyday life.",
         "cta_link": "",
@@ -74,6 +74,7 @@
     },
     "flow_email_signup": {
       "type": "flow-email-signup",
+      "name": "Email signup",
       "settings": {
         "eyebrow": "THE EARLY CIRCLE",
         "heading": "Join the Flowlines waitlist.",
