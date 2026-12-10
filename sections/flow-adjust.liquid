@@ -1,0 +1,95 @@
+<section id="flow-adjust-{{ section.id }}" class="fl-adjust" aria-labelledby="flow-adjust-title-{{ section.id }}">
+  <div class="fl-adjust__inner">
+    <header class="fl-adjust__header">
+      <h2 id="flow-adjust-title-{{ section.id }}"><span>{{ section.settings.heading_lead | escape }}</span> {{ section.settings.heading_rest | escape }}</h2>
+      <p>{{ section.settings.intro | escape }}</p>
+    </header>
+    <div class="fl-adjust__stage">
+      <div class="fl-adjust__main">
+        {% if section.settings.main_image != blank %}
+          {{ section.settings.main_image | image_url: width: 1800 | image_tag: class: 'fl-adjust__hero-image', loading: 'lazy', alt: section.settings.main_alt }}
+        {% else %}
+          <img class="fl-adjust__hero-image" src="{{ 'flowlines-adjust-scene.png' | file_img_url: '1800x' }}" alt="{{ section.settings.main_alt | escape }}" width="1672" height="940" loading="lazy">
+        {% endif %}
+      </div>
+      <div class="fl-adjust__features" aria-label="Adjustment features">
+        <div class="fl-adjust__feature">
+          <span class="fl-adjust__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6v18m0-18-6 6m6-6 6 6M32 58V40m0 18-6-6m6 6 6-6M6 32h18M6 32l6-6m-6 6 6 6m46-6H40m18 0-6-6m6 6-6 6"/></svg></span>
+          <h3>{{ section.settings.feature_1 | escape }}</h3>
+        </div>
+        <div class="fl-adjust__feature">
+          <span class="fl-adjust__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 23V11h12M42 11h12v12M54 41v12H42M22 53H10V41"/><text x="32" y="39" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" stroke="none" fill="currentColor">3:4</text></svg></span>
+          <h3>{{ section.settings.feature_2 | escape }}</h3>
+        </div>
+        <div class="fl-adjust__feature">
+          <span class="fl-adjust__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17h30v30H17z"/><circle cx="17" cy="17" r="4"/><circle cx="47" cy="17" r="4"/><circle cx="17" cy="47" r="4"/><circle cx="47" cy="47" r="4"/></svg></span>
+          <h3>{{ section.settings.feature_3 | escape }}</h3>
+        </div>
+      </div>
+      <div class="fl-adjust__surfaces" aria-label="Artwork on four surfaces">
+        {% for number in (1..4) %}
+          {% assign image_key = 'surface_' | append: number %}
+          {% assign surface_image = section.settings[image_key] %}
+          <div class="fl-adjust__surface fl-adjust__surface--{{ number }}">
+            {% if surface_image != blank %}
+              {{ surface_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: 'Artwork on a creative surface' }}
+            {% else %}
+              <span class="fl-adjust__surface-crop" aria-hidden="true"></span>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="fl-adjust__note"><span class="fl-adjust__device-icon" aria-hidden="true"><svg viewBox="0 0 58 45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="12" width="18" height="31" rx="3"/><rect x="25" y="2" width="31" height="41" rx="3"/><path d="M9 38h4m23 0h9"/></svg></span>{{ section.settings.note | escape }}</p>
+  </div>
+</section>
+<style>
+  #flow-adjust-{{ section.id }}{background:#fffaf6;color:#4a2419;padding:clamp(72px,8vw,116px) 24px clamp(85px,10vw,140px);overflow:hidden}
+  #flow-adjust-{{ section.id }} .fl-adjust__inner{max-width:1500px;margin:0 auto}
+  #flow-adjust-{{ section.id }} .fl-adjust__header{text-align:center;margin:0 auto clamp(36px,4vw,58px)}
+  #flow-adjust-{{ section.id }} h2{font:700 clamp(42px,5.7vw,84px)/1.04 Georgia,serif;letter-spacing:-.045em;color:#4b2419;margin:0 0 18px}
+  #flow-adjust-{{ section.id }} h2 span{font-family:Arial,sans-serif;font-size:.72em;letter-spacing:-.055em;color:#291f1a;vertical-align:6%}
+  #flow-adjust-{{ section.id }} .fl-adjust__header p{font-size:clamp(16px,1.6vw,22px);line-height:1.45;color:#765c51;margin:0 auto;max-width:1230px}
+  #flow-adjust-{{ section.id }} .fl-adjust__stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.92fr);align-items:center;gap:clamp(30px,4vw,65px);position:relative;padding-bottom:150px}
+  #flow-adjust-{{ section.id }} .fl-adjust__main{aspect-ratio:1.8;min-width:0;border-radius:clamp(22px,2.6vw,40px);overflow:hidden;background:#ecd6c6;box-shadow:0 18px 36px #5f39251b;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  #flow-adjust-{{ section.id }}.is-visible .fl-adjust__main{opacity:1;transform:translateY(0)}
+  #flow-adjust-{{ section.id }} .fl-adjust__hero-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  #flow-adjust-{{ section.id }} .fl-adjust__features{display:grid;gap:clamp(23px,3vw,45px);align-content:center;padding:0 0 110px}
+  #flow-adjust-{{ section.id }} .fl-adjust__feature{display:flex;align-items:center;gap:clamp(18px,2vw,30px);opacity:0;transform:translateX(20px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+  #flow-adjust-{{ section.id }}.is-visible .fl-adjust__feature{opacity:1;transform:translateX(0)}
+  #flow-adjust-{{ section.id }}.is-visible .fl-adjust__feature:nth-child(2){transition-delay:.12s}
+  #flow-adjust-{{ section.id }}.is-visible .fl-adjust__feature:nth-child(3){transition-delay:.24s}
+  #flow-adjust-{{ section.id }} .fl-adjust__icon{display:grid;place-items:center;flex:0 0 clamp(72px,6.4vw,94px);width:clamp(72px,6.4vw,94px);height:clamp(72px,6.4vw,94px);border-radius:23px;background:#fff0e3;color:#7e3d21}
+  #flow-adjust-{{ section.id }} .fl-adjust__icon svg{width:54%;height:54%}
+  #flow-adjust-{{ section.id }} h3{font-size:clamp(19px,1.8vw,28px);font-weight:700;line-height:1.2;color:#43271d;margin:0}
+  #flow-adjust-{{ section.id }} .fl-adjust__surfaces{position:absolute;right:0;bottom:0;width:min(49%,690px);height:clamp(140px,15vw,225px);display:flex;align-items:center;justify-content:center;gap:0;pointer-events:none}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface{position:relative;flex:1 1 0;height:88%;overflow:hidden;border:6px solid #fff;border-radius:21px;background:#e9c9af;box-shadow:0 10px 22px #593b2a35;opacity:0;transform:translateY(22px) rotate(var(--turn));transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  #flow-adjust-{{ section.id }}.is-visible .fl-adjust__surface{opacity:1;transform:translateY(0) rotate(var(--turn))}
+  #flow-adjust-{{ section.id }}.is-visible .fl-adjust__surface:nth-child(2){transition-delay:.1s}
+  #flow-adjust-{{ section.id }}.is-visible .fl-adjust__surface:nth-child(3){transition-delay:.2s}
+  #flow-adjust-{{ section.id }}.is-visible .fl-adjust__surface:nth-child(4){transition-delay:.3s}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface--1{--turn:-9deg;z-index:1;margin-right:-8px}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface--2{--turn:5deg;z-index:2;margin-right:-8px}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface--3{--turn:-5deg;z-index:3;margin-right:-8px;height:98%}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface--4{--turn:8deg;z-index:4}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface img{display:block;width:100%;height:100%;object-fit:cover}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface-crop{display:block;width:100%;height:100%;background-image:url('{{ 'flowlines-adjust-surfaces.png' | file_img_url: '1800x' }}');background-size:400% 100%;background-repeat:no-repeat}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface--1 .fl-adjust__surface-crop{background-position:0% 50%}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface--2 .fl-adjust__surface-crop{background-position:33.333% 50%}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface--3 .fl-adjust__surface-crop{background-position:66.667% 50%}
+  #flow-adjust-{{ section.id }} .fl-adjust__surface--4 .fl-adjust__surface-crop{background-position:100% 50%}
+  #flow-adjust-{{ section.id }} .fl-adjust__note{display:flex;align-items:center;gap:22px;color:#684536;font-size:clamp(14px,1.25vw,19px);line-height:1.4;margin:-55px 0 0;max-width:56%;position:relative;z-index:5}
+  #flow-adjust-{{ section.id }} .fl-adjust__device-icon{display:inline-flex;flex:0 0 65px;width:65px;color:#9b5638;border-right:1px solid #d9bba7;padding-right:12px}
+  #flow-adjust-{{ section.id }} .fl-adjust__device-icon svg{width:100%;height:auto}
+  @media(hover:hover){#flow-adjust-{{ section.id }} .fl-adjust__main:hover .fl-adjust__hero-image{transform:scale(1.025)}#flow-adjust-{{ section.id }} .fl-adjust__feature:hover .fl-adjust__icon{background:#ffe8d5}#flow-adjust-{{ section.id }}.is-visible .fl-adjust__surface:hover{transform:translateY(-6px) rotate(var(--turn))}}
+  @media(max-width:900px){#flow-adjust-{{ section.id }} .fl-adjust__stage{grid-template-columns:minmax(0,1.25fr) minmax(240px,.8fr);gap:22px}#flow-adjust-{{ section.id }} .fl-adjust__features{padding-bottom:80px}#flow-adjust-{{ section.id }} .fl-adjust__surfaces{width:51%;height:150px;bottom:0}#flow-adjust-{{ section.id }} .fl-adjust__note{max-width:55%;margin-top:-38px}}
+  @media(max-width:680px){#flow-adjust-{{ section.id }}{padding:68px 18px 82px}#flow-adjust-{{ section.id }} h2 span{display:block;font-size:.75em;vertical-align:baseline}#flow-adjust-{{ section.id }} .fl-adjust__header{margin-bottom:30px}#flow-adjust-{{ section.id }} .fl-adjust__stage{display:block;padding-bottom:0}#flow-adjust-{{ section.id }} .fl-adjust__main{aspect-ratio:1.45;border-radius:22px}#flow-adjust-{{ section.id }} .fl-adjust__features{grid-template-columns:1fr;gap:18px;padding:28px 0 0}#flow-adjust-{{ section.id }} .fl-adjust__feature{gap:16px}#flow-adjust-{{ section.id }} .fl-adjust__icon{flex-basis:60px;width:60px;height:60px;border-radius:17px}#flow-adjust-{{ section.id }} h3{font-size:19px}#flow-adjust-{{ section.id }} .fl-adjust__surfaces{position:relative;width:100%;height:150px;bottom:auto;margin:20px auto 0}#flow-adjust-{{ section.id }} .fl-adjust__surface{border-width:4px;border-radius:12px}#flow-adjust-{{ section.id }} .fl-adjust__note{max-width:none;margin:26px 0 0;gap:14px}}
+  @media(max-width:380px){#flow-adjust-{{ section.id }} .fl-adjust__surfaces{height:120px}}
+  @media(prefers-reduced-motion:reduce){#flow-adjust-{{ section.id }} .fl-adjust__main,#flow-adjust-{{ section.id }} .fl-adjust__feature,#flow-adjust-{{ section.id }} .fl-adjust__surface{opacity:1;transform:none;transition:none}#flow-adjust-{{ section.id }} .fl-adjust__hero-image{transition:none}}
+</style>
+<script>
+  (()=>{const root=document.getElementById('flow-adjust-{{ section.id }}');if(!root)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){root.classList.add('is-visible');return}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){root.classList.add('is-visible');observer.disconnect()}},{threshold:.12});observer.observe(root)})();
+</script>
+{% schema %}
+{"name":"adjust","settings":[{"type":"text","id":"heading_lead","label":"Heading first word","default":"Easily"},{"type":"text","id":"heading_rest","label":"Heading remaining words","default":"Fit it to your surface."},{"type":"textarea","id":"intro","label":"Introduction","default":"Adjust the projection to your surface in seconds, then explore more ways to create."},{"type":"image_picker","id":"main_image","label":"Main scene image"},{"type":"text","id":"main_alt","label":"Main image description","default":"Adjusting a flower projection from a tablet onto paper"},{"type":"text","id":"feature_1","label":"First feature","default":"Resize in seconds"},{"type":"text","id":"feature_2","label":"Second feature","default":"Match your canvas ratio"},{"type":"text","id":"feature_3","label":"Third feature","default":"Fine-tune the corners"},{"type":"image_picker","id":"surface_1","label":"Plate image"},{"type":"image_picker","id":"surface_2","label":"Cap image"},{"type":"image_picker","id":"surface_3","label":"Skateboard image"},{"type":"image_picker","id":"surface_4","label":"Paper image"},{"type":"textarea","id":"note","label":"Footnote","default":"All controls are done in the Flowlines app on your phone or iPad."}],"presets":[{"name":"adjust"}]}
+{% endschema %}

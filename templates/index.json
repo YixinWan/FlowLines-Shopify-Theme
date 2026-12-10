@@ -1370,6 +1370,11 @@
       "type": "flow-process",
       "name": "Process",
       "settings": {}
+    },
+    "flow_adjust": {
+      "type": "flow-adjust",
+      "name": "adjust",
+      "settings": {}
     }
   },
   "order": [
@@ -1382,6 +1387,7 @@
     "flow_creation_pains",
     "flow_personalization",
     "flow_process",
+    "flow_adjust",
     "flow_first_strokes",
     "flow_starter_cards",
     "flow_app_journey",
