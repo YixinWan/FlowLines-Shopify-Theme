@@ -9,7 +9,7 @@
         <article class="flow-use-cases__card" role="listitem" {{ block.shopify_attributes }}>
           <div class="flow-use-cases__media">
             {% if block.settings.image != blank %}
-              {{ block.settings.image | image_url: width: 900 | image_tag: widths: '320, 480, 640, 900', sizes: '(min-width: 1100px) 12vw, (min-width: 700px) 24vw, 43vw', alt: block.settings.image_alt, loading: 'lazy' }}
+              {{ block.settings.image | image_url: width: 900 | image_tag: widths: '320, 480, 640, 900', sizes: '(min-width: 1100px) 24vw, (min-width: 700px) 45vw, 90vw', alt: block.settings.image_alt, loading: 'lazy' }}
             {% else %}
               {{ 'image' | placeholder_svg_tag: 'flow-use-cases__placeholder' }}
             {% endif %}
@@ -30,8 +30,8 @@
 .flow-use-cases__intro h2{font-family:var(--font-heading--family,inherit);font-size:clamp(38px,4.65vw,66px);font-weight:500;line-height:1.08;letter-spacing:-.055em;color:#542318;margin:0 auto 12px;text-wrap:balance}
 .flow-use-cases__intro p{font-size:clamp(18px,1.7vw,24px);line-height:1.35;color:#755a51;margin:0}
 .flow-use-cases__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
-.flow-use-cases__card{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);align-items:center;gap:clamp(12px,1.3vw,20px);min-width:0}
-.flow-use-cases__media{width:100%;aspect-ratio:.95;overflow:hidden;background:#eee7df;border-radius:44% 56% 57% 43% / 48% 39% 61% 52%;transition:border-radius 650ms cubic-bezier(.22,.68,.2,1),transform 650ms cubic-bezier(.22,.68,.2,1);will-change:border-radius,transform}
+.flow-use-cases__card{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(12px,1.3vw,20px);min-width:0}
+.flow-use-cases__media{width:100%;aspect-ratio:1.38;overflow:hidden;background:#eee7df;border-radius:44% 56% 57% 43% / 48% 39% 61% 52%;transition:border-radius 650ms cubic-bezier(.22,.68,.2,1),transform 650ms cubic-bezier(.22,.68,.2,1);will-change:border-radius,transform}
 .flow-use-cases__card:nth-child(2) .flow-use-cases__media{border-radius:57% 43% 49% 51% / 40% 55% 45% 60%}
 .flow-use-cases__card:nth-child(3) .flow-use-cases__media{border-radius:42% 58% 44% 56% / 58% 42% 59% 41%}
 .flow-use-cases__card:nth-child(4) .flow-use-cases__media{border-radius:54% 46% 59% 41% / 53% 40% 60% 47%}
@@ -46,8 +46,8 @@
 .flow-use-cases__card:nth-child(4):hover .flow-use-cases__media{border-radius:47% 53% 48% 52% / 46% 54% 46% 54%}
 .flow-use-cases__card:hover .flow-use-cases__media img{transform:scale(1.06)}
 }
-@media(max-width:1099px){.flow-use-cases__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}.flow-use-cases__card{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}}
-@media(max-width:699px){.flow-use-cases{padding:54px 18px 64px}.flow-use-cases__intro{margin-bottom:32px}.flow-use-cases__intro h2{font-size:clamp(32px,8vw,42px)}.flow-use-cases__intro p{font-size:17px}.flow-use-cases__grid{grid-template-columns:1fr;gap:32px}.flow-use-cases__card{grid-template-columns:minmax(0,45%) minmax(0,1fr);gap:18px}.flow-use-cases__copy h3{font-size:20px}.flow-use-cases__copy p{font-size:14px}}
+@media(max-width:1099px){.flow-use-cases__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}.flow-use-cases__card{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:699px){.flow-use-cases{padding:54px 18px 64px}.flow-use-cases__intro{margin-bottom:32px}.flow-use-cases__intro h2{font-size:clamp(32px,8vw,42px)}.flow-use-cases__intro p{font-size:17px}.flow-use-cases__grid{grid-template-columns:1fr;gap:32px}.flow-use-cases__card{grid-template-columns:minmax(0,1fr);gap:16px}.flow-use-cases__copy h3{font-size:20px}.flow-use-cases__copy p{font-size:14px}}
 @keyframes flow-values-reveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:699px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.flow-use-cases__card{animation:flow-values-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 75%}}}
 @media(prefers-reduced-motion:reduce){.flow-use-cases__media,.flow-use-cases__media img,.flow-use-cases__placeholder,.flow-use-cases__card{transition:none!important;animation:none!important}}

@@ -1,61 +1,123 @@
 <section class="fl-pains" id="flowlines-creation-pains" aria-labelledby="fl-pains-title-{{ section.id }}">
-  <div class="fl-pains__inner">
-    <div class="fl-pains__intro">
-      <p class="fl-pains__eyebrow">THE CREATIVE BLOCK</p>
-      <h2 id="fl-pains-title-{{ section.id }}">You have the idea.<br><em>Where do you begin?</em></h2>
-      <p>You want to make something that's truly yours. But turning an idea into a painting can feel harder than it should.</p>
+  <div class="fl-pains__sticky">
+    <div class="fl-pains__inner">
+      <header class="fl-pains__intro">
+        <h2 id="fl-pains-title-{{ section.id }}">{{ section.settings.title_first | escape }}<br><span>{{ section.settings.title_second | escape }}</span></h2>
+        <p>{{ section.settings.intro_first | escape }} <strong>{{ section.settings.intro_highlight | escape }}</strong></p>
+      </header>
+      <div class="fl-pains__stage">
+        {% for block in section.blocks %}
+          <article class="fl-pains__pair{% if forloop.first %} is-active{% endif %}" data-pain-panel="{{ forloop.index0 }}" {% unless forloop.first %}inert aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+            <div class="fl-pains__card fl-pains__card--problem">
+              {% if block.settings.pain != blank %}
+                {{ block.settings.pain | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 749px) 90vw, 36vw', alt: block.settings.pain_heading }}
+              {% endif %}
+              <span class="fl-pains__label">{{ section.settings.pain_label | escape }}</span>
+              <h3>{{ block.settings.pain_heading | escape }}</h3>
+            </div>
+            <div class="fl-pains__card fl-pains__card--solution">
+              {% if block.settings.solution != blank %}
+                {{ block.settings.solution | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 749px) 90vw, 36vw', alt: block.settings.solution_heading }}
+              {% endif %}
+              <span class="fl-pains__label">{{ section.settings.solution_label | escape }}</span>
+              <h3>{{ block.settings.solution_heading | escape }}</h3>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="fl-pains__footer">
+        <div class="fl-pains__dots" aria-label="Pain point comparisons">
+          {% for block in section.blocks %}
+            <button type="button" class="fl-pains__dot{% if forloop.first %} is-active{% endif %}" data-pain-dot="{{ forloop.index0 }}" aria-label="{{ block.settings.pain_heading | escape }} — {{ block.settings.solution_heading | escape }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+          {% endfor %}
+        </div>
+        <a class="fl-pains__cta" href="#waitlist">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-    <div class="fl-pains__grid">
-      {% assign pain_titles = 'The blank page|Getting proportions right|Choosing the right colors|Knowing what to do next' | split: '|' %}
-      {% assign pain_texts = "You know what you want to create — but that first line feels impossible.|The sketch doesn't quite match the picture in your head.|Beautiful colors are easy to imagine, harder to put together.|Too many tutorials. Not enough confidence to keep going." | split: '|' %}
-      {% for i in (1..4) %}
-        {% assign key = 'image_' | append: i %}
-        {% assign img = section.settings[key] %}
-        {% assign idx = forloop.index0 %}
-        <article class="fl-pains__card">
-          <div class="fl-pains__media">
-            {% if img != blank %}
-              {{ img | image_url: width: 850 | image_tag: loading: 'lazy', widths: '300,500,700,850', sizes: '(max-width: 749px) 80vw, 25vw', alt: pain_titles[idx] }}
-            {% else %}
-              <div class="fl-pains__fallback fl-pains__fallback--{{ i }}" aria-hidden="true"><span></span></div>
-            {% endif %}
-            <span class="fl-pains__number">0{{ i }}</span>
-          </div>
-          <h3>{{ pain_titles[idx] }}</h3>
-          <p>{{ pain_texts[idx] }}</p>
-        </article>
-      {% endfor %}
-    </div>
-    <div class="fl-pains__outro">The hardest part is starting. <span>Flowlines helps you take the first step.</span><a href="{{ routes.root_url }}#flowlines-starter-guide">Discover your creative toolkit ↘</a></div>
   </div>
 </section>
 <style>
-#flowlines-creation-pains{background:#f8f8f7;color:#252b2e;padding:100px 34px 105px}
-#flowlines-creation-pains .fl-pains__inner{max-width:1430px;margin:0 auto}
-#flowlines-creation-pains .fl-pains__intro{text-align:center;max-width:930px;margin:0 auto 64px}
-#flowlines-creation-pains .fl-pains__eyebrow{font-size:12px;letter-spacing:.18em;font-weight:700;color:#bd785f;margin:0 0 19px}
-#flowlines-creation-pains h2{font-size:clamp(34px,4.4vw,65px);line-height:1.1;letter-spacing:-.045em;font-weight:720;margin:0 0 23px}
-#flowlines-creation-pains h2 em{font-style:normal;color:#877a70}
-#flowlines-creation-pains .fl-pains__intro>p:last-child{color:#646b70;font-size:clamp(15px,1.35vw,19px);line-height:1.65;max-width:730px;margin:0 auto}
-#flowlines-creation-pains .fl-pains__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
-#flowlines-creation-pains .fl-pains__card{min-width:0}
-#flowlines-creation-pains .fl-pains__media{position:relative;aspect-ratio:4/4.7;overflow:hidden;border-radius:18px;background:#e6e6e4}
-#flowlines-creation-pains .fl-pains__media img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(95%) brightness(.88);transition:filter .6s,transform .7s cubic-bezier(.2,.75,.2,1)}
-#flowlines-creation-pains .fl-pains__card:hover img{filter:grayscale(15%) brightness(1);transform:scale(1.075)}
-#flowlines-creation-pains .fl-pains__media:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(20,25,30,.27));pointer-events:none}
-#flowlines-creation-pains .fl-pains__number{position:absolute;left:20px;bottom:17px;z-index:1;color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em}
-#flowlines-creation-pains h3{font-size:clamp(17px,1.45vw,22px);letter-spacing:-.025em;line-height:1.2;margin:22px 0 10px;font-weight:700}
-#flowlines-creation-pains .fl-pains__card>p{font-size:14px;line-height:1.55;color:#646b70;margin:0;max-width:285px}
-#flowlines-creation-pains .fl-pains__outro{text-align:center;font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.025em;margin-top:75px}
-#flowlines-creation-pains .fl-pains__outro span{color:#bd785f}
-#flowlines-creation-pains .fl-pains__fallback{width:100%;height:100%;background:linear-gradient(135deg,#e1e2e0,#c8cccf)}
-#flowlines-creation-pains .fl-pains__fallback span{position:absolute;left:18%;top:24%;width:64%;height:54%;border:2px solid #a4aaa9;border-radius:6px;transform:rotate(-7deg);background:#f0f0ec}
-@media(max-width:990px){#flowlines-creation-pains .fl-pains__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 18px}}
-@media(max-width:600px){#flowlines-creation-pains{padding:70px 20px 76px}#flowlines-creation-pains .fl-pains__intro{margin-bottom:38px}#flowlines-creation-pains .fl-pains__grid{gap:26px 12px}#flowlines-creation-pains .fl-pains__media{border-radius:12px;aspect-ratio:4/5}#flowlines-creation-pains h3{font-size:16px;margin:13px 0 6px}#flowlines-creation-pains .fl-pains__card>p{font-size:12px}#flowlines-creation-pains .fl-pains__number{left:12px;bottom:11px}#flowlines-creation-pains .fl-pains__outro{margin-top:50px}}
-@media(prefers-reduced-motion:reduce){#flowlines-creation-pains img{transition:none!important}}
-#flowlines-creation-pains .fl-pains__outro a{display:block;width:fit-content;margin:23px auto 0;font-size:14px;font-weight:700;letter-spacing:0;text-decoration:none;color:#333f47;border-bottom:1px solid #8e9ba0;padding-bottom:7px;transition:color .2s,transform .2s}
-#flowlines-creation-pains .fl-pains__outro a:hover{color:#bd785f;transform:translateY(2px)}
+#flowlines-creation-pains{height:300svh;background:radial-gradient(circle at 12% 20%,#f3e3d6 0,transparent 27%),radial-gradient(circle at 90% 75%,#efddce 0,transparent 28%),#fff8f2;color:#542318}
+#flowlines-creation-pains .fl-pains__sticky{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden}
+#flowlines-creation-pains .fl-pains__inner{box-sizing:border-box;width:100%;max-width:1120px;height:100%;margin:auto;padding:20px 30px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:20px;max-height:100svh}
+#flowlines-creation-pains .fl-pains__intro{text-align:center}
+#flowlines-creation-pains h2{font-size:clamp(38px,4.7vw,68px);line-height:1.02;letter-spacing:-.055em;font-weight:700;margin:0 0 16px}
+#flowlines-creation-pains h2 span{color:#9a8073}
+#flowlines-creation-pains .fl-pains__intro p{font-size:clamp(16px,1.55vw,22px);line-height:1.35;color:#7a5d50;margin:0}
+#flowlines-creation-pains .fl-pains__intro strong{font-weight:600;color:#a65335}
+#flowlines-creation-pains .fl-pains__stage{position:relative;min-height:0;height:100%}
+#flowlines-creation-pains .fl-pains__pair{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;opacity:0;visibility:hidden;transition:opacity 350ms cubic-bezier(.16,1,.3,1),visibility 350ms;pointer-events:none}
+#flowlines-creation-pains .fl-pains__pair.is-active{opacity:1;visibility:visible;pointer-events:auto}
+#flowlines-creation-pains .fl-pains__card{position:relative;overflow:hidden;border-radius:30px;background:#d7c4b6}
+#flowlines-creation-pains .fl-pains__card img{width:100%;height:100%;display:block;object-fit:cover}
+#flowlines-creation-pains .fl-pains__card--problem img{filter:grayscale(1)}
+#flowlines-creation-pains .fl-pains__card:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#27170fb3)}
+#flowlines-creation-pains .fl-pains__label{position:absolute;z-index:1;top:24px;left:24px;background:#51352bbd;color:#fff;border-radius:999px;padding:9px 20px;font-size:18px;font-weight:600}
+#flowlines-creation-pains .fl-pains__card--solution .fl-pains__label{background:#754122d9}
+#flowlines-creation-pains .fl-pains__card h3{position:absolute;z-index:1;left:30px;right:24px;bottom:26px;color:#fff;font-size:clamp(28px,3vw,44px);line-height:1.05;letter-spacing:-.04em;margin:0;max-width:430px}
+#flowlines-creation-pains .fl-pains__footer{display:grid;justify-items:center;gap:18px}
+#flowlines-creation-pains .fl-pains__dots{display:flex;gap:12px}
+#flowlines-creation-pains .fl-pains__dot{width:14px;height:14px;padding:0;border:0;border-radius:50%;background:#dec8b8;cursor:pointer}
+#flowlines-creation-pains .fl-pains__dot.is-active{background:#693516}
+#flowlines-creation-pains .fl-pains__dot:focus-visible,#flowlines-creation-pains .fl-pains__cta:focus-visible{outline:3px solid #a65335;outline-offset:4px}
+#flowlines-creation-pains .fl-pains__cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;background:#713817;color:#fff;text-decoration:none;font-size:clamp(18px,2vw,25px);font-weight:600;padding:14px 42px}
+#flowlines-creation-pains .fl-pains__cta:hover{background:#542818}
+@media(max-width:749px){#flowlines-creation-pains{height:auto}#flowlines-creation-pains .fl-pains__sticky{position:static;height:auto;overflow:visible}#flowlines-creation-pains .fl-pains__inner{padding:62px 18px;height:auto;max-height:none;display:block}#flowlines-creation-pains h2{font-size:clamp(35px,9vw,48px)}#flowlines-creation-pains .fl-pains__intro p{font-size:16px}#flowlines-creation-pains .fl-pains__stage{height:auto;display:grid;gap:32px;margin:32px 0}#flowlines-creation-pains .fl-pains__pair{position:static;display:grid;grid-template-columns:1fr;gap:14px;opacity:1;visibility:visible;pointer-events:auto}#flowlines-creation-pains .fl-pains__card{height:350px;border-radius:22px}#flowlines-creation-pains .fl-pains__card h3{font-size:32px}#flowlines-creation-pains .fl-pains__dots{display:none}#flowlines-creation-pains .fl-pains__cta{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#flowlines-creation-pains .fl-pains__pair{transition:none}}
 </style>
+<script>
+(function(){
+  const root=document.getElementById('flowlines-creation-pains');
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready='1';
+  const panels=[...root.querySelectorAll('[data-pain-panel]')];
+  const dots=[...root.querySelectorAll('[data-pain-dot]')];
+  if(!panels.length) return;
+  const mobile=window.matchMedia('(max-width:749px)');
+  let active=-1;
+  function show(index){
+    if(index===active || mobile.matches) return;
+    active=index;
+    panels.forEach((panel,i)=>{
+      const selected=i===index;
+      panel.classList.toggle('is-active',selected);
+      panel.toggleAttribute('inert',!selected);
+      panel.setAttribute('aria-hidden',String(!selected));
+      dots[i].classList.toggle('is-active',selected);
+      dots[i].setAttribute('aria-current',String(selected));
+    });
+  }
+  function update(){
+    if(mobile.matches){
+      panels.forEach(panel=>{panel.removeAttribute('inert');panel.removeAttribute('aria-hidden')});
+      return;
+    }
+    const travel=Math.max(1,root.offsetHeight-window.innerHeight);
+    const progress=Math.max(0,Math.min(1,-root.getBoundingClientRect().top/travel));
+    show(Math.min(panels.length-1,Math.round(progress*(panels.length-1))));
+  }
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{
+    const travel=Math.max(1,root.offsetHeight-window.innerHeight);
+    window.scrollTo({top:window.scrollY+root.getBoundingClientRect().top+(i/(panels.length-1))*travel,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }));
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
 {% schema %}
-{"name":"Creative pain points","settings":[{"type":"image_picker","id":"image_1","label":"Card 1 image"},{"type":"image_picker","id":"image_2","label":"Card 2 image"},{"type":"image_picker","id":"image_3","label":"Card 3 image"},{"type":"image_picker","id":"image_4","label":"Card 4 image"}],"presets":[{"name":"Creative pain points"}]}
+{"name":"Creative pain points","settings":[
+{"type":"text","id":"title_first","label":"Heading first line","default":"You have the idea."},
+{"type":"text","id":"title_second","label":"Heading second line","default":"Where do you begin?"},
+{"type":"text","id":"intro_first","label":"Intro first sentence","default":"The hardest part is starting."},
+{"type":"text","id":"intro_highlight","label":"Highlighted intro","default":"Flowlines One helps beginners get past the most common roadblocks."},
+{"type":"text","id":"pain_label","label":"Left label","default":"Pain point"},
+{"type":"text","id":"solution_label","label":"Right label","default":"Flowlines helps"},
+{"type":"text","id":"link_label","label":"Button label","default":"Try Flowlines One"}
+],"blocks":[{"type":"comparison","name":"Comparison","settings":[
+{"type":"text","id":"pain_heading","label":"Pain point text"},
+{"type":"text","id":"solution_heading","label":"Solution text"},
+{"type":"image_picker","id":"pain","label":"Pain point image"},
+{"type":"image_picker","id":"solution","label":"Solution image"}
+]}],"max_blocks":6,"presets":[{"name":"Creative pain points"}]}
 {% endschema %}
