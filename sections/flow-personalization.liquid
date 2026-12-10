@@ -1,0 +1,138 @@
+{% capture art_1 %}{% if section.settings.art_1 != blank %}{{ section.settings.art_1 | image_url: width: 900 }}{% else %}{{ 'flowlines-artwork-colorful-friends.png' | file_img_url: '900x' }}{% endif %}{% endcapture %}
+{% capture art_2 %}{% if section.settings.art_2 != blank %}{{ section.settings.art_2 | image_url: width: 900 }}{% else %}{{ 'flowlines-artwork-yellow-flowers.png' | file_img_url: '900x' }}{% endif %}{% endcapture %}
+{% capture art_3 %}{% if section.settings.art_3 != blank %}{{ section.settings.art_3 | image_url: width: 900 }}{% else %}{{ 'flowlines-artwork-red-apple.png' | file_img_url: '900x' }}{% endif %}{% endcapture %}
+{% capture art_4 %}{% if section.settings.art_4 != blank %}{{ section.settings.art_4 | image_url: width: 900 }}{% else %}{{ 'flow-paper-art.jpg' | file_img_url: '900x' }}{% endif %}{% endcapture %}
+<section id="flow-personalization-{{ section.id }}" class="fl-personal" aria-labelledby="fl-personal-heading-{{ section.id }}">
+  <div class="fl-personal__inner">
+    <header class="fl-personal__header">
+      <h2 id="fl-personal-heading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <p>{{ section.settings.intro | escape }}</p>
+    </header>
+    <div class="fl-personal__grid">
+      <article class="fl-personal__item">
+        <div class="fl-personal__scene fl-personal__scene--edit">
+          <div class="fl-personal__halo" aria-hidden="true"></div>
+          <div class="fl-personal__phone fl-personal__phone--edit" aria-label="Phone showing an image being edited">
+            <div class="fl-personal__screen">
+              <div class="fl-personal__screen-top"><span>Edit</span></div>
+              <div class="fl-personal__edit-image"><img src="{{ art_1 | strip }}" alt="Artwork selected for editing" loading="lazy" width="500" height="600"><span class="fl-personal__crop-corner fl-personal__crop-corner--a"></span><span class="fl-personal__crop-corner fl-personal__crop-corner--b"></span><span class="fl-personal__crop-corner fl-personal__crop-corner--c"></span><span class="fl-personal__crop-corner fl-personal__crop-corner--d"></span></div>
+              <div class="fl-personal__tools" aria-hidden="true"><span>✂</span><span>☷</span><span>✧</span></div>
+            </div>
+          </div>
+          <div class="fl-personal__print fl-personal__print--edit" aria-hidden="true"><img src="{{ art_1 | strip }}" alt="" loading="lazy" width="280" height="310"></div>
+          <span class="fl-personal__spark fl-personal__spark--one" aria-hidden="true">✳</span>
+        </div>
+        <h3>{{ section.settings.label_1 | escape }}</h3>
+        <p>{{ section.settings.copy_1 | escape }}</p>
+      </article>
+      <article class="fl-personal__item">
+        <div class="fl-personal__scene fl-personal__scene--collage">
+          <div class="fl-personal__halo" aria-hidden="true"></div>
+          <div class="fl-personal__tablet" aria-label="Tablet showing a four-image collage">
+            <div class="fl-personal__tablet-screen">
+              <div class="fl-personal__screen-top"><span>Collage</span></div>
+              <div class="fl-personal__tablet-body">
+                <div class="fl-personal__layouts" aria-hidden="true"><span>▦</span><span>▥</span><span>▤</span></div>
+                <div class="fl-personal__tiles">
+                  <img src="{{ art_2 | strip }}" alt="Flowers" loading="lazy" width="280" height="210">
+                  <img src="{{ art_1 | strip }}" alt="Colorful portrait" loading="lazy" width="280" height="210">
+                  <img src="{{ art_4 | strip }}" alt="Landscape artwork" loading="lazy" width="280" height="210">
+                  <img src="{{ art_3 | strip }}" alt="Fruit artwork" loading="lazy" width="280" height="210">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fl-personal__print fl-personal__print--collage" aria-hidden="true"><div class="fl-personal__tiles"><img src="{{ art_2 | strip }}" alt="" loading="lazy" width="140" height="110"><img src="{{ art_1 | strip }}" alt="" loading="lazy" width="140" height="110"><img src="{{ art_4 | strip }}" alt="" loading="lazy" width="140" height="110"><img src="{{ art_3 | strip }}" alt="" loading="lazy" width="140" height="110"></div></div>
+          <span class="fl-personal__spark fl-personal__spark--two" aria-hidden="true">✳</span>
+        </div>
+        <h3>{{ section.settings.label_2 | escape }}</h3>
+        <p>{{ section.settings.copy_2 | escape }}</p>
+      </article>
+      <article class="fl-personal__item">
+        <div class="fl-personal__scene fl-personal__scene--style">
+          <div class="fl-personal__halo" aria-hidden="true"></div>
+          <div class="fl-personal__phone fl-personal__phone--style" aria-label="Phone showing a gallery of art styles">
+            <div class="fl-personal__screen">
+              <div class="fl-personal__screen-top"><span>Style</span></div>
+              <div class="fl-personal__style-grid">
+                <div class="is-selected"><img src="{{ art_1 | strip }}" alt="First artwork style" loading="lazy" width="180" height="180"></div>
+                <div><img src="{{ art_2 | strip }}" alt="Second artwork style" loading="lazy" width="180" height="180"></div>
+                <div><img src="{{ art_3 | strip }}" alt="Third artwork style" loading="lazy" width="180" height="180"></div>
+                <div><img src="{{ art_4 | strip }}" alt="Fourth artwork style" loading="lazy" width="180" height="180"></div>
+              </div>
+            </div>
+          </div>
+          <div class="fl-personal__print fl-personal__print--style" aria-hidden="true"><img src="{{ art_2 | strip }}" alt="" loading="lazy" width="280" height="310"></div>
+          <span class="fl-personal__heart" aria-hidden="true">♡</span>
+        </div>
+        <h3>{{ section.settings.label_3 | escape }}</h3>
+        <p>{{ section.settings.copy_3 | escape }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+<style>
+  #flow-personalization-{{ section.id }}{background:#fffdfb;color:#4b2419;padding:clamp(72px,8vw,120px) 24px 96px;overflow:hidden}
+  #flow-personalization-{{ section.id }} .fl-personal__inner{max-width:1500px;margin:auto}
+  #flow-personalization-{{ section.id }} .fl-personal__header{text-align:center;margin:0 auto 46px}
+  #flow-personalization-{{ section.id }} h2{font-size:clamp(38px,4.7vw,68px);line-height:1.06;letter-spacing:-.055em;font-weight:700;color:#4b2419;margin:0 auto 18px}
+  #flow-personalization-{{ section.id }} .fl-personal__header p{font-size:clamp(16px,1.55vw,22px);line-height:1.5;color:#7e6258;max-width:1110px;margin:auto}
+  #flow-personalization-{{ section.id }} .fl-personal__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,52px)}
+  #flow-personalization-{{ section.id }} .fl-personal__item{text-align:center;min-width:0;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  #flow-personalization-{{ section.id }}.is-visible .fl-personal__item{opacity:1;transform:translateY(0)}
+  #flow-personalization-{{ section.id }}.is-visible .fl-personal__item:nth-child(2){transition-delay:.12s}
+  #flow-personalization-{{ section.id }}.is-visible .fl-personal__item:nth-child(3){transition-delay:.24s}
+  #flow-personalization-{{ section.id }} .fl-personal__scene{position:relative;height:clamp(300px,31vw,470px);isolation:isolate;display:flex;justify-content:center;align-items:center}
+  #flow-personalization-{{ section.id }} .fl-personal__halo{position:absolute;z-index:-1;width:90%;height:72%;top:13%;background:#fbece1;border-radius:49% 51% 58% 42%/43% 56% 44% 57%}
+  #flow-personalization-{{ section.id }} .fl-personal__scene--collage .fl-personal__halo{background:#fbefe6;transform:rotate(-8deg)}
+  #flow-personalization-{{ section.id }} .fl-personal__scene--style .fl-personal__halo{background:#faeee6;transform:rotate(9deg)}
+  #flow-personalization-{{ section.id }} .fl-personal__phone,#flow-personalization-{{ section.id }} .fl-personal__tablet{position:relative;background:#201c1b;border:5px solid #ded6cf;box-shadow:0 14px 28px #563c3029,0 3px 5px #34201b42;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  #flow-personalization-{{ section.id }} .fl-personal__phone{width:44%;height:76%;max-width:205px;border-radius:31px;padding:8px;z-index:2}
+  #flow-personalization-{{ section.id }} .fl-personal__phone:before{content:"";position:absolute;z-index:4;top:8px;left:33%;width:34%;height:12px;border-radius:0 0 10px 10px;background:#201c1b}
+  #flow-personalization-{{ section.id }} .fl-personal__phone--edit{transform:rotate(-8deg) translateX(-18%)}
+  #flow-personalization-{{ section.id }} .fl-personal__phone--style{transform:rotate(6deg) translateX(-16%)}
+  #flow-personalization-{{ section.id }} .fl-personal__screen,#flow-personalization-{{ section.id }} .fl-personal__tablet-screen{height:100%;overflow:hidden;background:#fff9f3;border-radius:20px;color:#271d19}
+  #flow-personalization-{{ section.id }} .fl-personal__screen-top{height:18%;min-height:38px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font:700 clamp(12px,1.1vw,16px)/1 Arial,sans-serif}
+  #flow-personalization-{{ section.id }} .fl-personal__edit-image{position:relative;height:65%;margin:0 8%;background:#e9d6c6;border-radius:5px;overflow:visible}
+  #flow-personalization-{{ section.id }} .fl-personal__edit-image img{width:100%;height:100%;object-fit:cover;display:block}
+  #flow-personalization-{{ section.id }} .fl-personal__crop-corner{position:absolute;width:10px;height:10px;background:white;border-radius:50%;box-shadow:0 0 2px #49372a}
+  #flow-personalization-{{ section.id }} .fl-personal__crop-corner--a{top:-5px;left:-5px}
+  #flow-personalization-{{ section.id }} .fl-personal__crop-corner--b{top:-5px;right:-5px}
+  #flow-personalization-{{ section.id }} .fl-personal__crop-corner--c{bottom:-5px;left:-5px}
+  #flow-personalization-{{ section.id }} .fl-personal__crop-corner--d{bottom:-5px;right:-5px}
+  #flow-personalization-{{ section.id }} .fl-personal__tools{display:flex;justify-content:space-evenly;align-items:center;height:17%;font-size:24px}
+  #flow-personalization-{{ section.id }} .fl-personal__tablet{width:88%;height:68%;border-radius:25px;padding:9px;transform:rotate(-5deg);z-index:2}
+  #flow-personalization-{{ section.id }} .fl-personal__tablet-screen{border-radius:16px}
+  #flow-personalization-{{ section.id }} .fl-personal__tablet .fl-personal__screen-top{height:16%;min-height:30px;align-items:center;padding:0}
+  #flow-personalization-{{ section.id }} .fl-personal__tablet-body{display:grid;grid-template-columns:15% 1fr;gap:8px;height:82%;padding:0 9px 9px}
+  #flow-personalization-{{ section.id }} .fl-personal__layouts{display:grid;align-content:space-around;color:#df915b;font-size:22px}
+  #flow-personalization-{{ section.id }} .fl-personal__tiles{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:4px;overflow:hidden}
+  #flow-personalization-{{ section.id }} .fl-personal__tiles img{display:block;width:100%;height:100%;object-fit:cover;min-height:0}
+  #flow-personalization-{{ section.id }} .fl-personal__style-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;padding:8px}
+  #flow-personalization-{{ section.id }} .fl-personal__style-grid div{aspect-ratio:1;border-radius:5px;overflow:hidden}
+  #flow-personalization-{{ section.id }} .fl-personal__style-grid .is-selected{outline:3px solid #e5934e;outline-offset:0}
+  #flow-personalization-{{ section.id }} .fl-personal__style-grid img{width:100%;height:100%;object-fit:cover}
+  #flow-personalization-{{ section.id }} .fl-personal__print{position:absolute;z-index:3;background:#fff;padding:8px;box-shadow:0 10px 24px #563c3036;border-radius:3px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  #flow-personalization-{{ section.id }} .fl-personal__print img{display:block;width:100%;height:100%;object-fit:cover}
+  #flow-personalization-{{ section.id }} .fl-personal__print--edit{width:37%;height:52%;right:4%;top:21%;transform:rotate(8deg)}
+  #flow-personalization-{{ section.id }} .fl-personal__print--collage{width:48%;height:40%;right:0;bottom:4%;transform:rotate(9deg)}
+  #flow-personalization-{{ section.id }} .fl-personal__print--style{width:43%;height:51%;right:0;top:24%;transform:rotate(8deg)}
+  #flow-personalization-{{ section.id }} .fl-personal__print--collage .fl-personal__tiles{height:100%}
+  #flow-personalization-{{ section.id }} .fl-personal__spark,#flow-personalization-{{ section.id }} .fl-personal__heart{position:absolute;color:#c7773e;pointer-events:none}
+  #flow-personalization-{{ section.id }} .fl-personal__spark--one{right:7%;top:10%;font-size:35px}
+  #flow-personalization-{{ section.id }} .fl-personal__spark--two{left:3%;bottom:14%;font-size:30px}
+  #flow-personalization-{{ section.id }} .fl-personal__heart{right:5%;top:9%;font:normal 68px/1 Georgia,serif;transform:rotate(15deg)}
+  #flow-personalization-{{ section.id }} h3{display:inline-block;position:relative;font:italic 500 clamp(22px,2.3vw,34px)/1.2 Georgia,serif;color:#4b2419;margin:0 0 22px;padding:0 12px;z-index:0}
+  #flow-personalization-{{ section.id }} h3:before{content:"";position:absolute;z-index:-1;inset:35% -8% -12%;background:#fde8d7;border-radius:44% 55% 42% 48%}
+  #flow-personalization-{{ section.id }} .fl-personal__item>p{font-size:clamp(16px,1.5vw,20px);line-height:1.45;color:#684a3e;max-width:370px;margin:0 auto}
+  @media(hover:hover){#flow-personalization-{{ section.id }} .fl-personal__item:hover .fl-personal__phone--edit{transform:rotate(-8deg) translate(-18%,-7px)}#flow-personalization-{{ section.id }} .fl-personal__item:hover .fl-personal__phone--style{transform:rotate(6deg) translate(-16%,-7px)}#flow-personalization-{{ section.id }} .fl-personal__item:hover .fl-personal__tablet{transform:rotate(-5deg) translateY(-7px)}#flow-personalization-{{ section.id }} .fl-personal__item:hover .fl-personal__print{transform:rotate(4deg) translateY(-5px)}}
+  @media(max-width:900px){#flow-personalization-{{ section.id }} .fl-personal__grid{gap:12px}#flow-personalization-{{ section.id }} .fl-personal__scene{height:31vw;min-height:245px}#flow-personalization-{{ section.id }} .fl-personal__item>p{font-size:15px}}
+  @media(max-width:650px){#flow-personalization-{{ section.id }}{padding:68px 20px 80px}#flow-personalization-{{ section.id }} .fl-personal__header{margin-bottom:24px}#flow-personalization-{{ section.id }} .fl-personal__grid{grid-template-columns:1fr;gap:36px}#flow-personalization-{{ section.id }} .fl-personal__scene{height:330px;max-width:430px;margin:auto}#flow-personalization-{{ section.id }} .fl-personal__item>p{max-width:330px}#flow-personalization-{{ section.id }} h3{margin-bottom:17px}}
+  @media(prefers-reduced-motion:reduce){#flow-personalization-{{ section.id }} .fl-personal__item{opacity:1;transform:none;transition:none}#flow-personalization-{{ section.id }} .fl-personal__phone,#flow-personalization-{{ section.id }} .fl-personal__tablet,#flow-personalization-{{ section.id }} .fl-personal__print{transition:none}}
+</style>
+<script>
+  (()=>{const root=document.getElementById('flow-personalization-{{ section.id }}');if(!root)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){root.classList.add('is-visible');return}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){root.classList.add('is-visible');observer.disconnect()}},{threshold:.12});observer.observe(root)})();
+</script>
+{% schema %}
+{"name":"Personalization","settings":[{"type":"text","id":"heading","label":"Heading","default":"Make it personal before you make it by hand."},{"type":"textarea","id":"intro","label":"Introduction","default":"Personalize your image in the Flowlines app, then turn it into something worth keeping, gifting, or remembering."},{"type":"text","id":"label_1","label":"First label","default":"Edit one image"},{"type":"textarea","id":"copy_1","label":"First description","default":"Pick a photo, pet, place, or moment you love. Adjust it until it feels just right."},{"type":"text","id":"label_2","label":"Second label","default":"Make a collage"},{"type":"textarea","id":"copy_2","label":"Second description","default":"Bring a few memories together in one piece."},{"type":"text","id":"label_3","label":"Third label","default":"Try a new style"},{"type":"textarea","id":"copy_3","label":"Third description","default":"Turn your image into a look that matches your taste."},{"type":"image_picker","id":"art_1","label":"Artwork for edit and style"},{"type":"image_picker","id":"art_2","label":"Artwork for collage and print"},{"type":"image_picker","id":"art_3","label":"Additional artwork 1"},{"type":"image_picker","id":"art_4","label":"Additional artwork 2"}],"presets":[{"name":"Personalization"}]}
+{% endschema %}
