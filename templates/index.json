@@ -1365,6 +1365,11 @@
         "button": "Get early updates",
         "link": "/#waitlist"
       }
+    },
+    "flow_process": {
+      "type": "flow-process",
+      "name": "Process",
+      "settings": {}
     }
   },
   "order": [
@@ -1376,6 +1381,7 @@
     "flow_use_cases",
     "flow_creation_pains",
     "flow_personalization",
+    "flow_process",
     "flow_first_strokes",
     "flow_starter_cards",
     "flow_app_journey",
