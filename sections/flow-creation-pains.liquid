@@ -1,7 +1,7 @@
 <section class="fl-pains" id="flowlines-creation-pains" aria-labelledby="fl-pains-title-{{ section.id }}">
   <div class="fl-pains__inner">
     <header class="fl-pains__intro">
-      <h2 id="fl-pains-title-{{ section.id }}">{{ section.settings.title_first | escape }}<br><span>{{ section.settings.title_second | escape }}</span></h2>
+      <h2 id="fl-pains-title-{{ section.id }}">{{ section.settings.title_first | escape }} <span>{{ section.settings.title_second | escape }}</span></h2>
       <p>{{ section.settings.intro_first | escape }} <strong>{{ section.settings.intro_highlight | escape }}</strong></p>
     </header>
     <div class="fl-pains__viewport" tabindex="0" aria-label="Pain point comparisons">
@@ -12,14 +12,12 @@
               {% if block.settings.pain != blank %}
                 {{ block.settings.pain | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 749px) 90vw, 36vw', alt: block.settings.pain_heading }}
               {% endif %}
-              <span class="fl-pains__label">{{ section.settings.pain_label | escape }}</span>
               <h3>{{ block.settings.pain_heading | escape }}</h3>
             </article>
             <article class="fl-pains__card fl-pains__card--solution">
               {% if block.settings.solution != blank %}
                 {{ block.settings.solution | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 749px) 90vw, 36vw', alt: block.settings.solution_heading }}
               {% endif %}
-              <span class="fl-pains__label">{{ section.settings.solution_label | escape }}</span>
               <h3>{{ block.settings.solution_heading | escape }}</h3>
             </article>
           </div>
@@ -52,8 +50,6 @@
 #flowlines-creation-pains .fl-pains__card img{width:100%;height:100%;display:block;object-fit:cover}
 #flowlines-creation-pains .fl-pains__card--problem img{filter:grayscale(1)}
 #flowlines-creation-pains .fl-pains__card:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#27170fb3)}
-#flowlines-creation-pains .fl-pains__label{position:absolute;z-index:1;top:24px;left:24px;background:#51352bbd;color:#fff;border-radius:999px;padding:9px 20px;font-size:18px;font-weight:600}
-#flowlines-creation-pains .fl-pains__card--solution .fl-pains__label{background:#754122d9}
 #flowlines-creation-pains .fl-pains__card h3{position:absolute;z-index:1;left:30px;right:24px;bottom:26px;color:#fff;font-size:clamp(28px,3vw,44px);line-height:1.05;letter-spacing:-.04em;margin:0;max-width:430px}
 #flowlines-creation-pains .fl-pains__footer{display:grid;justify-items:center;gap:18px}
 #flowlines-creation-pains .fl-pains__dots{display:flex;gap:12px}
@@ -65,50 +61,58 @@
 @media(max-width:749px){#flowlines-creation-pains{padding:60px 18px;min-height:0}#flowlines-creation-pains h2{font-size:clamp(35px,9vw,48px)}#flowlines-creation-pains .fl-pains__intro p{font-size:16px}#flowlines-creation-pains .fl-pains__viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#flowlines-creation-pains .fl-pains__viewport::-webkit-scrollbar{display:none}#flowlines-creation-pains .fl-pains__track{transition:none}#flowlines-creation-pains .fl-pains__pair{grid-template-columns:1fr;gap:14px;height:auto;scroll-snap-align:start}#flowlines-creation-pains .fl-pains__card{height:350px;border-radius:22px}#flowlines-creation-pains .fl-pains__card h3{font-size:32px}#flowlines-creation-pains .fl-pains__cta{font-size:18px}}
 @media(prefers-reduced-motion:reduce){#flowlines-creation-pains .fl-pains__track{transition:none}}
 </style>
+<style>
+#flowlines-creation-pains .fl-pains__intro h2{white-space:nowrap}
+#flowlines-creation-pains .fl-pains__track{gap:24px;position:relative}
+#flowlines-creation-pains .fl-pains__pair{flex:0 0 82%;filter:brightness(.42);transition:filter 650ms cubic-bezier(.22,.68,.2,1);pointer-events:none}
+#flowlines-creation-pains .fl-pains__pair.is-active{filter:brightness(1);pointer-events:auto}
+@media(max-width:749px){#flowlines-creation-pains .fl-pains__intro h2{white-space:normal}#flowlines-creation-pains .fl-pains__pair{flex-basis:100%;filter:none;pointer-events:auto}#flowlines-creation-pains .fl-pains__track{gap:0}}
+@media(prefers-reduced-motion:reduce){#flowlines-creation-pains .fl-pains__pair{transition:none}}
+</style>
 <script>
 (function(){
-  const root=document.getElementById('flowlines-creation-pains');
-  if(!root || root.dataset.railReady) return;
-  root.dataset.railReady='1';
-  const viewport=root.querySelector('.fl-pains__viewport');
-  const track=root.querySelector('.fl-pains__track');
-  const panels=[...root.querySelectorAll('.fl-pains__pair')];
-  const dots=[...root.querySelectorAll('[data-pain-dot]')];
-  if(panels.length<2) return;
-  const mobile=window.matchMedia('(max-width:749px)');
-  let index=0,locked=false,accumulated=0,resetTimer;
-  function show(next){
-    index=Math.max(0,Math.min(panels.length-1,next));
-    track.style.transform=mobile.matches?'':`translateX(-${index*100}%)`;
-    dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===index);dot.setAttribute('aria-current',String(i===index))});
-  }
-  root.addEventListener('wheel',event=>{
-    if(mobile.matches || event.ctrlKey) return;
-    const delta=Math.abs(event.deltaY)>=Math.abs(event.deltaX)?event.deltaY:event.deltaX;
-    if(!delta) return;
-    const direction=Math.sign(delta);
-    if((direction>0 && index===panels.length-1)||(direction<0 && index===0)) return;
-    event.preventDefault();
-    if(locked) return;
-    accumulated+=delta;
-    clearTimeout(resetTimer);
-    resetTimer=setTimeout(()=>{accumulated=0},180);
-    if(Math.abs(accumulated)<45) return;
-    show(index+Math.sign(accumulated));
-    accumulated=0;
-    locked=true;
-    setTimeout(()=>{locked=false},680);
-  },{passive:false});
-  viewport.addEventListener('keydown',event=>{
-    if(mobile.matches) return;
-    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
-      event.preventDefault();
-      show(index+(event.key==='ArrowRight'?1:-1));
-    }
-  });
-  dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
-  mobile.addEventListener('change',()=>show(index));
-  show(0);
+const root=document.getElementById('flowlines-creation-pains');
+if(!root||root.dataset.railReady)return;
+root.dataset.railReady='1';
+const viewport=root.querySelector('.fl-pains__viewport');
+const track=root.querySelector('.fl-pains__track');
+const panels=[...root.querySelectorAll('.fl-pains__pair')];
+const dots=[...root.querySelectorAll('[data-pain-dot]')];
+if(panels.length<2)return;
+const mobile=window.matchMedia('(max-width:749px)');
+const before=panels[panels.length-1].cloneNode(true),after=panels[0].cloneNode(true);
+for(const clone of [before,after]){clone.setAttribute('aria-hidden','true');clone.setAttribute('inert','');clone.removeAttribute('data-shopify-editor-block')}
+track.prepend(before);
+track.append(after);
+let index=0,locked=false,accumulated=0,resetTimer;
+function show(next){
+index=Math.max(0,Math.min(panels.length-1,next));
+if(!mobile.matches){const target=panels[index];track.style.transform='translate3d('+((viewport.clientWidth-target.clientWidth)/2-target.offsetLeft)+'px,0,0)'}else{track.style.transform=''}
+[...track.children].forEach(panel=>panel.classList.toggle('is-active',panel===panels[index]));
+dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===index);dot.setAttribute('aria-current',String(i===index))});
+}
+root.addEventListener('wheel',event=>{
+if(mobile.matches||event.ctrlKey)return;
+const rect=root.getBoundingClientRect();
+if(Math.abs((rect.top+rect.bottom-window.innerHeight)/2)>=Math.min(100,window.innerHeight*.12))return;
+const delta=Math.abs(event.deltaY)>=Math.abs(event.deltaX)?event.deltaY:event.deltaX;
+if(!delta)return;
+const direction=Math.sign(delta);
+if((direction>0&&index===panels.length-1)||(direction<0&&index===0))return;
+event.preventDefault();
+if(locked)return;
+accumulated+=delta;
+clearTimeout(resetTimer);
+resetTimer=setTimeout(()=>{accumulated=0},220);
+if(Math.abs(accumulated)<120)return;
+show(index+Math.sign(accumulated));
+accumulated=0;locked=true;setTimeout(()=>{locked=false},950);
+},{passive:false});
+viewport.addEventListener('keydown',event=>{if(mobile.matches)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();show(index+(event.key==='ArrowRight'?1:-1))}});
+dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
+mobile.addEventListener('change',()=>show(index));
+window.addEventListener('resize',()=>show(index));
+show(0);
 })();
 </script>
 {% schema %}
@@ -117,8 +121,6 @@
 {"type":"text","id":"title_second","label":"Heading second line","default":"Where do you begin?"},
 {"type":"text","id":"intro_first","label":"Intro first sentence","default":"The hardest part is starting."},
 {"type":"text","id":"intro_highlight","label":"Highlighted intro","default":"Flowlines One helps beginners get past the most common roadblocks."},
-{"type":"text","id":"pain_label","label":"Left label","default":"Pain point"},
-{"type":"text","id":"solution_label","label":"Right label","default":"Flowlines helps"},
 {"type":"text","id":"link_label","label":"Button label","default":"Try Flowlines One"}
 ],"blocks":[{"type":"comparison","name":"Comparison","settings":[
 {"type":"text","id":"pain_heading","label":"Pain point text"},

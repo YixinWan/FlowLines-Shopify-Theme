@@ -140,5 +140,39 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
+    {% if template.name == 'index' %}
+      <style>
+        .fl-breakout__intro h2,
+        .fl-film__intro h2,
+        .flow-use-cases__intro h2,
+        #flowlines-creation-pains .fl-pains__intro h2,
+        .flow-first-strokes h2,
+        .fl-start__intro h2,
+        .fl-videos__heading h2,
+        .fl-faq h2,
+        .flow-duo__heading h2 {
+          font-family: var(--font-heading--family, inherit) !important;
+          font-size: clamp(38px, 4.7vw, 68px) !important;
+          font-weight: 700 !important;
+          line-height: 1.02 !important;
+          letter-spacing: -.055em !important;
+          color: #542318 !important;
+        }
+        @media (max-width: 749px) {
+          .fl-breakout__intro h2,
+          .fl-film__intro h2,
+          .flow-use-cases__intro h2,
+          #flowlines-creation-pains .fl-pains__intro h2,
+          .flow-first-strokes h2,
+          .fl-start__intro h2,
+          .fl-videos__heading h2,
+          .fl-faq h2,
+          .flow-duo__heading h2 {
+            font-size: clamp(30px, 8vw, 48px) !important;
+            white-space: normal;
+          }
+        }
+      </style>
+    {% endif %}
   </body>
 </html>
