@@ -24,6 +24,7 @@
         {% endfor %}
       </div>
     </div>
+    <div class="fl-pains__arrows"><button type="button" data-pain-arrow="-1" aria-label="Previous comparison"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 7 10 16l9 9M27 7l-9 9 9 9"/></svg></button><button type="button" data-pain-arrow="1" aria-label="Next comparison"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m5 7 9 9-9 9m8-18 9 9-9 9"/></svg></button></div>
     <div class="fl-pains__footer">
       <div class="fl-pains__dots" aria-label="Choose comparison">
         {% for block in section.blocks %}
@@ -69,6 +70,22 @@
 @media(max-width:749px){#flowlines-creation-pains .fl-pains__intro h2{white-space:normal}#flowlines-creation-pains .fl-pains__pair{flex-basis:100%;filter:none;pointer-events:auto}#flowlines-creation-pains .fl-pains__track{gap:0}}
 @media(prefers-reduced-motion:reduce){#flowlines-creation-pains .fl-pains__pair{transition:none}}
 </style>
+<style>
+#flowlines-creation-pains{position:relative;min-height:112svh;padding:50px 24px}
+#flowlines-creation-pains .fl-pains__inner{max-width:1480px;gap:32px}
+#flowlines-creation-pains .fl-pains__intro{margin-bottom:18px}
+#flowlines-creation-pains .fl-pains__pair{flex-basis:72%;display:flex;gap:0;height:clamp(430px,63.6svh,732px)}
+#flowlines-creation-pains .fl-pains__card{flex:0 0 55%}
+#flowlines-creation-pains .fl-pains__card--solution{margin-left:-10%;z-index:2}
+#flowlines-creation-pains .fl-pains__arrows{position:absolute;inset:0;pointer-events:none}
+#flowlines-creation-pains .fl-pains__arrows button{position:absolute;top:55%;transform:translateY(-50%);width:54px;height:70px;border:0;background:transparent;color:#fff;cursor:pointer;pointer-events:auto;z-index:5;filter:drop-shadow(0 2px 4px #1b120fcc)}
+#flowlines-creation-pains .fl-pains__arrows button:first-child{left:5%}
+#flowlines-creation-pains .fl-pains__arrows button:last-child{right:5%}
+#flowlines-creation-pains .fl-pains__arrows svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#flowlines-creation-pains .fl-pains__arrows button:hover{color:#f6d2b1}
+#flowlines-creation-pains .fl-pains__arrows button:focus-visible{outline:3px solid #a65335;outline-offset:3px}
+@media(max-width:749px){#flowlines-creation-pains{min-height:0;padding:60px 18px}#flowlines-creation-pains .fl-pains__inner{gap:24px}#flowlines-creation-pains .fl-pains__intro{margin-bottom:0}#flowlines-creation-pains .fl-pains__pair{flex-basis:100%;display:grid;height:auto;gap:14px}#flowlines-creation-pains .fl-pains__card{width:100%}#flowlines-creation-pains .fl-pains__card--solution{margin-left:0}#flowlines-creation-pains .fl-pains__arrows{display:none}}
+</style>
 <script>
 (function(){
 const root=document.getElementById('flowlines-creation-pains');
@@ -110,6 +127,7 @@ accumulated=0;locked=true;setTimeout(()=>{locked=false},950);
 },{passive:false});
 viewport.addEventListener('keydown',event=>{if(mobile.matches)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();show(index+(event.key==='ArrowRight'?1:-1))}});
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
+root.querySelectorAll("[data-pain-arrow]").forEach(button=>button.addEventListener("click",()=>show((index+Number(button.dataset.painArrow)+panels.length)%panels.length)))
 mobile.addEventListener('change',()=>show(index));
 window.addEventListener('resize',()=>show(index));
 show(0);
