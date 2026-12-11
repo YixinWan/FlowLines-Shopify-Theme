@@ -4,12 +4,11 @@
     <h2 id="fl-faq-heading-{{ section.id }}">Frequently Asked Questions</h2>
     <p class="fl-faq__lead">A few things you may be wondering about Flowlines.</p>
     <div class="fl-faq__list">
-      <details><summary>Do I need drawing experience?<span aria-hidden="true">+</span></summary><p>No. Flowlines is designed to help beginners get started with guided steps while leaving the creative choices in your hands.</p></details>
-      <details><summary>Does Flowlines work on real paper?<span aria-hidden="true">+</span></summary><p>Yes. The goal is to help you create physical artwork by hand, using guided imagery as a reference.</p></details>
-      <details><summary>What art materials can I use?<span aria-hidden="true">+</span></summary><p>You can explore drawing and coloring with materials such as markers, colored pencils and crayons. Guidance for different materials will be shared as development progresses.</p></details>
-      <details><summary>Is this an AI image generator?<span aria-hidden="true">+</span></summary><p>Flowlines focuses on guiding the hands-on drawing process. The finished artwork is made by you, on your chosen surface.</p></details>
-      <details><summary>When will Flowlines be available?<span aria-hidden="true">+</span></summary><p>We're still developing Flowlines. Join the email list to hear about product updates and launch timing when they're ready to share.</p></details>
-      <details><summary>Can I join as an early tester?<span aria-hidden="true">+</span></summary><p>Subscribe to receive updates about future testing opportunities and early-access announcements.</p></details>
+      {% for block in section.blocks %}
+        {% if block.settings.question != blank and block.settings.answer != blank %}
+          <details {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}<span aria-hidden="true">+</span></summary><div class="fl-faq__answer">{{ block.settings.answer | escape | newline_to_br }}</div></details>
+        {% endif %}
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -25,10 +24,8 @@
 .fl-faq summary::-webkit-details-marker{display:none}
 .fl-faq summary span{font-size:27px;line-height:1;color:#8f8c89;font-weight:350;transition:transform .25s}
 .fl-faq details[open] summary span{transform:rotate(45deg);color:#bb745b}
-.fl-faq details>p{max-width:830px;color:#646b70;line-height:1.65;font-size:15px;margin:-4px 0 26px;padding-right:24px}
+.fl-faq .fl-faq__answer{max-width:830px;color:#646b70;line-height:1.65;font-size:15px;margin:-4px 0 26px;padding-right:24px}
 .fl-faq summary:focus-visible{outline:2px solid #b77e69;outline-offset:4px}
-@media(max-width:749px){.fl-faq{padding:70px 20px 76px}.fl-faq__lead{margin-bottom:28px}.fl-faq summary{padding:19px 0}.fl-faq details>p{font-size:14px}}
+@media(max-width:749px){.fl-faq{padding:70px 20px 76px}.fl-faq__lead{margin-bottom:28px}.fl-faq summary{padding:19px 0}.fl-faq .fl-faq__answer{font-size:14px}}
 </style>
-{% schema %}
-{"name":"Flowlines FAQ","settings":[],"presets":[{"name":"Flowlines FAQ"}]}
-{% endschema %}
+{% schema %}{"name":"Flowlines FAQ","settings":[],"blocks":[{"type":"question","name":"Question","settings":[{"type":"text","id":"question","label":"Question"},{"type":"textarea","id":"answer","label":"Answer"}]}],"presets":[{"name":"Flowlines FAQ"}]}{% endschema %}

@@ -1,21 +1,21 @@
 <section class="fl-start" id="flowlines-starter-guide" aria-labelledby="fl-start-heading-{{ section.id }}">
   <div class="fl-start__inner">
     <div class="fl-start__intro">
-      <p class="fl-start__eyebrow">FROM IDEA TO ARTWORK</p>
-      <h2 id="fl-start-heading-{{ section.id }}">Make It Real, One Step at a Time.</h2>
-      <p>Choose an idea. Follow the guidance. Make it yours.</p>
+      
+      <h2 id="fl-start-heading-{{ section.id }}">What You Get with Flowlines One</h2>
+      <p>Your creative setup: the drawing projector, guided app, and art materials.</p>
     </div>
     <div class="fl-start__grid">
-      <a class="fl-start__card" faq"#how-it-works" aria-label="Learn about the Flowlines drawing projector">
-        <div class="fl-start__copy"><h3>Drawing Projector</h3><span class="fl-start__link">Explore <span aria-hidden="true">↗</span></span></div>
+      <a class="fl-start__card" href="#how-it-works" aria-label="Learn about the Flowlines drawing projector">
+        <div class="fl-start__copy"><h3>Drawing Projector</h3><span class="fl-start__link">See how it works <span aria-hidden="true">↗</span></span></div>
         <img src="{{ 'flowlines-projector-new-front.png' | file_img_url: '1000x' }}" width="1440" height="1080" alt="Original Flowlines silver drawing projector with detailed adjustable stand" loading="lazy">
       </a>
-      <a class="fl-start__card" faq"#how-it-works" aria-label="Explore the guided drawing app">
-        <div class="fl-start__copy"><h3>Guided Drawing App</h3><span class="fl-start__link">Explore <span aria-hidden="true">↗</span></span></div>
+      <a class="fl-start__card" href="#how-it-works" aria-label="Explore the guided drawing app">
+        <div class="fl-start__copy"><h3>Guided Drawing App</h3><span class="fl-start__link">See how it works <span aria-hidden="true">↗</span></span></div>
         <img src="{{ 'flowlines-tablet-paper-premium-v2.png' | file_img_url: '1000x' }}" width="1440" height="1080" alt="Tablet showing guided flower drawing beside a single matching painted paper sheet" loading="lazy">
       </a>
-      <a class="fl-start__card" faq"#faq" aria-label="Learn which art materials can be used with Flowlines">
-        <div class="fl-start__copy"><h3>Art Materials</h3><span class="fl-start__link">Explore <span aria-hidden="true">↗</span></span></div>
+      <a class="fl-start__card" href="#faq" aria-label="Learn which art materials can be used with Flowlines">
+        <div class="fl-start__copy"><h3>Art Materials</h3><span class="fl-start__link">See how it works <span aria-hidden="true">↗</span></span></div>
         {{ 'flowlines-premium-art-kit-v2.png' | file_img_url: '1000x' | img_tag: 'Complete art materials kit with markers, crayons, colored pencils, paints and brushes', 'fl-start__materials-image' }}
       </a>
     </div>
@@ -47,3 +47,5 @@
 {% schema %}
 {"name":"Flowlines starter cards","settings":[],"presets":[{"name":"Flowlines starter cards"}]}
 {% endschema %}
+
+<style>.fl-start__intro h2{font-family:var(--font-heading--family,inherit);font-size:clamp(38px,4.65vw,66px);font-weight:500;line-height:1.08;color:#542318}.fl-start__intro>p:last-child{font-size:clamp(17px,2.2vw,30px);line-height:1.35;color:#755a51}.fl-start__card h3{color:#542318}</style>

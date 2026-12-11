@@ -2,7 +2,7 @@
   <div class="fl-process__inner">
     <header class="fl-process__header">
       <h2 id="flow-process-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-      <p>{{ section.settings.intro | escape }}</p>
+      {% if section.settings.intro != blank %}<p>{{ section.settings.intro | escape }}</p>{% endif %}
     </header>
     <div class="fl-process__grid">
       <article class="fl-process__card">
@@ -69,3 +69,5 @@
 {% schema %}
 {"name":"Process","settings":[{"type":"text","id":"heading","label":"Heading","default":"The next step is always clear."},{"type":"textarea","id":"intro","label":"Introduction","default":"Your image is broken into simple stages, so you always know what to paint and which marker to grab."},{"type":"text","id":"label_1","label":"First card heading","default":"Paint where it’s bright"},{"type":"text","id":"copy_1","label":"First card caption","default":"Focus on one area at a time."},{"type":"image_picker","id":"image_1","label":"First card image"},{"type":"text","id":"image_alt_1","label":"First image description","default":"Projected outline highlighting one area of a drawing"},{"type":"text","id":"label_2","label":"Second card heading","default":"Go step by step"},{"type":"text","id":"copy_2","label":"Second card caption","default":"Follow the order without overthinking."},{"type":"image_picker","id":"image_2","label":"Second card image"},{"type":"text","id":"image_alt_2","label":"Second image description","default":"Tablet showing a step-by-step drawing guide"},{"type":"text","id":"label_3","label":"Third card heading","default":"Know which marker to use"},{"type":"text","id":"copy_3","label":"Third card caption","default":"Tap to match the tool in seconds."},{"type":"image_picker","id":"image_3","label":"Third card image"},{"type":"text","id":"image_alt_3","label":"Third image description","default":"Art markers and drawing paper ready for coloring"}],"presets":[{"name":"Process"}]}
 {% endschema %}
+
+<style>#flow-process-{{ section.id }} .fl-process__media{aspect-ratio:0.84}#flow-process-{{ section.id }} .fl-process__header{margin-bottom:clamp(30px,4vw,52px)}</style>

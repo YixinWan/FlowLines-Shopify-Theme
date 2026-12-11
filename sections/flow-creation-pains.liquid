@@ -2,7 +2,7 @@
   <div class="fl-pains__inner">
     <header class="fl-pains__intro">
       <h2 id="fl-pains-title-{{ section.id }}">{{ section.settings.title_first | escape }} <span>{{ section.settings.title_second | escape }}</span></h2>
-      <p>{{ section.settings.intro_first | escape }} <strong>{{ section.settings.intro_highlight | escape }}</strong></p>
+      <p><span>{{ section.settings.intro_first | escape }}</span><strong>{{ section.settings.intro_highlight | escape }}</strong></p>
     </header>
     <div class="fl-pains__viewport" tabindex="0" aria-label="Pain point comparisons">
       <div class="fl-pains__track">
@@ -97,10 +97,6 @@ const panels=[...root.querySelectorAll('.fl-pains__pair')];
 const dots=[...root.querySelectorAll('[data-pain-dot]')];
 if(panels.length<2)return;
 const mobile=window.matchMedia('(max-width:749px)');
-const before=panels[panels.length-1].cloneNode(true),after=panels[0].cloneNode(true);
-for(const clone of [before,after]){clone.setAttribute('aria-hidden','true');clone.setAttribute('inert','');clone.removeAttribute('data-shopify-editor-block')}
-track.prepend(before);
-track.append(after);
 let index=0,locked=false,accumulated=0,resetTimer;
 function show(next){
 index=Math.max(0,Math.min(panels.length-1,next));
@@ -147,3 +143,5 @@ show(0);
 {"type":"image_picker","id":"solution","label":"Solution image"}
 ]}],"max_blocks":6,"presets":[{"name":"Creative pain points"}]}
 {% endschema %}
+
+<style>#flowlines-creation-pains .fl-pains__intro p{font-size:clamp(17px,2.2vw,30px);line-height:1.35}#flowlines-creation-pains .fl-pains__intro p span,#flowlines-creation-pains .fl-pains__intro p strong{display:block}#flowlines-creation-pains .fl-pains__intro strong{font-weight:700}@media(max-width:749px){#flowlines-creation-pains .fl-pains__intro p{font-size:17px}}</style>

@@ -6,7 +6,7 @@
   <div class="fl-personal__inner">
     <header class="fl-personal__header">
       <h2 id="fl-personal-heading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-      <p>{{ section.settings.intro | escape }}</p>
+      {% assign intro_parts = section.settings.intro | split: 'keeping, gifting, or remembering' %}<p>{{ intro_parts.first | escape }}<strong>keeping, gifting, or remembering</strong>{{ intro_parts.last | escape }}</p>
     </header>
     <div class="fl-personal__grid">
       <article class="fl-personal__item">
@@ -20,7 +20,7 @@
             </div>
           </div>
           <div class="fl-personal__print fl-personal__print--edit" aria-hidden="true"><img src="{{ art_1 | strip }}" alt="" loading="lazy" width="280" height="310"></div>
-          <span class="fl-personal__spark fl-personal__spark--one" aria-hidden="true">✳</span>
+          
         </div>
         <h3>{{ section.settings.label_1 | escape }}</h3>
         <p>{{ section.settings.copy_1 | escape }}</p>
@@ -43,7 +43,7 @@
             </div>
           </div>
           <div class="fl-personal__print fl-personal__print--collage" aria-hidden="true"><div class="fl-personal__tiles"><img src="{{ art_2 | strip }}" alt="" loading="lazy" width="140" height="110"><img src="{{ art_1 | strip }}" alt="" loading="lazy" width="140" height="110"><img src="{{ art_4 | strip }}" alt="" loading="lazy" width="140" height="110"><img src="{{ art_3 | strip }}" alt="" loading="lazy" width="140" height="110"></div></div>
-          <span class="fl-personal__spark fl-personal__spark--two" aria-hidden="true">✳</span>
+          
         </div>
         <h3>{{ section.settings.label_2 | escape }}</h3>
         <p>{{ section.settings.copy_2 | escape }}</p>
@@ -136,3 +136,5 @@
 {% schema %}
 {"name":"Personalization","settings":[{"type":"text","id":"heading","label":"Heading","default":"Make it personal before you make it by hand."},{"type":"textarea","id":"intro","label":"Introduction","default":"Personalize your image in the Flowlines app, then turn it into something worth keeping, gifting, or remembering."},{"type":"text","id":"label_1","label":"First label","default":"Edit one image"},{"type":"textarea","id":"copy_1","label":"First description","default":"Pick a photo, pet, place, or moment you love. Adjust it until it feels just right."},{"type":"text","id":"label_2","label":"Second label","default":"Make a collage"},{"type":"textarea","id":"copy_2","label":"Second description","default":"Bring a few memories together in one piece."},{"type":"text","id":"label_3","label":"Third label","default":"Try a new style"},{"type":"textarea","id":"copy_3","label":"Third description","default":"Turn your image into a look that matches your taste."},{"type":"image_picker","id":"art_1","label":"Artwork for edit and style"},{"type":"image_picker","id":"art_2","label":"Artwork for collage and print"},{"type":"image_picker","id":"art_3","label":"Additional artwork 1"},{"type":"image_picker","id":"art_4","label":"Additional artwork 2"}],"presets":[{"name":"Personalization"}]}
 {% endschema %}
+
+<style>#flow-personalization-{{ section.id }} .fl-personal__header p{font-size:clamp(17px,2.2vw,30px);line-height:1.35}#flow-personalization-{{ section.id }} .fl-personal__header strong{color:#a65335;font-weight:750}@media(max-width:749px){#flow-personalization-{{ section.id }} .fl-personal__header p{font-size:17px}}</style>
