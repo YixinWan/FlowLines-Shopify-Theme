@@ -1,17 +1,17 @@
 <section class="fl-start" id="flowlines-starter-guide" aria-labelledby="fl-start-heading-{{ section.id }}">
   <div class="fl-start__inner">
-    <div class="fl-start__intro"><h2 id="fl-start-heading-{{ section.id }}">Meet Flowlines One and What Comes with It</h2></div>
+    <div class="fl-start__intro"><h2 id="fl-start-heading-{{ section.id }}">What comes with Flowlines One</h2></div>
     <div class="fl-start__grid">
       <article class="fl-start__card fl-start__card--device">
         <div class="fl-start__copy"><span class="fl-start__category">THE MAIN DEVICE</span><h3>Flowlines One</h3><p>The drawing projector that brings your image onto the surface in front of you.</p></div>
         <img src="{{ 'flowlines-projector-new-front.png' | file_img_url: '1000x' }}" width="1440" height="1080" alt="Flowlines One drawing projector" loading="lazy">
       </article>
       <article class="fl-start__card fl-start__card--included">
-        <div class="fl-start__copy"><span class="fl-start__category">INCLUDED WITH FLOWLINES ONE</span><h3>Guided Drawing App</h3><p>Choose an image, personalize it, and follow clear drawing steps.</p></div>
+        <div class="fl-start__copy"><span class="fl-start__category">INCLUDED WITH FLOWLINES ONE</span><h3>Guided Drawing App</h3></div>
         <img src="{{ 'flowlines-tablet-paper-premium-v2.png' | file_img_url: '1000x' }}" width="1440" height="1080" alt="Tablet showing the guided drawing app beside artwork" loading="lazy">
       </article>
       <article class="fl-start__card fl-start__card--included">
-        <div class="fl-start__copy"><span class="fl-start__category">INCLUDED WITH FLOWLINES ONE</span><h3>Art Materials</h3><p>The tools to start making your first piece by hand.</p></div>
+        <div class="fl-start__copy"><span class="fl-start__category">INCLUDED WITH FLOWLINES ONE</span><h3>Art Materials</h3></div>
         <img class="fl-start__materials-image" src="{{ 'flowlines-premium-art-kit-v2.png' | file_img_url: '1000x' }}" width="1440" height="1080" alt="Flowlines art materials kit with markers, pencils, paints, and brushes" loading="lazy">
       </article>
     </div>
@@ -65,4 +65,16 @@
 .fl-start__card:hover img{transform:none}
 @media(max-width:900px){.fl-start__grid{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.fl-start__card--device{grid-column:1/-1;grid-row:auto;min-height:540px}.fl-start__card--included{min-height:390px}.fl-start__card--included .fl-start__copy{max-width:100%}.fl-start__card--included img{width:90%;height:62%;right:5%}}
 @media(max-width:600px){.fl-start__grid{grid-template-columns:1fr;gap:16px}.fl-start__card--device{grid-column:auto;min-height:500px}.fl-start__card--included{min-height:380px}.fl-start__card--device .fl-start__copy,.fl-start__copy{padding:28px 25px 0;max-width:100%}.fl-start__card--included img{height:60%}.fl-start__intro h2{font-size:clamp(32px,8vw,42px)}}
+</style>
+<style>
+.fl-start__card,.fl-start__card:first-child{background:#f8f1e9;border-color:#e8d8cb;box-shadow:0 12px 30px #79462510}
+.fl-start__card::before{background:linear-gradient(160deg,#fffaf4 0%,#f2e4d7 100%)}
+.fl-start__card:first-child::after{background:radial-gradient(ellipse,#b5927833,transparent 72%)}
+.fl-start__card--included{display:flex;flex-direction:column}
+.fl-start__card--included .fl-start__copy{flex:none;max-width:none;padding:24px 28px 14px;background:#fffaf4;position:relative;z-index:3}
+.fl-start__card--included h3{font-size:clamp(24px,2vw,32px);line-height:1.12;margin:0}
+.fl-start__card--included img,.fl-start__card:nth-child(2) img,.fl-start__card:nth-child(3) img{position:relative;inset:auto;width:100%;height:auto;min-height:0;flex:1;object-fit:contain;object-position:center center;padding:10px 24px 18px;box-sizing:border-box}
+.fl-start__card--device .fl-start__copy{max-width:none;padding:36px 38px 12px;background:#fffaf4}
+.fl-start__card--device img{height:72%;bottom:0}
+@media(max-width:900px){.fl-start__card--included .fl-start__copy{padding:24px 22px 12px}}
 </style>

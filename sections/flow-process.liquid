@@ -16,7 +16,7 @@
         <p>{{ section.settings.copy_1 | escape }}</p>
       <button class="fl-process__hit" type="button" aria-label="Show guidance card 1" aria-pressed="true"></button>
       </article>
-      <article class="fl-process__card">
+      <article class="fl-process__card" data-process-card>
         <div class="fl-process__media">
           {% if section.settings.image_2 != blank %}
             {{ section.settings.image_2 | image_url: width: 1100 | image_tag: class: 'fl-process__photo', loading: 'lazy', alt: section.settings.image_alt_2 }}
@@ -28,7 +28,7 @@
         <p>{{ section.settings.copy_2 | escape }}</p>
       <button class="fl-process__hit" type="button" aria-label="Show guidance card 2" aria-pressed="false"></button>
       </article>
-      <article class="fl-process__card">
+      <article class="fl-process__card" data-process-card>
         <div class="fl-process__media">
           {% if section.settings.image_3 != blank %}
             {{ section.settings.image_3 | image_url: width: 1100 | image_tag: class: 'fl-process__photo', loading: 'lazy', alt: section.settings.image_alt_3 }}
@@ -88,3 +88,4 @@
 <script>
 (()=>{const root=document.getElementById('flow-process-{{ section.id }}');if(!root||root.dataset.expandReady)return;root.dataset.expandReady='1';const cards=[...root.querySelectorAll('[data-process-card]')];function activate(index){cards.forEach((card,i)=>{const on=i===index;card.classList.toggle('is-active',on);card.querySelector('button')?.setAttribute('aria-pressed',String(on))})}cards.forEach((card,i)=>{card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')activate(i)});const button=card.querySelector('button');button?.addEventListener('click',()=>activate(i));button?.addEventListener('focus',()=>activate(i))})})();
 </script>
+<style>#flow-process-{{ section.id }} h3{font-size:clamp(22px,1.86vw,30px);line-height:1.25}@media(max-width:650px){#flow-process-{{ section.id }} h3{font-size:24px}}</style>

@@ -23,7 +23,7 @@
           </article>
         {% endfor %}
       </div>
-      <svg class="flow-use-cases__beam" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="flow-values-light-{{ section.id }}"><stop stop-color="#f3bf77" stop-opacity=".48"/><stop offset="1" stop-color="#f3bf77" stop-opacity=".04"/></linearGradient></defs><line stroke="url(#flow-values-light-{{ section.id }})" stroke-width="70" stroke-linecap="round"/></svg>
+      <svg class="flow-use-cases__beam" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="flow-values-light-{{ section.id }}"><stop stop-color="#f3bf77" stop-opacity=".48"/><stop offset="1" stop-color="#f3bf77" stop-opacity=".04"/></linearGradient></defs><path class="flow-use-cases__beam-cone" fill="url(#flow-values-light-{{ section.id }})"/><line stroke="#f3bf77" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></svg>
     </div>
   </div>
 </section>
@@ -43,7 +43,7 @@
 .flow-use-cases.is-scanning .flow-use-cases__beam{opacity:1}
 .flow-use-cases__list{display:grid;gap:24px}
 .flow-use-cases__card{min-height:210px;display:grid;grid-template-columns:minmax(155px,38%) minmax(0,1fr);gap:25px;align-items:center;padding:17px;border:1px solid #eaded2;border-radius:24px;background:#fff;box-shadow:0 12px 30px #693b1b0b;opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease,box-shadow .6s ease}
-.flow-use-cases.is-scanning .flow-use-cases__card{opacity:0;transform:translateY(24px)}
+.flow-use-cases.is-scanning .flow-use-cases__card:not(.is-lit){opacity:.08;transform:translateY(24px);visibility:hidden}
 .flow-use-cases.is-scanning .flow-use-cases__card.is-lit{opacity:1;transform:translateY(0);box-shadow:0 18px 38px #693b1b1c}
 .flow-use-cases__media{aspect-ratio:1.14;overflow:hidden;border-radius:16px;background:#eee7df}
 .flow-use-cases__media img,.flow-use-cases__placeholder{display:block;width:100%;height:100%;object-fit:cover}
@@ -55,15 +55,26 @@
 </style>
 <script>
 (()=>{const root=document.getElementById('flow-values-{{ section.id }}');if(!root||root.dataset.valuesReady)return;root.dataset.valuesReady='1';
-const cards=[...root.querySelectorAll('.flow-use-cases__card')],layout=root.querySelector('.flow-use-cases__layout'),stage=root.querySelector('.flow-use-cases__projector-stage'),beam=root.querySelector('.flow-use-cases__beam line');
+const cards=[...root.querySelectorAll('.flow-use-cases__card')],layout=root.querySelector('.flow-use-cases__layout'),stage=root.querySelector('.flow-use-cases__projector-stage'),beam=root.querySelector('.flow-use-cases__beam line'),cone=root.querySelector('.flow-use-cases__beam-cone');
 if(!cards.length||!('requestAnimationFrame' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-root.classList.add('is-scanning');let pending=false;
-function update(){pending=false;const threshold=innerHeight*.68;let active=-1;cards.forEach((card,i)=>{if(card.getBoundingClientRect().top<=threshold)active=i;card.classList.toggle('is-lit',i<=active)});
-if(active<0){root.style.setProperty('--flow-step',0);root.querySelector('.flow-use-cases__beam').style.opacity='0';return}
-root.style.setProperty('--flow-step',active);root.querySelector('.flow-use-cases__beam').style.opacity='1';
-const layoutBox=layout.getBoundingClientRect(),stageBox=stage.getBoundingClientRect(),cardBox=cards[active].getBoundingClientRect();
-beam.setAttribute('x1',stageBox.left-layoutBox.left+stageBox.width*.64);beam.setAttribute('y1',stageBox.top-layoutBox.top+stageBox.height*.37);
-beam.setAttribute('x2',cardBox.left-layoutBox.left+cardBox.width*.14);beam.setAttribute('y2',cardBox.top-layoutBox.top+cardBox.height*.5)}
+let pending=false;
+function update(){
+ pending=false;
+ const desktop=matchMedia('(min-width:851px)').matches;
+ if(!desktop){root.classList.remove('is-scanning');cards.forEach(c=>c.classList.add('is-lit'));return}
+ const threshold=innerHeight*.78;
+ let active=0;
+ cards.forEach((card,i)=>{if(card.getBoundingClientRect().top<=threshold)active=i});
+ root.classList.add('is-scanning');
+ cards.forEach((card,i)=>card.classList.toggle('is-lit',i<=active));
+ root.style.setProperty('--flow-step',active);
+ const layoutBox=layout.getBoundingClientRect(),stageBox=stage.getBoundingClientRect(),cardBox=cards[active].getBoundingClientRect();
+ const x1=stageBox.left-layoutBox.left+stageBox.width*.64,y1=stageBox.top-layoutBox.top+stageBox.height*.37;
+ const x2=cardBox.left-layoutBox.left+cardBox.width*.1,y2=cardBox.top-layoutBox.top+cardBox.height*.5;
+ beam.setAttribute('x1',x1);beam.setAttribute('y1',y1);beam.setAttribute('x2',x2);beam.setAttribute('y2',y2);
+ cone.setAttribute('d',`M ${x1} ${y1-8} L ${x2} ${y2-cardBox.height*.42} L ${x2} ${y2+cardBox.height*.42} L ${x1} ${y1+8} Z`);
+ root.querySelector('.flow-use-cases__beam').style.opacity='1';
+}
 function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();
 })();
@@ -87,3 +98,5 @@ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',sch
   "presets":[{"name":"Flowlines use cases","blocks":[{"type":"use_case"},{"type":"use_case"},{"type":"use_case"},{"type":"use_case"}]}]
 }
 {% endschema %}
+
+<style>@media(min-width:851px){.flow-use-cases.is-scanning .flow-use-cases__card.is-lit{visibility:visible}.flow-use-cases__beam{z-index:1}.flow-use-cases__card{position:relative;z-index:2}.flow-use-cases__projector{z-index:3}}@media(max-width:850px){.flow-use-cases__card{opacity:1!important;visibility:visible!important;transform:none!important}}</style>

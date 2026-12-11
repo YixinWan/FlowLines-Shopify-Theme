@@ -104,23 +104,18 @@ if(!mobile.matches){const target=panels[index];track.style.transform='translate3
 [...track.children].forEach(panel=>panel.classList.toggle('is-active',panel===panels[index]));
 dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===index);dot.setAttribute('aria-current',String(i===index))});
 }
-root.addEventListener('wheel',event=>{
-if(mobile.matches||event.ctrlKey)return;
-const rect=root.getBoundingClientRect();
-if(Math.abs((rect.top+rect.bottom-window.innerHeight)/2)>=Math.min(100,window.innerHeight*.12))return;
-const delta=Math.abs(event.deltaY)>=Math.abs(event.deltaX)?event.deltaY:event.deltaX;
-if(!delta)return;
-const direction=Math.sign(delta);
-if((direction>0&&index===panels.length-1)||(direction<0&&index===0))return;
-event.preventDefault();
-if(locked)return;
-accumulated+=delta;
-clearTimeout(resetTimer);
-resetTimer=setTimeout(()=>{accumulated=0},220);
-if(Math.abs(accumulated)<120)return;
-show(index+Math.sign(accumulated));
-accumulated=0;locked=true;setTimeout(()=>{locked=false},950);
-},{passive:false});
+let scrollPending=false;
+function updateFromScroll(){
+ scrollPending=false;if(mobile.matches)return;
+ const rect=root.getBoundingClientRect();
+ const travel=Math.max(1,root.offsetHeight-innerHeight);
+ const progress=Math.max(0,Math.min(1,-rect.top/travel));
+ const next=Math.min(panels.length-1,Math.floor(progress*panels.length));
+ if(next!==index)show(next);
+}
+addEventListener('scroll',()=>{if(!scrollPending){scrollPending=true;requestAnimationFrame(updateFromScroll)}},{passive:true});
+addEventListener('resize',updateFromScroll);
+updateFromScroll();
 viewport.addEventListener('keydown',event=>{if(mobile.matches)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();show(index+(event.key==='ArrowRight'?1:-1))}});
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
 root.querySelectorAll("[data-pain-arrow]").forEach(button=>button.addEventListener("click",()=>show((index+Number(button.dataset.painArrow)+panels.length)%panels.length)))
@@ -145,3 +140,4 @@ show(0);
 {% endschema %}
 
 <style>#flowlines-creation-pains .fl-pains__intro p{font-size:clamp(17px,2.2vw,30px);line-height:1.35}#flowlines-creation-pains .fl-pains__intro p span,#flowlines-creation-pains .fl-pains__intro p strong{display:block}#flowlines-creation-pains .fl-pains__intro strong{font-weight:700}@media(max-width:749px){#flowlines-creation-pains .fl-pains__intro p{font-size:17px}}</style>
+<style>@media(min-width:750px){#flowlines-creation-pains{display:block;min-height:300svh;padding:0 24px}#flowlines-creation-pains .fl-pains__inner{position:sticky;top:0;min-height:100svh;box-sizing:border-box;align-content:center}#flowlines-creation-pains .fl-pains__pair{height:clamp(360px,51svh,650px)}}@media(max-width:749px){#flowlines-creation-pains{min-height:0}}</style>
