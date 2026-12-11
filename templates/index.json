@@ -247,34 +247,6 @@
       "name": "How it works",
       "settings": {}
     },
-    "flow_creative_surfaces": {
-      "type": "flow-creative-surfaces",
-      "disabled": true,
-      "name": "Creative surfaces",
-      "settings": {}
-    },
-    "custom_liquid_ncRHBb": {
-      "type": "custom-liquid",
-      "name": "t:names.custom_liquid",
-      "settings": {
-        "custom_liquid": "<div id=\"testers\"></div>",
-        "background_color": "",
-        "section_width": "page-width",
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
-    },
-    "flow_community": {
-      "type": "flow-community-wall",
-      "name": "Community wall",
-      "settings": {}
-    },
-    "flow_motion_reels": {
-      "type": "flow-motion-reels",
-      "disabled": true,
-      "name": "Flowlines motion reels",
-      "settings": {}
-    },
     "carousel_74ccmQ": {
       "type": "carousel",
       "blocks": {
@@ -1052,7 +1024,7 @@
           ]
         }
       },
-      "name": "t:names.carousel",
+      "name": "Testers artwork",
       "settings": {
         "auto_scroll": true,
         "continuous_speed": 50,
@@ -1066,6 +1038,28 @@
         "padding-block-start": 24,
         "padding-block-end": 44
       }
+    },
+    "custom_liquid_ncRHBb": {
+      "type": "custom-liquid",
+      "name": "t:names.custom_liquid",
+      "settings": {
+        "custom_liquid": "<div id=\"testers\"></div>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "flow_community": {
+      "type": "flow-community-wall",
+      "disabled": true,
+      "name": "Community wall",
+      "settings": {}
+    },
+    "flow_motion_reels": {
+      "type": "flow-motion-reels",
+      "name": "Flowlines motion reels",
+      "settings": {}
     },
     "flow_faq_compact": {
       "type": "flow-faq-compact",
@@ -1155,7 +1149,6 @@
         "fun_editing",
         "fun_collage"
       ],
-      "disabled": true,
       "name": "Flowlines first strokes",
       "settings": {
         "heading": "If you wanna draw, just draw.",
@@ -1211,7 +1204,6 @@
       "block_order": [
         "ai_gen_block_62bee47_iY8eBA"
       ],
-      "disabled": true,
       "name": "Pros",
       "settings": {
         "content_direction": "column",
@@ -1291,7 +1283,6 @@
       "block_order": [
         "ai_gen_block_2aceb95_Yfti6E"
       ],
-      "disabled": true,
       "name": "Pain Points",
       "settings": {
         "content_direction": "column",
@@ -1352,7 +1343,6 @@
         "two",
         "three"
       ],
-      "disabled": true,
       "name": "Flowlines proof strip",
       "settings": {
         "aria_label": "What makes Flowlines special"
@@ -1386,7 +1376,6 @@
         "first",
         "second"
       ],
-      "disabled": true,
       "name": "Flowlines stories",
       "settings": {
         "eyebrow": "Thoughtful tools for creativity",
@@ -1395,7 +1384,6 @@
     },
     "flow_spot": {
       "type": "flow-spotlight",
-      "disabled": true,
       "name": "Flowlines spotlight",
       "settings": {
         "image": "shopify://shop_images/flowlines-creative-session.jpg",
@@ -1421,11 +1409,9 @@
     "flow_adjust",
     "flow_starter_cards",
     "flow_app_journey",
-    "flow_creative_surfaces",
-    "custom_liquid_ncRHBb",
-    "flow_community",
-    "flow_motion_reels",
     "carousel_74ccmQ",
+    "custom_liquid_ncRHBb",
+    "flow_motion_reels",
     "flow_faq_compact",
     "flow_creative_outcome",
     "flow_first_strokes",
@@ -1433,6 +1419,7 @@
     "1783060256d7c46b12",
     "flow_proof",
     "flow_duo",
-    "flow_spot"
+    "flow_spot",
+    "flow_community"
   ]
 }
