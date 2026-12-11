@@ -7,7 +7,7 @@
       <p>Ideas take shape here.<br>Made by you, on real paper.</p>
       {% form 'customer', id: 'FlowlinesFooterNewsletter' %}
         <input type="hidden" name="contact[tags]" value="newsletter,flowlines-footer">
-        <div class="fl-footer__email"><label class="visually-hidden" for="FlowlinesFooterEmail">Email address</label><input id="FlowlinesFooterEmail" type="email" name="contact[email]" placeholder="Enter your email" autocomplete="email" required value="{{ form.email | escape }}"><button type="submit">Subscribe <span aria-hidden="true">↗</span></button></div>
+        <div class="fl-footer__email"><label class="visually-hidden" for="FlowlinesFooterEmail">Email address</label><input id="FlowlinesFooterEmail" type="email" name="contact[email]" placeholder="Enter your email" autocomplete="email" required value="{{ form.email | escape }}"><button type="submit">Join Waitlist <span aria-hidden="true">↗</span></button></div>
         {% if form.posted_successfully? %}<p class="fl-footer__status" role="status">Thanks for joining Flowlines!</p>{% elsif form.errors %}<div class="fl-footer__status" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
       {% endform %}
     </div>

@@ -4,12 +4,17 @@
     
     <h2 id="fl-app-heading-{{ section.id }}">How it works</h2>
     <p class="fl-app__lead">Three clear steps from an idea to art you make by hand.</p>
+    <div class="fl-app__steps" role="group" aria-label="Choose a step">
+      <button type="button" class="fl-app__step is-active" data-step-tab="0" aria-pressed="true"><span>01</span> Choose</button>
+      <button type="button" class="fl-app__step" data-step-tab="1" aria-pressed="false"><span>02</span> Personalize</button>
+      <button type="button" class="fl-app__step" data-step-tab="2" aria-pressed="false"><span>03</span> Create</button>
+    </div>
     <div class="fl-app__cards" aria-label="How Flowlines works">
       <article class="fl-app__card is-active" data-step-card>
         <img src="{{ 'flowlines-app-1-choose.gif' | file_img_url: '900x' }}" alt="Flowlines app: choose a painting style or design" loading="lazy" width="750" height="680">
         <div class="fl-app__shade" aria-hidden="true"></div>
         <div class="fl-app__content">
-          <span class="fl-app__number">STEP 01 / CHOOSE</span>
+          
           <h3>Choose your design</h3>
           <p>Choose a photo, image, or idea you want to turn into art.</p>
           <span class="fl-app__expand" aria-hidden="true">↗</span>
@@ -20,7 +25,7 @@
         <img src="{{ 'flowlines-app-2-edit.gif' | file_img_url: '900x' }}" alt="Flowlines app: adjust the artwork before creating" loading="lazy" width="750" height="680">
         <div class="fl-app__shade" aria-hidden="true"></div>
         <div class="fl-app__content">
-          <span class="fl-app__number">STEP 02 / PERSONALIZE</span>
+          
           <h3>Personalize your art</h3>
           <p>Edit your image, try a style, and make it feel personal.</p>
           <span class="fl-app__expand" aria-hidden="true">↗</span>
@@ -31,7 +36,7 @@
         <img src="{{ 'flowlines-app-draw-3-step-by-step.gif' | file_img_url: '900x' }}" alt="Flowlines app: follow the guided drawing steps" loading="lazy" width="750" height="680">
         <div class="fl-app__shade" aria-hidden="true"></div>
         <div class="fl-app__content">
-          <span class="fl-app__number">STEP 03 / CREATE</span>
+          
           <h3>Create step by step</h3>
           <p>Follow the guided stages to draw and color your artwork by hand.</p>
           <span class="fl-app__expand" aria-hidden="true">↗</span>
@@ -74,18 +79,21 @@
   if(!root || root.dataset.expandReady)return;
   root.dataset.expandReady='1';
   const cards=[...root.querySelectorAll('[data-step-card]')];
+  const tabs=[...root.querySelectorAll('[data-step-tab]')];
   function activate(index){
     cards.forEach((card,i)=>{
       const active=i===index;
       card.classList.toggle('is-active',active);
       card.querySelector('button').setAttribute('aria-expanded',String(active));
     });
+    tabs.forEach((tab,i)=>{tab.classList.toggle('is-active',i===index);tab.setAttribute('aria-pressed',String(i===index))});
   }
   cards.forEach((card,index)=>{
     card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')activate(index)});
     card.querySelector('button').addEventListener('click',()=>activate(index));
     card.querySelector('button').addEventListener('focus',()=>activate(index));
   });
+  tabs.forEach((tab,index)=>tab.addEventListener('click',()=>activate(index)));
 })();
 </script>
 {% schema %}
@@ -93,3 +101,14 @@
 {% endschema %}
 
 <style>.fl-app__inner>h2,.fl-app__lead{text-align:center;margin-left:auto;margin-right:auto}.fl-app__inner>h2{font-family:var(--font-heading--family,inherit);font-size:clamp(38px,4.65vw,66px);font-weight:500;line-height:1.08;color:#542318}.fl-app__lead{font-size:clamp(18px,2.2vw,30px);line-height:1.35;color:#755a51}.fl-app__number{font-size:clamp(13px,1.1vw,16px);color:#ffe2bd}.fl-app__content p{font-size:clamp(15px,1.2vw,18px)}</style>
+<style>
+.fl-app__inner>h2{font-family:var(--font-heading--family,Arial,sans-serif);font-size:clamp(38px,4.65vw,66px);font-weight:500;line-height:1.08;letter-spacing:-.055em;color:#542318;text-align:center;max-width:none;text-wrap:balance}
+.fl-app__steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 18px}
+.fl-app__step{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;border:1px solid #dfcfc5;border-radius:15px;background:#f6eee9;color:#765c51;font:650 clamp(16px,1.4vw,20px)/1.2 var(--font-heading--family,Arial,sans-serif);cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.fl-app__step span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e8d5c8;color:#713817;font-size:14px}
+.fl-app__step.is-active{background:#713817;border-color:#713817;color:#fff}
+.fl-app__step.is-active span{background:#f8e4ce;color:#713817}
+.fl-app__step:hover{transform:translateY(-2px)}.fl-app__step:focus-visible{outline:3px solid #a65335;outline-offset:3px}
+@media(max-width:600px){.fl-app__inner>h2{font-size:clamp(32px,8vw,42px)}.fl-app__steps{gap:6px}.fl-app__step{font-size:12px;gap:4px;min-height:49px;border-radius:10px}.fl-app__step span{width:24px;height:24px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.fl-app__step{transition:none}}
+</style>

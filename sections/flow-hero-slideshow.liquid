@@ -4,10 +4,9 @@
   {% endif %}
   <div class="fl-hero__shade"></div>
   <div class="fl-hero__content">
-    <span class="fl-hero__eyebrow">FLOWLINES · CREATE WITH CONFIDENCE</span>
     <h1>{{ section.settings.title_1 | escape | newline_to_br }}</h1>
     <p>{{ section.settings.text_1 | escape }}</p>
-    <a class="fl-hero__cta" href="/#waitlist">Join Waitlist <span aria-hidden="true">↗</span></a>
+    <a class="fl-hero__cta" href="#waitlist" data-flow-waitlist-open>Join Waitlist <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 <style>

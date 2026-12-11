@@ -31,7 +31,7 @@
           <button class="fl-pains__dot{% if forloop.first %} is-active{% endif %}" type="button" data-pain-dot="{{ forloop.index0 }}" aria-label="{{ block.settings.pain_heading | escape }} — {{ block.settings.solution_heading | escape }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>
         {% endfor %}
       </div>
-      <a class="fl-pains__cta" href="#waitlist">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>
+      <a class="fl-pains__cta" href="#waitlist" data-flow-waitlist-open>{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>

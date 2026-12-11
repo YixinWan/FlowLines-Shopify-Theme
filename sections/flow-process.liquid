@@ -2,10 +2,9 @@
   <div class="fl-process__inner">
     <header class="fl-process__header">
       <h2 id="flow-process-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-      {% if section.settings.intro != blank %}<p>{{ section.settings.intro | escape }}</p>{% endif %}
     </header>
     <div class="fl-process__grid">
-      <article class="fl-process__card">
+      <article class="fl-process__card is-active" data-process-card>
         <div class="fl-process__media">
           {% if section.settings.image_1 != blank %}
             {{ section.settings.image_1 | image_url: width: 1100 | image_tag: class: 'fl-process__photo', loading: 'lazy', alt: section.settings.image_alt_1 }}
@@ -15,6 +14,7 @@
           <h3>{{ section.settings.label_1 | escape }}</h3>
         </div>
         <p>{{ section.settings.copy_1 | escape }}</p>
+      <button class="fl-process__hit" type="button" aria-label="Show guidance card 1" aria-pressed="true"></button>
       </article>
       <article class="fl-process__card">
         <div class="fl-process__media">
@@ -26,6 +26,7 @@
           <h3>{{ section.settings.label_2 | escape }}</h3>
         </div>
         <p>{{ section.settings.copy_2 | escape }}</p>
+      <button class="fl-process__hit" type="button" aria-label="Show guidance card 2" aria-pressed="false"></button>
       </article>
       <article class="fl-process__card">
         <div class="fl-process__media">
@@ -37,6 +38,7 @@
           <h3>{{ section.settings.label_3 | escape }}</h3>
         </div>
         <p>{{ section.settings.copy_3 | escape }}</p>
+      <button class="fl-process__hit" type="button" aria-label="Show guidance card 3" aria-pressed="false"></button>
       </article>
     </div>
   </div>
@@ -54,9 +56,9 @@
   #flow-process-{{ section.id }}.is-visible .fl-process__card:nth-child(3){transition-delay:.24s}
   #flow-process-{{ section.id }} .fl-process__media{position:relative;aspect-ratio:1.18;overflow:hidden;background:#e5d2c2;isolation:isolate}
   #flow-process-{{ section.id }} .fl-process__photo{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
-  #flow-process-{{ section.id }} .fl-process__atlas{position:absolute;display:block;width:206.19%;height:220.72%;max-width:none;object-fit:fill;left:-2.21%;top:-7.73%;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+  #flow-process-{{ section.id }} .fl-process__atlas{position:absolute;display:block;width:206.19%;height:220.72%;max-width:none;object-fit:cover;left:-2.21%;top:-7.73%;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
   #flow-process-{{ section.id }} .fl-process__atlas--third{top:-112.43%}
-  #flow-process-{{ section.id }} h3{position:absolute;z-index:2;top:clamp(18px,2vw,32px);left:clamp(16px,1.7vw,28px);max-width:calc(100% - 34px);background:#fffaf3;color:#4b2419;border-radius:999px;padding:10px clamp(15px,1.6vw,24px);box-shadow:0 3px 10px #4a2d1c21;font:600 clamp(19px,1.65vw,27px)/1.18 Georgia,serif;margin:0}
+  #flow-process-{{ section.id }} h3{position:absolute;z-index:2;top:clamp(18px,2vw,32px);left:clamp(16px,1.7vw,28px);max-width:calc(100% - 34px);background:#fffaf3;color:#4b2419;border-radius:999px;padding:10px clamp(15px,1.6vw,24px);box-shadow:0 3px 10px #4a2d1c21;font:650 clamp(18px,1.55vw,25px)/1.22 var(--font-heading--family,Arial,sans-serif);margin:0}
   #flow-process-{{ section.id }} .fl-process__card>p{text-align:center;color:#5d382b;font-size:clamp(16px,1.4vw,22px);line-height:1.35;margin:0;padding:20px 12px 24px}
   @media(hover:hover){#flow-process-{{ section.id }}.is-visible .fl-process__card:hover{transform:translateY(-5px);box-shadow:0 18px 35px #7946252b}#flow-process-{{ section.id }} .fl-process__card:hover .fl-process__photo,#flow-process-{{ section.id }} .fl-process__card:hover .fl-process__atlas{transform:scale(1.035)}}
   @media(max-width:900px){#flow-process-{{ section.id }} .fl-process__grid{grid-template-columns:repeat(2,minmax(0,1fr))}#flow-process-{{ section.id }} .fl-process__card:last-child{grid-column:1/-1;max-width:calc(50% - 7px);margin:auto}}
@@ -66,8 +68,23 @@
 <script>
   (()=>{const root=document.getElementById('flow-process-{{ section.id }}');if(!root)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){root.classList.add('is-visible');return}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){root.classList.add('is-visible');observer.disconnect()}},{threshold:.12});observer.observe(root)})();
 </script>
-{% schema %}
-{"name":"Process","settings":[{"type":"text","id":"heading","label":"Heading","default":"The next step is always clear."},{"type":"textarea","id":"intro","label":"Introduction","default":"Your image is broken into simple stages, so you always know what to paint and which marker to grab."},{"type":"text","id":"label_1","label":"First card heading","default":"Paint where it’s bright"},{"type":"text","id":"copy_1","label":"First card caption","default":"Focus on one area at a time."},{"type":"image_picker","id":"image_1","label":"First card image"},{"type":"text","id":"image_alt_1","label":"First image description","default":"Projected outline highlighting one area of a drawing"},{"type":"text","id":"label_2","label":"Second card heading","default":"Go step by step"},{"type":"text","id":"copy_2","label":"Second card caption","default":"Follow the order without overthinking."},{"type":"image_picker","id":"image_2","label":"Second card image"},{"type":"text","id":"image_alt_2","label":"Second image description","default":"Tablet showing a step-by-step drawing guide"},{"type":"text","id":"label_3","label":"Third card heading","default":"Know which marker to use"},{"type":"text","id":"copy_3","label":"Third card caption","default":"Tap to match the tool in seconds."},{"type":"image_picker","id":"image_3","label":"Third card image"},{"type":"text","id":"image_alt_3","label":"Third image description","default":"Art markers and drawing paper ready for coloring"}],"presets":[{"name":"Process"}]}
-{% endschema %}
+{% schema %}{"name":"Process","settings":[{"type":"text","id":"heading","label":"Heading","default":"The next step is always clear."},{"type":"text","id":"label_1","label":"First card heading","default":"Paint where it’s bright"},{"type":"text","id":"copy_1","label":"First card caption","default":"Focus on one area at a time."},{"type":"image_picker","id":"image_1","label":"First card image"},{"type":"text","id":"image_alt_1","label":"First image description","default":"Projected outline highlighting one area of a drawing"},{"type":"text","id":"label_2","label":"Second card heading","default":"Go step by step"},{"type":"text","id":"copy_2","label":"Second card caption","default":"Follow the order without overthinking."},{"type":"image_picker","id":"image_2","label":"Second card image"},{"type":"text","id":"image_alt_2","label":"Second image description","default":"Tablet showing a step-by-step drawing guide"},{"type":"text","id":"label_3","label":"Third card heading","default":"Know which marker to use"},{"type":"text","id":"copy_3","label":"Third card caption","default":"Tap to match the tool in seconds."},{"type":"image_picker","id":"image_3","label":"Third card image"},{"type":"text","id":"image_alt_3","label":"Third image description","default":"Art markers and drawing paper ready for coloring"}],"presets":[{"name":"Process"}]}{% endschema %}
 
 <style>#flow-process-{{ section.id }} .fl-process__media{aspect-ratio:0.84}#flow-process-{{ section.id }} .fl-process__header{margin-bottom:clamp(30px,4vw,52px)}</style>
+<style>
+#flow-process-{{ section.id }} .fl-process__grid{display:flex;gap:clamp(12px,1.6vw,24px);height:clamp(450px,46vw,640px)}
+#flow-process-{{ section.id }} .fl-process__card{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;transition:flex-grow .65s cubic-bezier(.2,.77,.2,1),opacity .65s,transform .65s,box-shadow .35s}
+#flow-process-{{ section.id }} .fl-process__card.is-active{flex-grow:1.6;box-shadow:0 18px 36px #7946252b}
+#flow-process-{{ section.id }} .fl-process__media{flex:1 1 auto;aspect-ratio:auto;min-height:0}
+#flow-process-{{ section.id }} .fl-process__atlas{object-fit:cover}
+#flow-process-{{ section.id }} .fl-process__card>p{flex:0 0 auto;font-size:clamp(15px,1.4vw,20px);padding:17px 12px 20px}
+#flow-process-{{ section.id }} h3{font-family:var(--font-heading--family,Arial,sans-serif);font-size:clamp(17px,1.5vw,23px);font-weight:650;line-height:1.25;letter-spacing:-.02em}
+#flow-process-{{ section.id }} .fl-process__hit{position:absolute;inset:0;z-index:4;width:100%;height:100%;border:0;background:transparent;cursor:pointer}
+#flow-process-{{ section.id }} .fl-process__hit:focus-visible{outline:3px solid #a65335;outline-offset:-5px;border-radius:25px}
+@media(max-width:900px){#flow-process-{{ section.id }} .fl-process__grid{display:flex}#flow-process-{{ section.id }} .fl-process__card:last-child{grid-column:auto;max-width:none;margin:0}}
+@media(max-width:650px){#flow-process-{{ section.id }} .fl-process__grid{height:auto;flex-direction:column}#flow-process-{{ section.id }} .fl-process__card{flex:auto;height:175px;min-height:175px;transition:height .5s cubic-bezier(.2,.77,.2,1)}#flow-process-{{ section.id }} .fl-process__card.is-active{height:480px}#flow-process-{{ section.id }} .fl-process__card>p{padding:12px;font-size:15px}#flow-process-{{ section.id }} h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#flow-process-{{ section.id }} .fl-process__card{transition:none}}
+</style>
+<script>
+(()=>{const root=document.getElementById('flow-process-{{ section.id }}');if(!root||root.dataset.expandReady)return;root.dataset.expandReady='1';const cards=[...root.querySelectorAll('[data-process-card]')];function activate(index){cards.forEach((card,i)=>{const on=i===index;card.classList.toggle('is-active',on);card.querySelector('button')?.setAttribute('aria-pressed',String(on))})}cards.forEach((card,i)=>{card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')activate(i)});const button=card.querySelector('button');button?.addEventListener('click',()=>activate(i));button?.addEventListener('focus',()=>activate(i))})})();
+</script>
