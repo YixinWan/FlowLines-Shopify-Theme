@@ -41,7 +41,7 @@
         "cta_link": "",
         "cta_label": "Explore the creations",
         "image_1": "shopify://shop_images/flow-tote-original.jpg",
-        "foreground_1": "shopify://shop_images/flow-tote-cutout.png",
+        "foreground_1": "shopify://shop_images/f1c3213898e2_a_clean_modern_product_style_poster_card_on_a_lig.png",
         "title_1": "Canvas stories",
         "caption_1": "A blank tote, a new beginning.",
         "image_2": "shopify://shop_images/flow-phone-original.jpg",
@@ -75,7 +75,7 @@
     },
     "flow_email_signup": {
       "type": "flow-email-signup",
-      "name": "Email signup",
+      "name": "Flowlines email signup",
       "settings": {
         "eyebrow": "THE EARLY CIRCLE",
         "heading": "Join the Flowlines waitlist.",
@@ -142,13 +142,6 @@
     "flow_creation_pains": {
       "type": "flow-creation-pains",
       "blocks": {
-        "comparison_qGjd8t": {
-          "type": "comparison",
-          "settings": {
-            "pain_heading": "",
-            "solution_heading": ""
-          }
-        },
         "comparison_2": {
           "type": "comparison",
           "settings": {
@@ -178,7 +171,6 @@
         }
       },
       "block_order": [
-        "comparison_qGjd8t",
         "comparison_2",
         "comparison_3",
         "comparison_4"
@@ -194,7 +186,7 @@
     },
     "flow_personalization": {
       "type": "flow-personalization",
-      "name": "Value-personalization",
+      "name": "Personalization",
       "settings": {
         "heading": "Make it personal before you make it by hand.",
         "intro": "Personalize your image in the Flowlines app, then turn it into something worth keeping, gifting, or remembering.",
@@ -206,45 +198,136 @@
         "copy_3": "Turn your image into a look that matches your taste."
       }
     },
-    "flow_process": {
-      "type": "flow-process",
-      "name": "Value-easy guidance",
+    "flow_first_strokes": {
+      "type": "flow-first-strokes",
+      "blocks": {
+        "start_guidance": {
+          "type": "start_card",
+          "settings": {
+            "crop": "tl",
+            "alt": "Glowing projected landscape outline with color code G4 and progress guide",
+            "caption": "From first lines to final colors."
+          }
+        },
+        "start_simplify": {
+          "type": "start_card",
+          "settings": {
+            "crop": "tr",
+            "alt": "Four overlapping portraits from realistic to chibi",
+            "caption": "Make any image easier to draw."
+          }
+        },
+        "start_materials": {
+          "type": "start_card",
+          "settings": {
+            "crop": "bl",
+            "alt": "Colorful markers and drawing paper",
+            "caption": "Everything you need to get started."
+          }
+        },
+        "start_confidence": {
+          "type": "start_card",
+          "settings": {
+            "crop": "br",
+            "alt": "A smiling woman holding her cartoon self-portrait",
+            "caption": "Create something you’re proud of."
+          }
+        },
+        "fun_surfaces": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "tl",
+            "alt": "Artwork on paper, canvas, wood, fabric, ceramic, wall and clear plastic",
+            "caption": "Turn everyday surfaces into your canvas."
+          }
+        },
+        "fun_inspiration": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "tr",
+            "alt": "Family, pets, travel memories, music and playful illustrations",
+            "caption": "Draw whatever makes you happy."
+          }
+        },
+        "fun_editing": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "bl",
+            "alt": "Portrait editing from background cleanup to illustration",
+            "caption": "Reimagine your favorite photos."
+          }
+        },
+        "fun_collage": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "br",
+            "alt": "A creative collage combining photos, a landscape and decorative motifs",
+            "caption": "Mix and match to make it yours."
+          }
+        }
+      },
+      "block_order": [
+        "start_guidance",
+        "start_simplify",
+        "start_materials",
+        "start_confidence",
+        "fun_surfaces",
+        "fun_inspiration",
+        "fun_editing",
+        "fun_collage"
+      ],
+      "name": "Flowlines first strokes",
       "settings": {
-        "heading": "The next step is always clear.",
-        "intro": "Your image is broken into simple stages, so you always know what to paint and which marker to grab.",
-        "label_1": "Paint where it’s bright",
-        "copy_1": "Focus on one area at a time.",
-        "image_alt_1": "Projected outline highlighting one area of a drawing",
-        "label_2": "Go step by step",
-        "copy_2": "Follow the order without overthinking.",
-        "image_alt_2": "Tablet showing a step-by-step drawing guide",
-        "label_3": "Know which marker to use",
-        "copy_3": "Tap to match the tool in seconds.",
-        "image_alt_3": "Art markers and drawing paper ready for coloring"
-      }
-    },
-    "flow_adjust": {
-      "type": "flow-adjust",
-      "name": "Value-adjust ",
-      "settings": {
-        "heading_lead": "",
-        "heading_rest": "Easily fit it to your surface.",
-        "intro": "Adjust the projection to your surface in seconds, then explore more ways to create.",
-        "main_alt": "Adjusting a flower projection from a tablet onto paper",
-        "feature_1": "Resize in seconds",
-        "feature_2": "Match your canvas ratio",
-        "feature_3": "Fine-tune the corners",
-        "note": "All controls are done in the Flowlines app on your phone or iPad."
+        "heading": "If you wanna draw, just draw.",
+        "image_url": "https://cdn.shopify.com/s/files/1/0825/9462/7823/files/00842a4d2a4a_a_bright_warm_overhead_flat_lay_scene_on_a_wooden.png?v=1796632276",
+        "image_alt": "A child and an adult creating landscape artwork side by side",
+        "start_heading": "START",
+        "start_art": "shopify://shop_images/8a651c7f1da5_a_clean_warm_photorealistic_styled_product_featu.png",
+        "with_heading": "with",
+        "fun_heading": "FUN",
+        "fun_art": "shopify://shop_images/3c7ab54ebda3_chat-file.png"
       }
     },
     "flow_starter_cards": {
       "type": "flow-start-cards",
-      "name": "What you get",
+      "name": "Flowlines starter cards",
       "settings": {}
     },
     "flow_app_journey": {
       "type": "flow-app-journey",
-      "name": "How it works",
+      "name": "Flowlines app journey",
+      "settings": {}
+    },
+    "flow_creative_surfaces": {
+      "type": "flow-creative-surfaces",
+      "name": "Creative surfaces",
+      "settings": {}
+    },
+    "custom_liquid_ncRHBb": {
+      "type": "custom-liquid",
+      "name": "t:names.custom_liquid",
+      "settings": {
+        "custom_liquid": "<div id=\"testers\"></div>",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "flow_creative_outcome": {
+      "type": "flow-creative-outcome",
+      "name": "From idea to artwork",
+      "settings": {}
+    },
+    "flow_community": {
+      "type": "flow-community-wall",
+      "name": "Community wall",
+      "settings": {}
+    },
+    "flow_motion_reels": {
+      "type": "flow-motion-reels",
+      "disabled": true,
+      "name": "Flowlines motion reels",
       "settings": {}
     },
     "carousel_74ccmQ": {
@@ -1024,7 +1107,7 @@
           ]
         }
       },
-      "name": "Testers artwork",
+      "name": "t:names.carousel",
       "settings": {
         "auto_scroll": true,
         "continuous_speed": 50,
@@ -1044,16 +1127,253 @@
       "name": "Flowlines FAQ",
       "settings": {}
     },
-    "flow_motion_reels": {
-      "type": "flow-motion-reels",
+    "17830645551c9338ce": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_62bee47_iY8eBA": {
+          "type": "ai_gen_block_62bee47",
+          "settings": {
+            "max_width": 1400,
+            "padding_top": 60,
+            "padding_bottom": 60,
+            "mobile_padding_top": 40,
+            "mobile_padding_bottom": 40,
+            "column_padding": 10,
+            "mobile_gap": 40,
+            "background_color": "#ffffff",
+            "heading_color": "#0b2341",
+            "text_color": "#2f3a4a",
+            "divider_color": "#eaeaea",
+            "heading_size": 24,
+            "heading_weight": 700,
+            "heading_margin": 16,
+            "text_size": 16,
+            "icon_size": 30,
+            "icon_stroke_width": 1.5,
+            "icon_text_gap": 16,
+            "icon_color_1": "#f97316",
+            "icon_color_2": "#8aa4d6",
+            "icon_color_3": "#f97316",
+            "icon_color_4": "#8aa4d6",
+            "heading_1": "Real painting, not just AI images",
+            "description_1": "Create beautiful artwork on paper with real brushes, real paints, and real texture.",
+            "heading_2": "Beginner-friendly guidance",
+            "description_2": "Step-by-step projections make painting simple, fun, and stress-free.",
+            "heading_3": "Hardware + app + materials",
+            "description_3": "Everything works together out of the box so you can start right away.",
+            "heading_4": "Fun, relaxing, and shareable",
+            "description_4": "Unwind, express yourself, and share your creations with the people you love."
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_62bee47_iY8eBA"
+      ],
       "disabled": true,
-      "name": "Flowlines motion reels",
+      "name": "Pros",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "full-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#ffffff",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "1783060256d7c46b12": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_2aceb95_Yfti6E": {
+          "type": "ai_gen_block_2aceb95",
+          "settings": {
+            "section_background_color": "#ffffff",
+            "section_padding_top": 60,
+            "section_padding_bottom": 60,
+            "section_padding_mobile": 40,
+            "max_width": 1600,
+            "card_background_color": "#ffffff",
+            "card_border_radius": 24,
+            "card_padding": 40,
+            "card_gap": 30,
+            "card_gap_mobile": 20,
+            "card_shadow_x": 0,
+            "card_shadow_y": 7,
+            "card_shadow_blur": 20,
+            "card_shadow_color": "#00000014",
+            "icon_badge_size": 70,
+            "icon_badge_size_mobile": 60,
+            "icon_size": 36,
+            "icon_size_mobile": 30,
+            "icon_spacing": 20,
+            "icon_badge_peach": "#ffe3cc",
+            "icon_badge_blue_gray": "#e8eef8",
+            "icon_color": "#f97316",
+            "heading_color": "#0b2341",
+            "heading_size": 20,
+            "heading_size_mobile": 18,
+            "heading_weight": 700,
+            "heading_spacing": 12,
+            "text_color": "#2f3a4a",
+            "text_size": 15,
+            "text_size_mobile": 14,
+            "card_1_heading": "No drawing skills?",
+            "card_1_text": "FlowLines handles the sketching and coloring so you can paint with confidence.",
+            "card_2_heading": "Don't know what to paint?",
+            "card_2_text": "Endless ideas and inspirations tailored to your taste.",
+            "card_3_heading": "Hard to stay motivated?",
+            "card_3_text": "Guided steps keep you in flow from the first brush to the last."
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_2aceb95_Yfti6E"
+      ],
+      "disabled": true,
+      "name": "Pain Points",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "full-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#ffffff",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 51,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "flow_proof": {
+      "type": "flow-proof-strip",
+      "blocks": {
+        "one": {
+          "type": "item",
+          "settings": {
+            "title": "Real paper",
+            "caption": "Make something you can hold"
+          }
+        },
+        "two": {
+          "type": "item",
+          "settings": {
+            "title": "Guided creation",
+            "caption": "From first lines to final color"
+          }
+        },
+        "three": {
+          "type": "item",
+          "settings": {
+            "title": "Your own artwork",
+            "caption": "Inspired by the things you love"
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three"
+      ],
+      "disabled": true,
+      "name": "Flowlines proof strip",
+      "settings": {
+        "aria_label": "What makes Flowlines special"
+      }
+    },
+    "flow_duo": {
+      "type": "flow-promo-duo",
+      "blocks": {
+        "first": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-creative-session.jpg",
+            "title": "Create at your own pace",
+            "description": "Turn a quiet afternoon into something you made by hand, with Flowlines beside you.",
+            "link_label": "See how it works",
+            "link": "/#how-it-works"
+          }
+        },
+        "second": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-product-studio.jpg",
+            "title": "Beautifully simple hardware",
+            "description": "A compact drawing projector with an adjustable stand, designed to fit naturally into your creative space.",
+            "link_label": "Explore Flowlines",
+            "link": "/#product"
+          }
+        }
+      },
+      "block_order": [
+        "first",
+        "second"
+      ],
+      "disabled": true,
+      "name": "Flowlines stories",
+      "settings": {
+        "eyebrow": "Thoughtful tools for creativity",
+        "heading": "Made for your creative moments."
+      }
+    },
+    "flow_spot": {
+      "type": "flow-spotlight",
+      "disabled": true,
+      "name": "Flowlines spotlight",
+      "settings": {
+        "image": "shopify://shop_images/flowlines-creative-session.jpg",
+        "image_alt": "Silver Flowlines projector shining toward artwork on paper",
+        "eyebrow": "A different way to draw",
+        "heading": "From imagination to real paper.",
+        "description": "See your creative ideas take shape with the guidance of light — and the joy of making art by hand.",
+        "button": "Get early updates",
+        "link": "/#waitlist"
+      }
+    },
+    "flow_process": {
+      "type": "flow-process",
+      "name": "Process",
       "settings": {}
     },
-    "flow_community": {
-      "type": "flow-community-wall",
-      "disabled": true,
-      "name": "Community wall",
+    "flow_adjust": {
+      "type": "flow-adjust",
+      "name": "adjust",
       "settings": {}
     }
   },
@@ -1068,11 +1388,20 @@
     "flow_personalization",
     "flow_process",
     "flow_adjust",
+    "flow_first_strokes",
     "flow_starter_cards",
     "flow_app_journey",
+    "flow_creative_surfaces",
+    "custom_liquid_ncRHBb",
+    "flow_creative_outcome",
+    "flow_community",
+    "flow_motion_reels",
     "carousel_74ccmQ",
     "flow_faq_compact",
-    "flow_motion_reels",
-    "flow_community"
+    "17830645551c9338ce",
+    "1783060256d7c46b12",
+    "flow_proof",
+    "flow_duo",
+    "flow_spot"
   ]
 }

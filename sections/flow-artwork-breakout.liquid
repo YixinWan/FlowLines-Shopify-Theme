@@ -11,10 +11,10 @@ assign img = section.settings[ik]
 assign fg = section.settings[fk]
 %}
 <article class="fl-breakout__item fl-breakout__item--{{ i }}{% if fg == blank %} fl-breakout__item--plain{% endif %}" role="listitem">
-<div class="fl-breakout__stage"><div class="fl-breakout__backplate"></div><div class="fl-breakout__photo">{% if img != blank %}{{ img | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400,600,800,1000', sizes: '(max-width: 720px) 78vw, 32vw', alt: section.settings[tk] }}{% endif %}</div>
+<div class="fl-breakout__stage">{% if i == 1 and fg != blank %}<div class="fl-breakout__tote-composition">{{ fg | image_url: width: 1200 | image_tag: loading: "lazy", widths: "400,700,1000,1200", sizes: "(max-width: 720px) 84vw, 32vw", alt: section.settings[tk] }}</div>{% else %}<div class="fl-breakout__backplate"></div><div class="fl-breakout__photo">{% if img != blank %}{{ img | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400,600,800,1000', sizes: '(max-width: 720px) 78vw, 32vw', alt: section.settings[tk] }}{% endif %}</div>
 {% if i == 5 and img != blank %}<div class="fl-breakout__paper-pop" aria-hidden="true">{{ img | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450,700,900', sizes: '(max-width: 720px) 85vw, 40vw', alt: '' }}</div>{% endif %}
 {% if i == 4 and img != blank %}<div class="fl-breakout__denim-detail" aria-hidden="true">{{ img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350,500,700', sizes: '240px', alt: '' }}</div>{% endif %}
-{% if i == 1 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-canvas-tote-cutout-v2.png?v=1796113043" loading="lazy" alt=""></div>{% elsif i == 5 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-paper-artwork-cutout.png?v=1796113053" loading="lazy" alt=""></div>{% elsif fg != blank %}<div class="fl-breakout__cutout">{{ fg | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 720px) 87vw, 38vw', alt: '' }}</div>{% endif %}</div>
+{% if i == 1 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-canvas-tote-cutout-v2.png?v=1796113043" loading="lazy" alt=""></div>{% elsif i == 5 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-paper-artwork-cutout.png?v=1796113053" loading="lazy" alt=""></div>{% elsif fg != blank %}<div class="fl-breakout__cutout">{{ fg | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 720px) 87vw, 38vw', alt: '' }}</div>{% endif %}{% endif %}</div>
 <div class="fl-breakout__caption"><h3>{{ section.settings[tk] | escape }}</h3><p>{{ section.settings[ck] | escape }}</p></div></article>
 {% endfor %}</div></div></section>
 <style>
@@ -241,4 +241,9 @@ assign fg = section.settings[fk]
 <style>
 .fl-breakout{padding-top:32px;padding-bottom:0}
 @media(max-width:720px){.fl-breakout{padding-top:26px;padding-bottom:0}}
+</style>
+<style>
+/* Approved tote collage; crop embedded caption so the theme retains editable text. */
+.fl-breakout__tote-composition{position:absolute;left:-9%;width:118%;top:50%;aspect-ratio:1120/1072;overflow:hidden;transform:translateY(-50%);mix-blend-mode:multiply}
+.fl-breakout__tote-composition img{display:block;width:100%;height:auto;max-width:none}
 </style>
