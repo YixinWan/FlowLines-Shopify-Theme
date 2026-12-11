@@ -1039,26 +1039,15 @@
         "padding-block-end": 44
       }
     },
-    "custom_liquid_ncRHBb": {
-      "type": "custom-liquid",
-      "name": "t:names.custom_liquid",
-      "settings": {
-        "custom_liquid": "<div id=\"testers\"></div>",
-        "background_color": "",
-        "section_width": "page-width",
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
+    "flow_faq_compact": {
+      "type": "flow-faq-compact",
+      "name": "Flowlines FAQ",
+      "settings": {}
     },
     "flow_motion_reels": {
       "type": "flow-motion-reels",
       "disabled": true,
       "name": "Flowlines motion reels",
-      "settings": {}
-    },
-    "flow_faq_compact": {
-      "type": "flow-faq-compact",
-      "name": "Flowlines FAQ",
       "settings": {}
     },
     "flow_community": {
@@ -1082,7 +1071,6 @@
     "flow_starter_cards",
     "flow_app_journey",
     "carousel_74ccmQ",
-    "custom_liquid_ncRHBb",
     "flow_faq_compact",
     "flow_motion_reels",
     "flow_community"
