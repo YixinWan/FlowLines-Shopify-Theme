@@ -142,6 +142,13 @@
     "flow_creation_pains": {
       "type": "flow-creation-pains",
       "blocks": {
+        "comparison_qGjd8t": {
+          "type": "comparison",
+          "settings": {
+            "pain_heading": "",
+            "solution_heading": ""
+          }
+        },
         "comparison_2": {
           "type": "comparison",
           "settings": {
@@ -171,6 +178,7 @@
         }
       },
       "block_order": [
+        "comparison_qGjd8t",
         "comparison_2",
         "comparison_3",
         "comparison_4"
@@ -254,11 +262,6 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
-    },
-    "flow_creative_outcome": {
-      "type": "flow-creative-outcome",
-      "name": "From idea to artwork",
-      "settings": {}
     },
     "flow_community": {
       "type": "flow-community-wall",
@@ -1066,6 +1069,11 @@
     "flow_faq_compact": {
       "type": "flow-faq-compact",
       "name": "Flowlines FAQ",
+      "settings": {}
+    },
+    "flow_creative_outcome": {
+      "type": "flow-creative-outcome",
+      "name": "From idea to artwork",
       "settings": {}
     },
     "flow_first_strokes": {
