@@ -75,7 +75,7 @@
     },
     "flow_email_signup": {
       "type": "flow-email-signup",
-      "name": "Flowlines email signup",
+      "name": "Email signup",
       "settings": {
         "eyebrow": "THE EARLY CIRCLE",
         "heading": "Join the Flowlines waitlist.",
@@ -239,16 +239,17 @@
     },
     "flow_starter_cards": {
       "type": "flow-start-cards",
-      "name": "Flowlines starter cards",
+      "name": "What you get",
       "settings": {}
     },
     "flow_app_journey": {
       "type": "flow-app-journey",
-      "name": "Flowlines app journey",
+      "name": "How it works",
       "settings": {}
     },
     "flow_creative_surfaces": {
       "type": "flow-creative-surfaces",
+      "disabled": true,
       "name": "Creative surfaces",
       "settings": {}
     },
