@@ -3,7 +3,7 @@
     <div class="fl-signup__copy"><span>{{ section.settings.eyebrow | escape }}</span><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.intro | escape }}</p></div>
     <div class="fl-signup__form">
       <ul class="fl-signup__benefits" role="list">
-        <li>{% assign benefit_2_parts = section.settings.benefit_2 | split: 'free early product testing' %}{{ benefit_2_parts.first | escape }}<strong>free early product testing</strong>{{ benefit_2_parts.last | escape }}</li><li>{% assign benefit_3_parts = section.settings.benefit_3 | split: 'early-member pricing' %}{{ benefit_3_parts.first | escape }}<strong>early-member pricing</strong>{{ benefit_3_parts.last | escape }}</li><li>{{ section.settings.benefit_4 | escape }}</li>
+        <li>{% if section.settings.benefit_2 contains 'free early product testing' %}{% assign benefit_2_parts = section.settings.benefit_2 | split: 'free early product testing' %}{{ benefit_2_parts.first | escape }}<strong>free early product testing</strong>{{ benefit_2_parts.last | escape }}{% else %}{{ section.settings.benefit_2 | escape }}{% endif %}</li><li>{% if section.settings.benefit_3 contains 'early-member pricing' %}{% assign benefit_3_parts = section.settings.benefit_3 | split: 'early-member pricing' %}{{ benefit_3_parts.first | escape }}<strong>early-member pricing</strong>{{ benefit_3_parts.last | escape }}{% else %}{{ section.settings.benefit_3 | escape }}{% endif %}</li><li>{{ section.settings.benefit_4 | escape }}</li>
       </ul>
       {% form 'customer', id: 'FlowlinesEarlySignup' %}
         <input type="hidden" name="contact[tags]" value="newsletter,flowlines-early-access">

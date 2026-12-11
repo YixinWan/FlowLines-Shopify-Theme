@@ -6,7 +6,7 @@
   <div class="fl-personal__inner">
     <header class="fl-personal__header">
       <h2 id="fl-personal-heading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-      {% assign intro_parts = section.settings.intro | split: 'keeping, gifting, or remembering' %}<p>{{ intro_parts.first | escape }}<strong>keeping, gifting, or remembering</strong>{{ intro_parts.last | escape }}</p>
+      <p>{% if section.settings.intro contains 'keeping, gifting, or remembering' %}{% assign intro_parts = section.settings.intro | split: 'keeping, gifting, or remembering' %}{{ intro_parts.first | escape }}<strong>keeping, gifting, or remembering</strong>{{ intro_parts.last | escape }}{% else %}{{ section.settings.intro | escape }}{% endif %}</p>
     </header>
     <div class="fl-personal__grid">
       <article class="fl-personal__item">
