@@ -253,3 +253,8 @@ assign fg = section.settings[fk]
 .fl-breakout__item--2:hover .fl-breakout__phone-composition{transform:translateY(-50%) scale(1.05)}
 @media(prefers-reduced-motion:reduce){.fl-breakout__phone-composition{transition:none}}
 </style>
+<style>
+/* Blend the pale baked-in image backgrounds into the white gallery. */
+.fl-breakout__tote-composition img{filter:brightness(1.055);mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.fl-breakout__phone-composition img{filter:brightness(1.10);mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+</style>
