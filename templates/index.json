@@ -186,7 +186,7 @@
     },
     "flow_personalization": {
       "type": "flow-personalization",
-      "name": "Personalization",
+      "name": "Value-personalization",
       "settings": {
         "heading": "Make it personal before you make it by hand.",
         "intro": "Personalize your image in the Flowlines app, then turn it into something worth keeping, gifting, or remembering.",
@@ -200,7 +200,7 @@
     },
     "flow_process": {
       "type": "flow-process",
-      "name": "Process",
+      "name": "Value-easy guidance",
       "settings": {
         "heading": "The next step is always clear.",
         "intro": "Your image is broken into simple stages, so you always know what to paint and which marker to grab.",
@@ -217,107 +217,16 @@
     },
     "flow_adjust": {
       "type": "flow-adjust",
-      "name": "adjust",
+      "name": "Value-adjust ",
       "settings": {
-        "heading_lead": "Easily",
-        "heading_rest": "Fit it to your surface.",
+        "heading_lead": "",
+        "heading_rest": "Easily fit it to your surface.",
         "intro": "Adjust the projection to your surface in seconds, then explore more ways to create.",
         "main_alt": "Adjusting a flower projection from a tablet onto paper",
         "feature_1": "Resize in seconds",
         "feature_2": "Match your canvas ratio",
         "feature_3": "Fine-tune the corners",
         "note": "All controls are done in the Flowlines app on your phone or iPad."
-      }
-    },
-    "flow_first_strokes": {
-      "type": "flow-first-strokes",
-      "blocks": {
-        "start_guidance": {
-          "type": "start_card",
-          "settings": {
-            "crop": "tl",
-            "alt": "Glowing projected landscape outline with color code G4 and progress guide",
-            "caption": "From first lines to final colors."
-          }
-        },
-        "start_simplify": {
-          "type": "start_card",
-          "settings": {
-            "crop": "tr",
-            "alt": "Four overlapping portraits from realistic to chibi",
-            "caption": "Make any image easier to draw."
-          }
-        },
-        "start_materials": {
-          "type": "start_card",
-          "settings": {
-            "crop": "bl",
-            "alt": "Colorful markers and drawing paper",
-            "caption": "Everything you need to get started."
-          }
-        },
-        "start_confidence": {
-          "type": "start_card",
-          "settings": {
-            "crop": "br",
-            "alt": "A smiling woman holding her cartoon self-portrait",
-            "caption": "Create something you’re proud of."
-          }
-        },
-        "fun_surfaces": {
-          "type": "fun_card",
-          "settings": {
-            "crop": "tl",
-            "alt": "Artwork on paper, canvas, wood, fabric, ceramic, wall and clear plastic",
-            "caption": "Turn everyday surfaces into your canvas."
-          }
-        },
-        "fun_inspiration": {
-          "type": "fun_card",
-          "settings": {
-            "crop": "tr",
-            "alt": "Family, pets, travel memories, music and playful illustrations",
-            "caption": "Draw whatever makes you happy."
-          }
-        },
-        "fun_editing": {
-          "type": "fun_card",
-          "settings": {
-            "crop": "bl",
-            "alt": "Portrait editing from background cleanup to illustration",
-            "caption": "Reimagine your favorite photos."
-          }
-        },
-        "fun_collage": {
-          "type": "fun_card",
-          "settings": {
-            "crop": "br",
-            "alt": "A creative collage combining photos, a landscape and decorative motifs",
-            "caption": "Mix and match to make it yours."
-          }
-        }
-      },
-      "block_order": [
-        "start_guidance",
-        "start_simplify",
-        "start_materials",
-        "start_confidence",
-        "fun_surfaces",
-        "fun_inspiration",
-        "fun_editing",
-        "fun_collage"
-      ],
-      "disabled": true,
-      "name": "Flowlines first strokes",
-      "settings": {
-        "heading": "If you wanna draw, just draw.",
-        "image_url": "https://cdn.shopify.com/s/files/1/0825/9462/7823/files/00842a4d2a4a_a_bright_warm_overhead_flat_lay_scene_on_a_wooden.png?v=1796632276",
-        "image_alt": "A child and an adult creating landscape artwork side by side",
-        "start_heading": "START",
-        "start_art": "shopify://shop_images/8a651c7f1da5_a_clean_warm_photorealistic_styled_product_featu.png",
-        "with_heading": "with",
-        "fun_heading": "FUN",
-        "fun_art": "shopify://shop_images/3c7ab54ebda3_chat-file.png"
       }
     },
     "flow_starter_cards": {
@@ -1159,6 +1068,97 @@
       "name": "Flowlines FAQ",
       "settings": {}
     },
+    "flow_first_strokes": {
+      "type": "flow-first-strokes",
+      "blocks": {
+        "start_guidance": {
+          "type": "start_card",
+          "settings": {
+            "crop": "tl",
+            "alt": "Glowing projected landscape outline with color code G4 and progress guide",
+            "caption": "From first lines to final colors."
+          }
+        },
+        "start_simplify": {
+          "type": "start_card",
+          "settings": {
+            "crop": "tr",
+            "alt": "Four overlapping portraits from realistic to chibi",
+            "caption": "Make any image easier to draw."
+          }
+        },
+        "start_materials": {
+          "type": "start_card",
+          "settings": {
+            "crop": "bl",
+            "alt": "Colorful markers and drawing paper",
+            "caption": "Everything you need to get started."
+          }
+        },
+        "start_confidence": {
+          "type": "start_card",
+          "settings": {
+            "crop": "br",
+            "alt": "A smiling woman holding her cartoon self-portrait",
+            "caption": "Create something you’re proud of."
+          }
+        },
+        "fun_surfaces": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "tl",
+            "alt": "Artwork on paper, canvas, wood, fabric, ceramic, wall and clear plastic",
+            "caption": "Turn everyday surfaces into your canvas."
+          }
+        },
+        "fun_inspiration": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "tr",
+            "alt": "Family, pets, travel memories, music and playful illustrations",
+            "caption": "Draw whatever makes you happy."
+          }
+        },
+        "fun_editing": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "bl",
+            "alt": "Portrait editing from background cleanup to illustration",
+            "caption": "Reimagine your favorite photos."
+          }
+        },
+        "fun_collage": {
+          "type": "fun_card",
+          "settings": {
+            "crop": "br",
+            "alt": "A creative collage combining photos, a landscape and decorative motifs",
+            "caption": "Mix and match to make it yours."
+          }
+        }
+      },
+      "block_order": [
+        "start_guidance",
+        "start_simplify",
+        "start_materials",
+        "start_confidence",
+        "fun_surfaces",
+        "fun_inspiration",
+        "fun_editing",
+        "fun_collage"
+      ],
+      "disabled": true,
+      "name": "Flowlines first strokes",
+      "settings": {
+        "heading": "If you wanna draw, just draw.",
+        "image_url": "https://cdn.shopify.com/s/files/1/0825/9462/7823/files/00842a4d2a4a_a_bright_warm_overhead_flat_lay_scene_on_a_wooden.png?v=1796632276",
+        "image_alt": "A child and an adult creating landscape artwork side by side",
+        "start_heading": "START",
+        "start_art": "shopify://shop_images/8a651c7f1da5_a_clean_warm_photorealistic_styled_product_featu.png",
+        "with_heading": "with",
+        "fun_heading": "FUN",
+        "fun_art": "shopify://shop_images/3c7ab54ebda3_chat-file.png"
+      }
+    },
     "17830645551c9338ce": {
       "type": "_blocks",
       "blocks": {
@@ -1414,11 +1414,11 @@
     "flow_app_journey",
     "flow_creative_surfaces",
     "custom_liquid_ncRHBb",
-    "flow_creative_outcome",
     "flow_community",
     "flow_motion_reels",
     "carousel_74ccmQ",
     "flow_faq_compact",
+    "flow_creative_outcome",
     "flow_first_strokes",
     "17830645551c9338ce",
     "1783060256d7c46b12",
