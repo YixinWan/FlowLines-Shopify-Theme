@@ -198,6 +198,37 @@
         "copy_3": "Turn your image into a look that matches your taste."
       }
     },
+    "flow_process": {
+      "type": "flow-process",
+      "name": "Process",
+      "settings": {
+        "heading": "The next step is always clear.",
+        "intro": "Your image is broken into simple stages, so you always know what to paint and which marker to grab.",
+        "label_1": "Paint where it’s bright",
+        "copy_1": "Focus on one area at a time.",
+        "image_alt_1": "Projected outline highlighting one area of a drawing",
+        "label_2": "Go step by step",
+        "copy_2": "Follow the order without overthinking.",
+        "image_alt_2": "Tablet showing a step-by-step drawing guide",
+        "label_3": "Know which marker to use",
+        "copy_3": "Tap to match the tool in seconds.",
+        "image_alt_3": "Art markers and drawing paper ready for coloring"
+      }
+    },
+    "flow_adjust": {
+      "type": "flow-adjust",
+      "name": "adjust",
+      "settings": {
+        "heading_lead": "Easily",
+        "heading_rest": "Fit it to your surface.",
+        "intro": "Adjust the projection to your surface in seconds, then explore more ways to create.",
+        "main_alt": "Adjusting a flower projection from a tablet onto paper",
+        "feature_1": "Resize in seconds",
+        "feature_2": "Match your canvas ratio",
+        "feature_3": "Fine-tune the corners",
+        "note": "All controls are done in the Flowlines app on your phone or iPad."
+      }
+    },
     "flow_first_strokes": {
       "type": "flow-first-strokes",
       "blocks": {
@@ -276,6 +307,7 @@
         "fun_editing",
         "fun_collage"
       ],
+      "disabled": true,
       "name": "Flowlines first strokes",
       "settings": {
         "heading": "If you wanna draw, just draw.",
@@ -1365,16 +1397,6 @@
         "button": "Get early updates",
         "link": "/#waitlist"
       }
-    },
-    "flow_process": {
-      "type": "flow-process",
-      "name": "Process",
-      "settings": {}
-    },
-    "flow_adjust": {
-      "type": "flow-adjust",
-      "name": "adjust",
-      "settings": {}
     }
   },
   "order": [
@@ -1388,7 +1410,6 @@
     "flow_personalization",
     "flow_process",
     "flow_adjust",
-    "flow_first_strokes",
     "flow_starter_cards",
     "flow_app_journey",
     "flow_creative_surfaces",
@@ -1398,6 +1419,7 @@
     "flow_motion_reels",
     "carousel_74ccmQ",
     "flow_faq_compact",
+    "flow_first_strokes",
     "17830645551c9338ce",
     "1783060256d7c46b12",
     "flow_proof",
