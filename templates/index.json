@@ -45,7 +45,7 @@
         "title_1": "Canvas stories",
         "caption_1": "A blank tote, a new beginning.",
         "image_2": "shopify://shop_images/flow-phone-original.jpg",
-        "foreground_2": "shopify://shop_images/flow-phone-cutout.png",
+        "foreground_2": "shopify://shop_images/ba02c761d770_everyday-art-phone-composite.png",
         "title_2": "Everyday art",
         "caption_2": "Make something personal.",
         "image_3": "shopify://shop_images/flow-plate-original.jpg",
@@ -369,7 +369,7 @@
             "open_in_new_tab": false,
             "placeholder": "",
             "padding-block-start": 0,
-            "padding-block-end": 28,
+            "padding-block-end": 20,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
@@ -378,18 +378,18 @@
               "type": "text",
               "name": "t:names.header",
               "settings": {
-                "text": "<h2>Created by our first testers</h2>",
-                "width": "100%",
+                "text": "<h3>Created by our first testers</h3>",
+                "width": "fit-content",
                 "max_width": "normal",
-                "alignment": "center",
-                "type_preset": "h2",
-                "font": "var(--font-heading--family)",
-                "font_size": "",
+                "alignment": "left",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
-                "text_color": "#542318",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -1125,27 +1125,7 @@
     "flow_faq_compact": {
       "type": "flow-faq-compact",
       "name": "Flowlines FAQ",
-      "settings": {},
-      "blocks": {
-        "availability": {
-          "type": "question",
-          "settings": {
-            "question": "When will Flowlines One be available?",
-            "answer": "We're still developing Flowlines One. Join the waitlist for product updates and launch timing when they're ready to share."
-          }
-        },
-        "materials": {
-          "type": "question",
-          "settings": {
-            "question": "Which art materials can I use?",
-            "answer": "You can explore drawing and coloring with materials such as markers, colored pencils, and crayons. We’ll share more guidance as development progresses."
-          }
-        }
-      },
-      "block_order": [
-        "availability",
-        "materials"
-      ]
+      "settings": {}
     },
     "17830645551c9338ce": {
       "type": "_blocks",
@@ -1389,16 +1369,12 @@
     "flow_process": {
       "type": "flow-process",
       "name": "Process",
-      "settings": {
-        "intro": ""
-      }
+      "settings": {}
     },
     "flow_adjust": {
       "type": "flow-adjust",
       "name": "adjust",
-      "settings": {
-        "heading": "Easily fit it to your surface."
-      }
+      "settings": {}
     }
   },
   "order": [
