@@ -225,7 +225,7 @@
       "settings": {
         "title_first": "You have the idea.",
         "title_second": "Where do you begin?",
-        "intro_first": "The hardest part is starting.",
+        "intro_first": "",
         "intro_highlight": "Flowlines One helps beginners get past the most common roadblocks.",
         "link_label": "Try Flowlines One",
         "wheel_threshold": 240,

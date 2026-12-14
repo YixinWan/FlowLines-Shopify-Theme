@@ -2,7 +2,7 @@
   <div class="fl-pains__inner">
     <header class="fl-pains__intro">
       <h2 id="fl-pains-title-{{ section.id }}">{{ section.settings.title_first | escape }} <span>{{ section.settings.title_second | escape }}</span></h2>
-      <p><span>{{ section.settings.intro_first | escape }}</span><strong>{{ section.settings.intro_highlight | escape }}</strong></p>
+      <p>{% if section.settings.intro_first != blank %}<span>{{ section.settings.intro_first | escape }}</span>{% endif %}<strong>{{ section.settings.intro_highlight | escape }}</strong></p>
     </header>
     <div class="fl-pains__viewport" tabindex="0" aria-label="Pain point comparisons">
       <div class="fl-pains__track">

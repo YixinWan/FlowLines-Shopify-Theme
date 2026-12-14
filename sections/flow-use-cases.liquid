@@ -7,7 +7,7 @@
     <div class="flow-use-cases__layout">
       <div class="flow-use-cases__projector">
         <div class="flow-use-cases__projector-stage">
-          <img class="flow-use-cases__body" src="{{ 'flowlines-projector-new-front.png' | file_img_url: '1100x' }}" width="1000" height="1000" alt="Flowlines One drawing projector" loading="lazy">
+          <img class="flow-use-cases__body" src="{{ 'flowlines-projector-new-front.png' | file_img_url: '1100x' }}" width="1638" height="2048" alt="Flowlines One drawing projector" loading="lazy">
           <div class="flow-use-cases__beam" aria-hidden="true"></div>
         </div>
       </div>
@@ -61,8 +61,13 @@ const cards=[...root.querySelectorAll('.flow-use-cases__card')];
 if(!stage||!image||!list||!cards.length)return;
 function alignBeam(){
   const imageBox=image.getBoundingClientRect(),stageBox=stage.getBoundingClientRect(),listBox=list.getBoundingClientRect();
-  const lensX=imageBox.left-stageBox.left+imageBox.width*.55;
-  const lensY=imageBox.top-stageBox.top+imageBox.height*.35;
+  const ratio=(image.naturalWidth||1638)/(image.naturalHeight||2048);
+  const drawnWidth=Math.min(imageBox.width,imageBox.height*ratio);
+  const drawnHeight=drawnWidth/ratio;
+  const drawnLeft=imageBox.left+(imageBox.width-drawnWidth)/2;
+  const drawnTop=imageBox.top+(imageBox.height-drawnHeight)/2;
+  const lensX=drawnLeft-stageBox.left+drawnWidth*({{ section.settings.beam_lens_x | default: 75 }}/100);
+  const lensY=drawnTop-stageBox.top+drawnHeight*({{ section.settings.beam_lens_y | default: 20 }}/100);
   stage.style.setProperty('--flow-lens-x',lensX+'px');
   stage.style.setProperty('--flow-lens-y',lensY+'px');
   stage.style.setProperty('--flow-beam-width',Math.max(0,listBox.right-(stageBox.left+lensX)+20)+'px');
@@ -191,6 +196,28 @@ compact.addEventListener?.('change',event=>{if(event.matches){root.classList.rem
       "max": 80,
       "step": 2,
       "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Projection light alignment"
+    },
+    {
+      "type": "range",
+      "id": "beam_lens_x",
+      "label": "Lens position — left to right (%)",
+      "min": 50,
+      "max": 90,
+      "step": 1,
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "beam_lens_y",
+      "label": "Lens position — top to bottom (%)",
+      "min": 10,
+      "max": 45,
+      "step": 1,
+      "default": 20
     }
   ],
   "blocks": [
@@ -272,4 +299,13 @@ compact.addEventListener?.('change',event=>{if(event.matches){root.classList.rem
 }
 @media(max-width:850px){#flow-values-{{ section.id }} .flow-use-cases__projector .flow-use-cases__body{clip-path:none!important}#flow-values-{{ section.id }} .flow-use-cases__card{opacity:1!important;visibility:visible!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){#flow-values-{{ section.id }} .flow-use-cases__card{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important}}
+</style>
+
+<style>
+@media(min-width:851px){
+#flow-values-{{ section.id }} .flow-use-cases__layout{isolation:isolate}
+#flow-values-{{ section.id }} .flow-use-cases__projector{z-index:0}
+#flow-values-{{ section.id }} .flow-use-cases__list{position:relative;z-index:2}
+#flow-values-{{ section.id }} .flow-use-cases__beam{z-index:1;left:var(--flow-lens-x,75%);top:var(--flow-lens-y,20%)}
+}
 </style>
