@@ -104,18 +104,20 @@ if(!mobile.matches){const target=panels[index];track.style.transform='translate3
 [...track.children].forEach(panel=>panel.classList.toggle('is-active',panel===panels[index]));
 dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===index);dot.setAttribute('aria-current',String(i===index))});
 }
-let scrollPending=false;
-function updateFromScroll(){
- scrollPending=false;if(mobile.matches)return;
+const wheelThreshold={{ section.settings.wheel_threshold | default: 240 }},pauseMs={{ section.settings.wheel_pause | default: 900 }};
+root.addEventListener('wheel',event=>{
+ if(mobile.matches||event.ctrlKey)return;
  const rect=root.getBoundingClientRect();
- const travel=Math.max(1,root.offsetHeight-innerHeight);
- const progress=Math.max(0,Math.min(1,-rect.top/travel));
- const next=Math.min(panels.length-1,Math.floor(progress*panels.length));
- if(next!==index)show(next);
-}
-addEventListener('scroll',()=>{if(!scrollPending){scrollPending=true;requestAnimationFrame(updateFromScroll)}},{passive:true});
-addEventListener('resize',updateFromScroll);
-updateFromScroll();
+ if(rect.top>innerHeight*.25||rect.bottom<innerHeight*.75)return;
+ const direction=Math.sign(event.deltaY);
+ if(!direction||(direction<0&&index===0)||(direction>0&&index===panels.length-1))return;
+ event.preventDefault();
+ if(locked)return;
+ accumulated+=event.deltaY;
+ clearTimeout(resetTimer);resetTimer=setTimeout(()=>accumulated=0,350);
+ if(Math.abs(accumulated)<wheelThreshold)return;
+ show(index+Math.sign(accumulated));accumulated=0;locked=true;setTimeout(()=>locked=false,pauseMs);
+},{passive:false});
 viewport.addEventListener('keydown',event=>{if(mobile.matches)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();show(index+(event.key==='ArrowRight'?1:-1))}});
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
 root.querySelectorAll("[data-pain-arrow]").forEach(button=>button.addEventListener("click",()=>show((index+Number(button.dataset.painArrow)+panels.length)%panels.length)))
@@ -130,7 +132,9 @@ show(0);
 {"type":"text","id":"title_second","label":"Heading second line","default":"Where do you begin?"},
 {"type":"text","id":"intro_first","label":"Intro first sentence","default":"The hardest part is starting."},
 {"type":"text","id":"intro_highlight","label":"Highlighted intro","default":"Flowlines One helps beginners get past the most common roadblocks."},
-{"type":"text","id":"link_label","label":"Button label","default":"Try Flowlines One"}
+{"type":"text","id":"link_label","label":"Button label","default":"Try Flowlines One"},
+{"type":"range","id":"wheel_threshold","label":"Scroll needed to switch card","min":80,"max":600,"step":20,"default":240},
+{"type":"range","id":"wheel_pause","label":"Pause after switching (ms)","min":300,"max":1800,"step":100,"default":900}
 ],"blocks":[{"type":"comparison","name":"Comparison","settings":[
 {"type":"text","id":"pain_heading","label":"Pain point text"},
 {"type":"text","id":"solution_heading","label":"Solution text"},
@@ -141,3 +145,4 @@ show(0);
 
 <style>#flowlines-creation-pains .fl-pains__intro p{font-size:clamp(17px,2.2vw,30px);line-height:1.35}#flowlines-creation-pains .fl-pains__intro p span,#flowlines-creation-pains .fl-pains__intro p strong{display:block}#flowlines-creation-pains .fl-pains__intro strong{font-weight:700}@media(max-width:749px){#flowlines-creation-pains .fl-pains__intro p{font-size:17px}}</style>
 <style>@media(min-width:750px){#flowlines-creation-pains{display:block;min-height:300svh;padding:0 24px}#flowlines-creation-pains .fl-pains__inner{position:sticky;top:0;min-height:100svh;box-sizing:border-box;align-content:center}#flowlines-creation-pains .fl-pains__pair{height:clamp(360px,51svh,650px)}}@media(max-width:749px){#flowlines-creation-pains{min-height:0}}</style>
+<style>@media(min-width:750px){#flowlines-creation-pains{display:grid;min-height:112svh;padding:50px 24px}#flowlines-creation-pains .fl-pains__inner{position:relative;top:auto;min-height:0}}</style>

@@ -6,7 +6,7 @@
   <div class="fl-personal__inner">
     <header class="fl-personal__header">
       <h2 id="fl-personal-heading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-      <p>{% if section.settings.intro contains 'keeping, gifting, or remembering' %}{% assign intro_parts = section.settings.intro | split: 'keeping, gifting, or remembering' %}{{ intro_parts.first | escape }}<strong>keeping, gifting, or remembering</strong>{{ intro_parts.last | escape }}{% else %}{{ section.settings.intro | escape }}{% endif %}</p>
+      <p>{{ section.settings.intro | escape }} <strong>keep, gift, or remember.</strong></p>
     </header>
     <div class="fl-personal__grid">
       <article class="fl-personal__item">
@@ -16,7 +16,7 @@
             <div class="fl-personal__screen">
               <div class="fl-personal__screen-top"><span>Edit</span></div>
               <div class="fl-personal__edit-image"><img src="{{ art_1 | strip }}" alt="Artwork selected for editing" loading="lazy" width="500" height="600"><span class="fl-personal__crop-corner fl-personal__crop-corner--a"></span><span class="fl-personal__crop-corner fl-personal__crop-corner--b"></span><span class="fl-personal__crop-corner fl-personal__crop-corner--c"></span><span class="fl-personal__crop-corner fl-personal__crop-corner--d"></span></div>
-              <div class="fl-personal__tools" aria-hidden="true"><span>✂</span><span>☷</span><span>✧</span></div>
+              <div class="fl-personal__tools" aria-label="Editing tools"><span>Crop</span><span>Remove background</span><span>AI edit</span></div>
             </div>
           </div>
           <div class="fl-personal__print fl-personal__print--edit" aria-hidden="true"><img src="{{ art_1 | strip }}" alt="" loading="lazy" width="280" height="310"></div>
@@ -134,7 +134,8 @@
   (()=>{const root=document.getElementById('flow-personalization-{{ section.id }}');if(!root)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){root.classList.add('is-visible');return}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){root.classList.add('is-visible');observer.disconnect()}},{threshold:.12});observer.observe(root)})();
 </script>
 {% schema %}
-{"name":"Personalization","settings":[{"type":"text","id":"heading","label":"Heading","default":"Make it personal before you make it by hand."},{"type":"textarea","id":"intro","label":"Introduction","default":"Personalize your image in the Flowlines app, then turn it into something worth keeping, gifting, or remembering."},{"type":"text","id":"label_1","label":"First label","default":"Edit one image"},{"type":"textarea","id":"copy_1","label":"First description","default":"Pick a photo, pet, place, or moment you love. Adjust it until it feels just right."},{"type":"text","id":"label_2","label":"Second label","default":"Make a collage"},{"type":"textarea","id":"copy_2","label":"Second description","default":"Bring a few memories together in one piece."},{"type":"text","id":"label_3","label":"Third label","default":"Try a new style"},{"type":"textarea","id":"copy_3","label":"Third description","default":"Turn your image into a look that matches your taste."},{"type":"image_picker","id":"art_1","label":"Artwork for edit and style"},{"type":"image_picker","id":"art_2","label":"Artwork for collage and print"},{"type":"image_picker","id":"art_3","label":"Additional artwork 1"},{"type":"image_picker","id":"art_4","label":"Additional artwork 2"}],"presets":[{"name":"Personalization"}]}
+{"name":"Personalization","settings":[{"type":"text","id":"heading","label":"Heading","default":"Make it personal before you make it by hand."},{"type":"textarea","id":"intro","label":"Introduction","default":"Make an image your own in the Flowlines app, then create something to"},{"type":"text","id":"label_1","label":"First label","default":"Edit one image"},{"type":"textarea","id":"copy_1","label":"First description","default":"Pick a photo, pet, place, or moment you love. Adjust it until it feels just right."},{"type":"text","id":"label_2","label":"Second label","default":"Make a collage"},{"type":"textarea","id":"copy_2","label":"Second description","default":"Bring a few memories together in one piece."},{"type":"text","id":"label_3","label":"Third label","default":"Try a new style"},{"type":"textarea","id":"copy_3","label":"Third description","default":"Turn your image into a look that matches your taste."},{"type":"image_picker","id":"art_1","label":"Artwork for edit and style"},{"type":"image_picker","id":"art_2","label":"Artwork for collage and print"},{"type":"image_picker","id":"art_3","label":"Additional artwork 1"},{"type":"image_picker","id":"art_4","label":"Additional artwork 2"}],"presets":[{"name":"Personalization"}]}
 {% endschema %}
 
 <style>#flow-personalization-{{ section.id }} .fl-personal__header p{font-size:clamp(17px,2.2vw,30px);line-height:1.35}#flow-personalization-{{ section.id }} .fl-personal__header strong{color:#a65335;font-weight:750}@media(max-width:749px){#flow-personalization-{{ section.id }} .fl-personal__header p{font-size:17px}}</style>
+<style>#flow-personalization-{{ section.id }} .fl-personal__tools{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:8px 4px}#flow-personalization-{{ section.id }} .fl-personal__tools span{font:600 clamp(7px,.75vw,11px)/1.2 var(--font-body--family,Arial,sans-serif);padding:5px 7px;border-radius:20px;background:#fff3e7;color:#8d492b;white-space:nowrap}</style>
