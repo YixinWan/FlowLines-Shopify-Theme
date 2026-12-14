@@ -127,22 +127,176 @@ show(0);
 })();
 </script>
 {% schema %}
-{"name":"Creative pain points","settings":[
-{"type":"text","id":"title_first","label":"Heading first line","default":"You have the idea."},
-{"type":"text","id":"title_second","label":"Heading second line","default":"Where do you begin?"},
-{"type":"text","id":"intro_first","label":"Intro first sentence","default":"The hardest part is starting."},
-{"type":"text","id":"intro_highlight","label":"Highlighted intro","default":"Flowlines One helps beginners get past the most common roadblocks."},
-{"type":"text","id":"link_label","label":"Button label","default":"Try Flowlines One"},
-{"type":"range","id":"wheel_threshold","label":"Scroll needed to switch card","min":80,"max":600,"step":20,"default":240},
-{"type":"range","id":"wheel_pause","label":"Pause after switching (ms)","min":300,"max":1800,"step":100,"default":900}
-],"blocks":[{"type":"comparison","name":"Comparison","settings":[
-{"type":"text","id":"pain_heading","label":"Pain point text"},
-{"type":"text","id":"solution_heading","label":"Solution text"},
-{"type":"image_picker","id":"pain","label":"Pain point image"},
-{"type":"image_picker","id":"solution","label":"Solution image"}
-]}],"max_blocks":6,"presets":[{"name":"Creative pain points"}]}
+{
+  "name": "Creative pain points",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_first",
+      "label": "Heading first line",
+      "default": "You have the idea."
+    },
+    {
+      "type": "text",
+      "id": "title_second",
+      "label": "Heading second line",
+      "default": "Where do you begin?"
+    },
+    {
+      "type": "text",
+      "id": "intro_first",
+      "label": "Intro first sentence",
+      "default": "The hardest part is starting."
+    },
+    {
+      "type": "text",
+      "id": "intro_highlight",
+      "label": "Highlighted intro",
+      "default": "Flowlines One helps beginners get past the most common roadblocks."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Button label",
+      "default": "Try Flowlines One"
+    },
+    {
+      "type": "range",
+      "id": "wheel_threshold",
+      "label": "Scroll needed to switch card",
+      "min": 80,
+      "max": 600,
+      "step": 20,
+      "default": 240
+    },
+    {
+      "type": "range",
+      "id": "wheel_pause",
+      "label": "Pause after switching (ms)",
+      "min": 300,
+      "max": 1800,
+      "step": 100,
+      "default": 900
+    },
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Section heading — desktop (px)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Section heading — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_desktop",
+      "label": "Subtitle — desktop (px)",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_mobile",
+      "label": "Subtitle — mobile (px)",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_card_desktop",
+      "label": "Card headings — desktop (px)",
+      "min": 18,
+      "max": 44,
+      "step": 1,
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "flow_card_mobile",
+      "label": "Card headings — mobile (px)",
+      "min": 16,
+      "max": 34,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Top and bottom space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Top and bottom space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "comparison",
+      "name": "Comparison",
+      "settings": [
+        {
+          "type": "text",
+          "id": "pain_heading",
+          "label": "Pain point text"
+        },
+        {
+          "type": "text",
+          "id": "solution_heading",
+          "label": "Solution text"
+        },
+        {
+          "type": "image_picker",
+          "id": "pain",
+          "label": "Pain point image"
+        },
+        {
+          "type": "image_picker",
+          "id": "solution",
+          "label": "Solution image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Creative pain points"
+    }
+  ]
+}
 {% endschema %}
 
 <style>#flowlines-creation-pains .fl-pains__intro p{font-size:clamp(17px,2.2vw,30px);line-height:1.35}#flowlines-creation-pains .fl-pains__intro p span,#flowlines-creation-pains .fl-pains__intro p strong{display:block}#flowlines-creation-pains .fl-pains__intro strong{font-weight:700}@media(max-width:749px){#flowlines-creation-pains .fl-pains__intro p{font-size:17px}}</style>
 <style>@media(min-width:750px){#flowlines-creation-pains{display:block;min-height:300svh;padding:0 24px}#flowlines-creation-pains .fl-pains__inner{position:sticky;top:0;min-height:100svh;box-sizing:border-box;align-content:center}#flowlines-creation-pains .fl-pains__pair{height:clamp(360px,51svh,650px)}}@media(max-width:749px){#flowlines-creation-pains{min-height:0}}</style>
 <style>@media(min-width:750px){#flowlines-creation-pains{display:grid;min-height:112svh;padding:50px 24px}#flowlines-creation-pains .fl-pains__inner{position:relative;top:auto;min-height:0}}</style>
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-pains h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-pains .fl-pains__intro p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-pains .fl-pains__card h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .fl-pains h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-pains .fl-pains__intro p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-pains .fl-pains__card h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-pains{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-pains{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
+</style>

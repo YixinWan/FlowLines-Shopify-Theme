@@ -134,8 +134,184 @@
   (()=>{const root=document.getElementById('flow-personalization-{{ section.id }}');if(!root)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){root.classList.add('is-visible');return}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){root.classList.add('is-visible');observer.disconnect()}},{threshold:.12});observer.observe(root)})();
 </script>
 {% schema %}
-{"name":"Personalization","settings":[{"type":"text","id":"heading","label":"Heading","default":"Make it personal before you make it by hand."},{"type":"textarea","id":"intro","label":"Introduction","default":"Make an image your own in the Flowlines app, then create something to"},{"type":"text","id":"label_1","label":"First label","default":"Edit one image"},{"type":"textarea","id":"copy_1","label":"First description","default":"Pick a photo, pet, place, or moment you love. Adjust it until it feels just right."},{"type":"text","id":"label_2","label":"Second label","default":"Make a collage"},{"type":"textarea","id":"copy_2","label":"Second description","default":"Bring a few memories together in one piece."},{"type":"text","id":"label_3","label":"Third label","default":"Try a new style"},{"type":"textarea","id":"copy_3","label":"Third description","default":"Turn your image into a look that matches your taste."},{"type":"image_picker","id":"art_1","label":"Artwork for edit and style"},{"type":"image_picker","id":"art_2","label":"Artwork for collage and print"},{"type":"image_picker","id":"art_3","label":"Additional artwork 1"},{"type":"image_picker","id":"art_4","label":"Additional artwork 2"}],"presets":[{"name":"Personalization"}]}
+{
+  "name": "Personalization",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Make it personal before you make it by hand."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Make an image your own in the Flowlines app, then create something to"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "First label",
+      "default": "Edit one image"
+    },
+    {
+      "type": "textarea",
+      "id": "copy_1",
+      "label": "First description",
+      "default": "Pick a photo, pet, place, or moment you love. Adjust it until it feels just right."
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Second label",
+      "default": "Make a collage"
+    },
+    {
+      "type": "textarea",
+      "id": "copy_2",
+      "label": "Second description",
+      "default": "Bring a few memories together in one piece."
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Third label",
+      "default": "Try a new style"
+    },
+    {
+      "type": "textarea",
+      "id": "copy_3",
+      "label": "Third description",
+      "default": "Turn your image into a look that matches your taste."
+    },
+    {
+      "type": "image_picker",
+      "id": "art_1",
+      "label": "Artwork for edit and style"
+    },
+    {
+      "type": "image_picker",
+      "id": "art_2",
+      "label": "Artwork for collage and print"
+    },
+    {
+      "type": "image_picker",
+      "id": "art_3",
+      "label": "Additional artwork 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "art_4",
+      "label": "Additional artwork 2"
+    },
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Section heading — desktop (px)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Section heading — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_desktop",
+      "label": "Subtitle — desktop (px)",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_mobile",
+      "label": "Subtitle — mobile (px)",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_card_desktop",
+      "label": "Card headings — desktop (px)",
+      "min": 18,
+      "max": 44,
+      "step": 1,
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "flow_card_mobile",
+      "label": "Card headings — mobile (px)",
+      "min": 16,
+      "max": 34,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_desktop",
+      "label": "Image and card copy — desktop (px)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_mobile",
+      "label": "Image and card copy — mobile (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Top and bottom space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Top and bottom space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Personalization"
+    }
+  ]
+}
 {% endschema %}
 
 <style>#flow-personalization-{{ section.id }} .fl-personal__header p{font-size:clamp(17px,2.2vw,30px);line-height:1.35}#flow-personalization-{{ section.id }} .fl-personal__header strong{color:#a65335;font-weight:750}@media(max-width:749px){#flow-personalization-{{ section.id }} .fl-personal__header p{font-size:17px}}</style>
 <style>#flow-personalization-{{ section.id }} .fl-personal__tools{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:8px 4px}#flow-personalization-{{ section.id }} .fl-personal__tools span{font:600 clamp(7px,.75vw,11px)/1.2 var(--font-body--family,Arial,sans-serif);padding:5px 7px;border-radius:20px;background:#fff3e7;color:#8d492b;white-space:nowrap}</style>
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-personal h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-personal .fl-personal__header p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-personal .fl-personal__item h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .fl-personal .fl-personal__item>p{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .fl-personal h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-personal .fl-personal__header p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-personal .fl-personal__item h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-personal .fl-personal__item>p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-personal{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-personal{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
+</style>

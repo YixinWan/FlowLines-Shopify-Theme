@@ -41,7 +41,92 @@
 .fl-start__card:first-child{background:linear-gradient(148deg,#fafbfc 2%,#f0f3f5 47%,#d9e1e6 100%);border-color:#cdd9df;box-shadow:0 14px 36px rgba(41,62,75,.09)} .fl-start__card:first-child::after{content:"";position:absolute;z-index:0;width:72%;height:36%;border-radius:50%;left:14%;bottom:0;background:radial-gradient(ellipse,rgba(120,143,157,.20),transparent 72%);filter:blur(14px);pointer-events:none} .fl-start__card:first-child .fl-start__link{color:#d87550;font-weight:700} .fl-start__card:first-child .fl-start__link span{display:inline-block;transition:transform .2s} .fl-start__card:first-child:hover .fl-start__link span{transform:translate(2px,-2px)} .fl-start__card:focus-visible{outline:3px solid #d87550;outline-offset:4px} @media(max-width:749px){.fl-start__card:first-child img{height:79%}.fl-start__card:nth-child(2) img,.fl-start__card:nth-child(3) img{height:70%}}
 </style>
 {% schema %}
-{"name":"Flowlines starter cards","settings":[],"presets":[{"name":"Flowlines starter cards"}]}
+{
+  "name": "Flowlines starter cards",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Section heading — desktop (px)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Section heading — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "flow_card_desktop",
+      "label": "Card headings — desktop (px)",
+      "min": 18,
+      "max": 44,
+      "step": 1,
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "flow_card_mobile",
+      "label": "Card headings — mobile (px)",
+      "min": 16,
+      "max": 34,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_desktop",
+      "label": "Image and card copy — desktop (px)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_mobile",
+      "label": "Image and card copy — mobile (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Top and bottom space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Top and bottom space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flowlines starter cards"
+    }
+  ]
+}
 {% endschema %}
 
 <style>.fl-start__intro h2{font-family:var(--font-heading--family,inherit);font-size:clamp(38px,4.65vw,66px);font-weight:500;line-height:1.08;color:#542318}.fl-start__intro>p:last-child{font-size:clamp(17px,2.2vw,30px);line-height:1.35;color:#755a51}.fl-start__card h3{color:#542318}</style>
@@ -80,3 +165,8 @@
 </style>
 <style>.fl-start{background:#fffbf6}.fl-start__card,.fl-start__card:first-child{border:0;box-shadow:0 12px 34px #7946250d}.fl-start__card--included img{border:0}</style>
 <style>.fl-start__card--included{position:relative}.fl-start__phone{position:absolute;z-index:4;right:7%;bottom:8%;width:24%;height:55%;border:7px solid #302c29;border-radius:24px;background:#fffaf4;box-shadow:0 12px 22px #33251b44;transform:rotate(7deg);box-sizing:border-box}.fl-start__phone-screen{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-around;overflow:hidden;border-radius:16px;background:#fff9ef}.fl-start__phone-screen span{font-size:8px;letter-spacing:.08em;color:#8f4b2f}.fl-start__phone-screen img{position:static!important;width:82%!important;height:65%!important;flex:none!important;padding:0!important;object-fit:contain!important}.fl-start__phone-screen small{font-size:8px;color:#8f4b2f}@media(max-width:600px){.fl-start__phone{width:23%;right:8%;height:51%}}</style>
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-start h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-start .fl-start__card h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .fl-start .fl-start__copy p{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .fl-start h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-start .fl-start__card h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-start .fl-start__copy p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-start{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-start{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
+</style>

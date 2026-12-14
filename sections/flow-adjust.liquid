@@ -90,8 +90,185 @@
 <script>
   (()=>{const root=document.getElementById('flow-adjust-{{ section.id }}');if(!root)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){root.classList.add('is-visible');return}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){root.classList.add('is-visible');observer.disconnect()}},{threshold:.12});observer.observe(root)})();
 </script>
-{% schema %}{"name":"adjust","settings":[{"type":"text","id":"heading","label":"Heading","default":"Easily fit it to your surface."},{"type":"textarea","id":"intro","label":"Introduction","default":"Adjust the projection to your surface in seconds, then explore more ways to create."},{"type":"image_picker","id":"main_image","label":"Main scene image"},{"type":"text","id":"main_alt","label":"Main image description","default":"Adjusting a flower projection from a tablet onto paper"},{"type":"text","id":"feature_1","label":"First feature","default":"Resize in seconds"},{"type":"text","id":"feature_2","label":"Second feature","default":"Match your canvas ratio"},{"type":"text","id":"feature_3","label":"Third feature","default":"Fine-tune the corners"},{"type":"image_picker","id":"surface_1","label":"Plate image"},{"type":"image_picker","id":"surface_2","label":"Cap image"},{"type":"image_picker","id":"surface_3","label":"Skateboard image"},{"type":"image_picker","id":"surface_4","label":"Paper image"},{"type":"textarea","id":"note","label":"Footnote","default":"All controls are done in the Flowlines app on your phone or iPad."}],"presets":[{"name":"adjust"}]}{% endschema %}
+{% schema %}
+{
+  "name": "adjust",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Easily fit it to your surface."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Adjust the projection to your surface in seconds, then explore more ways to create."
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main scene image"
+    },
+    {
+      "type": "text",
+      "id": "main_alt",
+      "label": "Main image description",
+      "default": "Adjusting a flower projection from a tablet onto paper"
+    },
+    {
+      "type": "text",
+      "id": "feature_1",
+      "label": "First feature",
+      "default": "Resize in seconds"
+    },
+    {
+      "type": "text",
+      "id": "feature_2",
+      "label": "Second feature",
+      "default": "Match your canvas ratio"
+    },
+    {
+      "type": "text",
+      "id": "feature_3",
+      "label": "Third feature",
+      "default": "Fine-tune the corners"
+    },
+    {
+      "type": "image_picker",
+      "id": "surface_1",
+      "label": "Plate image"
+    },
+    {
+      "type": "image_picker",
+      "id": "surface_2",
+      "label": "Cap image"
+    },
+    {
+      "type": "image_picker",
+      "id": "surface_3",
+      "label": "Skateboard image"
+    },
+    {
+      "type": "image_picker",
+      "id": "surface_4",
+      "label": "Paper image"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Footnote",
+      "default": "All controls are done in the Flowlines app on your phone or iPad."
+    },
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Section heading — desktop (px)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Section heading — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_desktop",
+      "label": "Subtitle — desktop (px)",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_mobile",
+      "label": "Subtitle — mobile (px)",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_card_desktop",
+      "label": "Card headings — desktop (px)",
+      "min": 18,
+      "max": 44,
+      "step": 1,
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "flow_card_mobile",
+      "label": "Card headings — mobile (px)",
+      "min": 16,
+      "max": 34,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_desktop",
+      "label": "Image and card copy — desktop (px)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_mobile",
+      "label": "Image and card copy — mobile (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Top and bottom space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Top and bottom space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "adjust"
+    }
+  ]
+}
+{% endschema %}
 
 <style>#flow-adjust-{{ section.id }} h2{font-family:var(--font-heading--family,inherit);font-size:clamp(38px,4.65vw,66px);font-weight:500;line-height:1.08;letter-spacing:-.055em;color:#542318}#flow-adjust-{{ section.id }} .fl-adjust__header p{font-size:clamp(17px,2.2vw,30px);line-height:1.35;color:#755a51}@media(max-width:749px){#flow-adjust-{{ section.id }} h2{font-size:clamp(16px,4.6vw,24px)}#flow-adjust-{{ section.id }} .fl-adjust__header p{font-size:17px}}</style>
 <style>#flow-adjust-{{ section.id }} .fl-adjust__header h2{font-family:var(--font-heading--family,Arial,sans-serif);font-size:clamp(38px,4.65vw,66px);font-weight:500;line-height:1.08;letter-spacing:-.055em;color:#542318;text-wrap:balance}@media(max-width:749px){#flow-adjust-{{ section.id }} .fl-adjust__header h2{font-size:clamp(32px,8vw,42px)}}</style>
 <style>#flow-adjust-{{ section.id }} .fl-adjust__header h2{font-family:var(--font-heading--family,Arial,sans-serif);font-size:clamp(38px,4.7vw,68px);font-weight:700;line-height:1.06;letter-spacing:-.055em;color:#4b2419}@media(max-width:749px){#flow-adjust-{{ section.id }} .fl-adjust__header h2{font-size:clamp(35px,9vw,48px)}}</style>
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-adjust h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__header p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__feature h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__note{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .fl-adjust h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__header p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__feature h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__note{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-adjust{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-adjust{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
+</style>

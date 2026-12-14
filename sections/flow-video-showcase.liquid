@@ -84,7 +84,107 @@
 })();
 </script>
 {% schema %}
-{"name":"Flowlines motion showcase","settings":[{"type":"select","id":"display_mode","label":"Display","options":[{"value":"animated_flow","label":"Smooth flowing lines"},{"value":"video","label":"Uploaded video"}],"default":"animated_flow"},{"type":"video","id":"video","label":"Optional uploaded video"},{"type":"text","id":"heading","label":"Heading","default":"Less Screen Time. More Me Time."},{"type":"textarea","id":"description","label":"Description","default":"See how Flowlines One brings a little more creativity into your everyday life."}],"presets":[{"name":"Flowlines motion showcase"}]}
+{
+  "name": "Flowlines motion showcase",
+  "settings": [
+    {
+      "type": "select",
+      "id": "display_mode",
+      "label": "Display",
+      "options": [
+        {
+          "value": "animated_flow",
+          "label": "Smooth flowing lines"
+        },
+        {
+          "value": "video",
+          "label": "Uploaded video"
+        }
+      ],
+      "default": "animated_flow"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Optional uploaded video"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Less Screen Time. More Me Time."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "See how Flowlines One brings a little more creativity into your everyday life."
+    },
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Section heading — desktop (px)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Section heading — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_desktop",
+      "label": "Subtitle — desktop (px)",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_mobile",
+      "label": "Subtitle — mobile (px)",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Top and bottom space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Top and bottom space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flowlines motion showcase"
+    }
+  ]
+}
 {% endschema %}
 <style>
 #flowlines-film-{{ section.id }}{background:#f4f5f7;padding:64px 20px 78px;color:#202326;text-align:center}
@@ -111,4 +211,10 @@
 #flowlines-film-{{ section.id }} .fl-film__intro h2{font-size:clamp(16px,4.6vw,24px)}
 #flowlines-film-{{ section.id }} .fl-film__intro p{font-size:17px}
 }
+</style>
+
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-film h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-film .fl-film__intro p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .fl-film h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-film .fl-film__intro p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-film{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-film{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
 </style>

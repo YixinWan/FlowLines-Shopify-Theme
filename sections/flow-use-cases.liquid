@@ -65,19 +65,161 @@ cards.forEach((card,i)=>{if(i===0)card.classList.add('is-lit');else observer.obs
 {
   "name": "Flowlines use cases",
   "settings": [
-    {"type":"text","id":"heading","label":"Heading","default":"What You Can Do with Flowlines One"},
-    {"type":"text","id":"subtitle","label":"Subtitle","default":"Easy to start. Fun to explore. Meaningful to keep."}
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What You Can Do with Flowlines One"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Easy to start. Fun to explore. Meaningful to keep."
+    },
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Section heading — desktop (px)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Section heading — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_desktop",
+      "label": "Subtitle — desktop (px)",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_mobile",
+      "label": "Subtitle — mobile (px)",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_card_desktop",
+      "label": "Card headings — desktop (px)",
+      "min": 18,
+      "max": 44,
+      "step": 1,
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "flow_card_mobile",
+      "label": "Card headings — mobile (px)",
+      "min": 16,
+      "max": 34,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_desktop",
+      "label": "Image and card copy — desktop (px)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_mobile",
+      "label": "Image and card copy — mobile (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Top and bottom space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Top and bottom space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    }
   ],
   "blocks": [
-    {"type":"use_case","name":"Use case","settings":[
-      {"type":"image_picker","id":"image","label":"Image"},
-      {"type":"text","id":"image_alt","label":"Image description"},
-      {"type":"text","id":"heading","label":"Card heading"},
-      {"type":"textarea","id":"description","label":"Description"}
-    ]}
+    {
+      "type": "use_case",
+      "name": "Use case",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image description"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Card heading"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
   ],
-  "max_blocks":4,
-  "presets":[{"name":"Flowlines use cases","blocks":[{"type":"use_case"},{"type":"use_case"},{"type":"use_case"},{"type":"use_case"}]}]
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Flowlines use cases",
+      "blocks": [
+        {
+          "type": "use_case"
+        },
+        {
+          "type": "use_case"
+        },
+        {
+          "type": "use_case"
+        },
+        {
+          "type": "use_case"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}
 
@@ -91,4 +233,9 @@ cards.forEach((card,i)=>{if(i===0)card.classList.add('is-lit');else observer.obs
 .flow-use-cases__card.is-lit{opacity:1;transform:none;visibility:visible}
 @media(max-width:850px){.flow-use-cases__beam{display:none}.flow-use-cases__card{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.flow-use-cases__card{opacity:1;transform:none}}
+</style>
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .flow-use-cases h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__intro p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy p{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .flow-use-cases h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__intro p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .flow-use-cases{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .flow-use-cases{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
 </style>

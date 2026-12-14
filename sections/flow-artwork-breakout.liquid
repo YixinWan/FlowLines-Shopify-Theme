@@ -166,18 +166,250 @@ assign fg = section.settings[fk]
 })();
 </script>
 {% schema %}
-{"name":"Breakout gallery","settings":[
-{"type":"textarea","id":"heading","label":"Main heading","default":"Your ideas. Out of the frame."},
-{"type":"textarea","id":"description","label":"Description","default":"Real creations by our users, in everyday life."},
-{"type":"url","id":"cta_link","label":"Explore link"},
-{"type":"text","id":"cta_label","label":"Explore text","default":"Explore the creations"},
-{"type":"image_picker","id":"image_1","label":"Card 1 photo"},{"type":"image_picker","id":"foreground_1","label":"Card 1 transparent subject"},{"type":"text","id":"title_1","label":"Card 1 title","default":"Canvas stories"},{"type":"text","id":"caption_1","label":"Card 1 caption","default":"A blank tote, a new beginning."},
-{"type":"image_picker","id":"image_2","label":"Card 2 photo"},{"type":"image_picker","id":"foreground_2","label":"Card 2 transparent subject"},{"type":"text","id":"title_2","label":"Card 2 title","default":"Everyday art"},{"type":"text","id":"caption_2","label":"Card 2 caption","default":"Make something personal."},
-{"type":"image_picker","id":"image_3","label":"Card 3 photo"},{"type":"image_picker","id":"foreground_3","label":"Card 3 transparent subject"},{"type":"text","id":"title_3","label":"Card 3 title","default":"A colorful moment"},{"type":"text","id":"caption_3","label":"Card 3 caption","default":"Small details, big joy."},
-{"type":"image_picker","id":"image_4","label":"Card 4 photo"},{"type":"text","id":"title_4","label":"Card 4 title","default":"Painted denim"},{"type":"text","id":"caption_4","label":"Card 4 caption","default":"Wear your own artwork."},
-{"type":"image_picker","id":"image_5","label":"Card 5 photo"},{"type":"text","id":"title_5","label":"Card 5 title","default":"Drawn by hand"},{"type":"text","id":"caption_5","label":"Card 5 caption","default":"Ideas on paper."},
-{"type":"image_picker","id":"image_6","label":"Card 6 photo"},{"type":"text","id":"title_6","label":"Card 6 title","default":"Color everywhere"},{"type":"text","id":"caption_6","label":"Card 6 caption","default":"A phone case made personal."}
-],"presets":[{"name":"Breakout gallery"}]}
+{
+  "name": "Breakout gallery",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Main heading",
+      "default": "Your ideas. Out of the frame."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Real creations by our users, in everyday life."
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Explore link"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Explore text",
+      "default": "Explore the creations"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Card 1 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "foreground_1",
+      "label": "Card 1 transparent subject"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Card 1 title",
+      "default": "Canvas stories"
+    },
+    {
+      "type": "text",
+      "id": "caption_1",
+      "label": "Card 1 caption",
+      "default": "A blank tote, a new beginning."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Card 2 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "foreground_2",
+      "label": "Card 2 transparent subject"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Card 2 title",
+      "default": "Everyday art"
+    },
+    {
+      "type": "text",
+      "id": "caption_2",
+      "label": "Card 2 caption",
+      "default": "Make something personal."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Card 3 photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "foreground_3",
+      "label": "Card 3 transparent subject"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Card 3 title",
+      "default": "A colorful moment"
+    },
+    {
+      "type": "text",
+      "id": "caption_3",
+      "label": "Card 3 caption",
+      "default": "Small details, big joy."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Card 4 photo"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Card 4 title",
+      "default": "Painted denim"
+    },
+    {
+      "type": "text",
+      "id": "caption_4",
+      "label": "Card 4 caption",
+      "default": "Wear your own artwork."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Card 5 photo"
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Card 5 title",
+      "default": "Drawn by hand"
+    },
+    {
+      "type": "text",
+      "id": "caption_5",
+      "label": "Card 5 caption",
+      "default": "Ideas on paper."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Card 6 photo"
+    },
+    {
+      "type": "text",
+      "id": "title_6",
+      "label": "Card 6 title",
+      "default": "Color everywhere"
+    },
+    {
+      "type": "text",
+      "id": "caption_6",
+      "label": "Card 6 caption",
+      "default": "A phone case made personal."
+    },
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Section heading — desktop (px)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Section heading — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_desktop",
+      "label": "Subtitle — desktop (px)",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_mobile",
+      "label": "Subtitle — mobile (px)",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_card_desktop",
+      "label": "Card headings — desktop (px)",
+      "min": 18,
+      "max": 44,
+      "step": 1,
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "flow_card_mobile",
+      "label": "Card headings — mobile (px)",
+      "min": 16,
+      "max": 34,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_desktop",
+      "label": "Image and card copy — desktop (px)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_mobile",
+      "label": "Image and card copy — mobile (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Top and bottom space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Top and bottom space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Breakout gallery"
+    }
+  ]
+}
 {% endschema %}<style>
 /* Compact gallery scale while preserving caption sizes. */
 .fl-breakout{padding-top:78px;padding-bottom:65px}
@@ -257,4 +489,10 @@ assign fg = section.settings[fk]
 /* Blend the pale baked-in image backgrounds into the white gallery. */
 .fl-breakout__tote-composition img{filter:brightness(1.055);mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 .fl-breakout__phone-composition img{filter:brightness(1.10);mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+</style>
+
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-breakout h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__intro p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item p{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .fl-breakout h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__intro p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-breakout{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-breakout{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
 </style>
