@@ -173,6 +173,47 @@
           }
         }
       </style>
+
+      <style>
+        /* Flowlines homepage controls; original families and colors remain in section styles. */
+        @media (min-width:750px){
+          #MainContent .fl-hero{height:{{ settings.flow_home_hero_height_desktop | default: 720 }}px!important}
+          #MainContent .fl-hero h1{font-size:{{ settings.flow_home_hero_title_desktop | default: 80 }}px!important}
+          #MainContent .fl-hero p{font-size:{{ settings.flow_home_hero_copy_desktop | default: 23 }}px!important}
+          #MainContent h2{font-size:{{ settings.flow_home_section_title_desktop | default: 64 }}px!important}
+          #MainContent :is(.fl-breakout__intro p,.fl-film__intro p,.flow-use-cases__intro p,.fl-pains__intro p,.fl-personal__header p,.fl-process__header p,.fl-adjust__header p,.fl-app__lead,.fl-videos__heading p,.fl-community__header p){font-size:{{ settings.flow_home_subtitle_desktop | default: 22 }}px!important}
+          #MainContent :is(.flow-use-cases__copy h3,.fl-pains__card h3,.fl-personal__item h3,.fl-process__card h3,.fl-adjust__feature h3,.fl-start__card h3,.fl-app__content h3){font-size:{{ settings.flow_home_card_title_desktop | default: 27 }}px!important}
+          #MainContent :is(.fl-breakout__item p,.flow-use-cases__copy p,.fl-personal__item>p,.fl-process__card>p,.fl-start__copy p,.fl-app__content p){font-size:{{ settings.flow_home_caption_desktop | default: 17 }}px!important}
+          #MainContent :is(.fl-signup__copy p,.fl-adjust__note,.fl-faq__answer){font-size:{{ settings.flow_home_body_desktop | default: 17 }}px!important}
+          #MainContent :is(.fl-hero__cta,.fl-pains__cta,.fl-signup button,.fl-app__step){font-size:{{ settings.flow_home_button_desktop | default: 16 }}px!important}
+          #MainContent .fl-faq summary{font-size:{{ settings.flow_home_faq_question_desktop | default: 19 }}px!important}
+          footer .fl-footer__links a{font-size:{{ settings.flow_home_footer_link_desktop | default: 15 }}px!important}
+        }
+        @media (max-width:749px){
+          #MainContent .fl-hero{height:{{ settings.flow_home_hero_height_mobile | default: 592 }}px!important}
+          #MainContent .fl-hero h1{font-size:{{ settings.flow_home_hero_title_mobile | default: 32 }}px!important;white-space:normal!important}
+          #MainContent .fl-hero p{font-size:{{ settings.flow_home_hero_copy_mobile | default: 18 }}px!important}
+          #MainContent h2{font-size:{{ settings.flow_home_section_title_mobile | default: 36 }}px!important;white-space:normal!important}
+          #MainContent :is(.fl-breakout__intro p,.fl-film__intro p,.flow-use-cases__intro p,.fl-pains__intro p,.fl-personal__header p,.fl-process__header p,.fl-adjust__header p,.fl-app__lead,.fl-videos__heading p,.fl-community__header p){font-size:{{ settings.flow_home_subtitle_mobile | default: 17 }}px!important}
+          #MainContent :is(.flow-use-cases__copy h3,.fl-pains__card h3,.fl-personal__item h3,.fl-process__card h3,.fl-adjust__feature h3,.fl-start__card h3,.fl-app__content h3){font-size:{{ settings.flow_home_card_title_mobile | default: 22 }}px!important}
+          #MainContent :is(.fl-breakout__item p,.flow-use-cases__copy p,.fl-personal__item>p,.fl-process__card>p,.fl-start__copy p,.fl-app__content p){font-size:{{ settings.flow_home_caption_mobile | default: 15 }}px!important}
+          #MainContent :is(.fl-signup__copy p,.fl-adjust__note,.fl-faq__answer){font-size:{{ settings.flow_home_body_mobile | default: 16 }}px!important}
+          #MainContent :is(.fl-hero__cta,.fl-pains__cta,.fl-signup button,.fl-app__step){font-size:{{ settings.flow_home_button_mobile | default: 16 }}px!important}
+          #MainContent .fl-faq summary{font-size:{{ settings.flow_home_faq_question_mobile | default: 16 }}px!important}
+          footer .fl-footer__links a{font-size:{{ settings.flow_home_footer_link_mobile | default: 14 }}px!important}
+        }
+        #MainContent :is(.fl-breakout,.flow-use-cases,.fl-pains,.fl-personal,.fl-process,.fl-adjust,.fl-start,.fl-app,.fl-faq,.fl-videos,.fl-community){padding-block:{{ settings.flow_home_section_spacing | default: 40 }}px!important}
+        #MainContent .fl-film{padding-block:{{ settings.flow_home_section_spacing | default: 40 }}px!important}
+        #MainContent :is(.fl-breakout__intro,.flow-use-cases__intro,.fl-personal__header,.fl-process__header,.fl-adjust__header,.fl-start__intro){margin-bottom:clamp(28px,3vw,42px)!important}
+        #MainContent .fl-breakout__gallery{padding-block:76px 45px!important}
+        #MainContent .fl-adjust__features{padding-bottom:60px!important}
+        #MainContent .fl-faq summary{padding-block:18px!important}
+        @media(max-width:749px){
+          #MainContent :is(.fl-breakout,.flow-use-cases,.fl-pains,.fl-personal,.fl-process,.fl-adjust,.fl-start,.fl-app,.fl-faq,.fl-videos,.fl-community){padding-block:clamp(28px,{{ settings.flow_home_section_spacing | default: 40 }}px,44px)!important}
+          #MainContent .fl-hero__content{padding-block:40px!important}
+          #MainContent .fl-breakout__gallery{padding-block:60px 30px!important}
+        }
+      </style>
     {% endif %}
   </body>
 </html>
