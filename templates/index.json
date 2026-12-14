@@ -195,7 +195,8 @@
         "label_2": "Make a collage",
         "copy_2": "Bring a few memories together in one piece.",
         "label_3": "Try a new style",
-        "copy_3": "Turn your image into a look that matches your taste."
+        "copy_3": "Turn your image into a look that matches your taste.",
+        "art_1": "shopify://shop_images/f1c3213898e2_a_clean_modern_product_style_poster_card_on_a_lig.png"
       }
     },
     "flow_process": {
@@ -205,12 +206,15 @@
         "heading": "The next step is always clear.",
         "label_1": "Paint where it’s bright",
         "copy_1": "Focus on one area at a time.",
+        "image_1": "shopify://shop_images/image.png",
         "image_alt_1": "Projected outline highlighting one area of a drawing",
         "label_2": "Go step by step",
         "copy_2": "Follow the order without overthinking.",
+        "image_2": "shopify://shop_images/flowlines-app-draw-3-step-by-step.gif",
         "image_alt_2": "Tablet showing a step-by-step drawing guide",
-        "label_3": "Know which marker to use",
+        "label_3": "Pick the right marker",
         "copy_3": "Tap to match the tool in seconds.",
+        "image_3": "shopify://shop_images/flowlines-app-draw-4-color-match.gif",
         "image_alt_3": "Art markers and drawing paper ready for coloring"
       }
     },
