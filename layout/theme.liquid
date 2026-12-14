@@ -142,35 +142,45 @@
     {% endif %}
     {% if template.name == 'index' %}
       <style>
-        .fl-breakout__intro h2,
-        .fl-film__intro h2,
-        .flow-use-cases__intro h2,
-        #flowlines-creation-pains .fl-pains__intro h2,
-        .flow-first-strokes h2,
-        .fl-start__intro h2,
-        .fl-videos__heading h2,
-        .fl-faq h2,
-        .flow-duo__heading h2 {
-          font-family: var(--font-heading--family, inherit) !important;
-          font-size: clamp(38px, 4.7vw, 68px) !important;
-          font-weight: 700 !important;
-          line-height: 1.02 !important;
-          letter-spacing: -.055em !important;
-          color: #542318 !important;
+        /* Homepage rhythm: laptop widths 750–1600px; large displays retain their existing scale. */
+        @media (min-width: 750px) and (max-width: 1600px) {
+          #MainContent h1{font-size:clamp(42px,4.2vw,62px)!important;line-height:1.07!important}
+          #MainContent h2{font-family:var(--font-heading--family,Arial,sans-serif)!important;font-size:clamp(32px,3.35vw,52px)!important;font-weight:700!important;line-height:1.08!important;letter-spacing:-.045em!important}
+          #MainContent h3{font-size:clamp(21px,1.65vw,27px)!important;line-height:1.18!important}
+          #MainContent p{font-size:clamp(16px,1.18vw,18px)!important;line-height:1.45!important}
+          #MainContent :is(.fl-hero__cta,.fl-pains__cta,.fl-app__step,.fl-signup button){font-size:16px!important}
+          #MainContent .fl-hero{height:clamp(520px,43vw,630px)!important}
+          #MainContent .fl-hero__content{padding-block:50px!important}
+          #MainContent :is(.fl-breakout,.fl-signup,.flow-use-cases,.fl-pains,.fl-personal,.fl-process,.fl-adjust,.fl-start,.fl-app,.fl-faq,.fl-videos,.fl-community){padding-block:clamp(52px,5vw,76px)!important}
+          #MainContent .fl-film{padding-block:48px 58px!important}
+          #MainContent :is(.fl-breakout__intro,.flow-use-cases__intro,.fl-personal__header,.fl-process__header,.fl-adjust__header,.fl-start__intro){margin-bottom:clamp(24px,3vw,40px)!important}
+          #MainContent .fl-breakout__gallery{padding-block:74px 48px!important}
+          #MainContent .fl-breakout__stage{height:clamp(285px,28vw,395px)!important}
+          #MainContent .flow-use-cases__card{min-height:165px!important;padding:13px!important;gap:18px!important}
+          #MainContent .flow-use-cases__list{gap:16px!important}
+          #MainContent .flow-use-cases__projector{height:min(70vh,620px)!important;min-height:0!important}
+          #MainContent #flowlines-creation-pains{min-height:95svh!important}
+          #MainContent .fl-pains__pair{height:clamp(340px,47svh,510px)!important}
+          #MainContent .fl-personal__scene{height:clamp(280px,26vw,370px)!important}
+          #MainContent .fl-process__grid{height:clamp(390px,35vw,510px)!important}
+          #MainContent .fl-adjust__features{padding-bottom:55px!important;gap:20px!important}
+          #MainContent .fl-start__card--device{min-height:520px!important}
+          #MainContent .fl-start__card--included{min-height:245px!important}
+          #MainContent .fl-app__cards{height:clamp(350px,36vw,480px)!important}
+          #MainContent .fl-faq summary{padding-block:18px!important}
+          footer .fl-footer{padding-block:55px!important}footer .fl-footer__logo{max-width:500px}footer .fl-footer__brand>p{font-size:16px!important}footer .fl-footer__links a{font-size:15px!important}
         }
         @media (max-width: 749px) {
-          .fl-breakout__intro h2,
-          .fl-film__intro h2,
-          .flow-use-cases__intro h2,
-          #flowlines-creation-pains .fl-pains__intro h2,
-          .flow-first-strokes h2,
-          .fl-start__intro h2,
-          .fl-videos__heading h2,
-          .fl-faq h2,
-          .flow-duo__heading h2 {
-            font-size: clamp(30px, 8vw, 48px) !important;
-            white-space: normal;
-          }
+          #MainContent h1{font-size:clamp(36px,9vw,48px)!important}
+          #MainContent h2{font-family:var(--font-heading--family,Arial,sans-serif)!important;font-size:clamp(29px,7.5vw,38px)!important;line-height:1.1!important;white-space:normal!important}
+          #MainContent h3{font-size:clamp(20px,5.2vw,25px)!important}
+          #MainContent p{font-size:16px!important;line-height:1.45!important}
+          #MainContent .fl-hero{height:clamp(540px,145vw,650px)!important}
+          #MainContent :is(.fl-breakout,.fl-signup,.flow-use-cases,.fl-pains,.fl-personal,.fl-process,.fl-adjust,.fl-start,.fl-app,.fl-faq,.fl-videos,.fl-community){padding-block:48px!important}
+          #MainContent .flow-use-cases__card{min-height:135px!important}
+          #MainContent .fl-start__card--device{min-height:440px!important}
+          #MainContent .fl-start__card--included{min-height:330px!important}
+          #MainContent .fl-faq summary{padding-block:17px!important}
         }
       </style>
     {% endif %}
