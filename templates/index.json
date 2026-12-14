@@ -113,13 +113,13 @@
         "benefit_4": "Invitation to the official Flowlines Facebook group",
         "email_placeholder": "Enter your email",
         "button_label": "Join waitlist",
-        "flow_title_desktop": 64,
+        "flow_title_desktop": 56,
         "flow_title_mobile": 36,
         "flow_subtitle_desktop": 22,
         "flow_subtitle_mobile": 17,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 24,
+        "flow_pad_desktop": 40,
         "flow_pad_mobile": 24
       }
     },
