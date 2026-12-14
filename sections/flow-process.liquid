@@ -256,3 +256,7 @@
 @media(max-width:749px){#shopify-section-{{ section.id }} .fl-process h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-process .fl-process__card h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-process .fl-process__card>p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
 @media(min-width:750px){#shopify-section-{{ section.id }} .fl-process{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-process{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
 </style>
+
+<style>
+@media(min-width:651px){#flow-process-{{ section.id }} .fl-process__grid{width:70%;height:clamp(315px,32.2vw,448px);margin-inline:auto;gap:clamp(9px,1.12vw,17px)}#flow-process-{{ section.id }} .fl-process__header{margin-bottom:clamp(24px,3vw,40px)}}@media(max-width:900px) and (min-width:651px){#flow-process-{{ section.id }} .fl-process__grid{width:82%;height:clamp(315px,38vw,420px)}}
+</style>

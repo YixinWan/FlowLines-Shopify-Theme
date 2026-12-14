@@ -8,7 +8,7 @@
       <div class="flow-use-cases__projector">
         <div class="flow-use-cases__projector-stage">
           <img class="flow-use-cases__body" src="{{ 'flowlines-projector-new-front.png' | file_img_url: '1100x' }}" width="1000" height="1000" alt="Flowlines One drawing projector" loading="lazy">
-          
+          <div class="flow-use-cases__beam" aria-hidden="true"></div>
         </div>
       </div>
       <div class="flow-use-cases__list" role="list">
@@ -23,7 +23,6 @@
           </article>
         {% endfor %}
       </div>
-      <div class="flow-use-cases__beam" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -55,10 +54,32 @@
 </style>
 <script>
 (()=>{const root=document.getElementById('flow-values-{{ section.id }}');if(!root||root.dataset.valuesReady)return;root.dataset.valuesReady='1';
-const cards=[...root.querySelectorAll('.flow-use-cases__card')];if(!cards.length)return;
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){cards.forEach(c=>c.classList.add('is-lit'));return}
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-lit');observer.unobserve(entry.target)}}),{threshold:.25,rootMargin:'0px 0px -8% 0px'});
-cards.forEach((card,i)=>{if(i===0)card.classList.add('is-lit');else observer.observe(card)});
+const stage=root.querySelector('.flow-use-cases__projector-stage');
+const image=root.querySelector('.flow-use-cases__body');
+const list=root.querySelector('.flow-use-cases__list');
+const cards=[...root.querySelectorAll('.flow-use-cases__card')];
+if(!stage||!image||!list||!cards.length)return;
+function alignBeam(){
+  const imageBox=image.getBoundingClientRect(),stageBox=stage.getBoundingClientRect(),listBox=list.getBoundingClientRect();
+  const lensX=imageBox.left-stageBox.left+imageBox.width*.55;
+  const lensY=imageBox.top-stageBox.top+imageBox.height*.35;
+  stage.style.setProperty('--flow-lens-x',lensX+'px');
+  stage.style.setProperty('--flow-lens-y',lensY+'px');
+  stage.style.setProperty('--flow-beam-width',Math.max(0,listBox.right-(stageBox.left+lensX)+20)+'px');
+}
+alignBeam();
+if(!image.complete)image.addEventListener('load',alignBeam,{once:true});
+window.addEventListener('resize',alignBeam,{passive:true});
+const compact=window.matchMedia('(max-width:850px)');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(compact.matches||reduced.matches||!('IntersectionObserver' in window)){cards.forEach(card=>card.classList.add('is-lit'));return}
+cards[0].classList.add('is-lit');
+root.classList.add('is-scanning');
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('is-lit');observer.unobserve(entry.target)}
+}),{threshold:.25,rootMargin:'-10% 0px -18% 0px'});
+cards.slice(1).forEach(card=>observer.observe(card));
+compact.addEventListener?.('change',event=>{if(event.matches){root.classList.remove('is-scanning');cards.forEach(card=>card.classList.add('is-lit'))}alignBeam()});
 })();
 </script>
 {% schema %}
@@ -238,4 +259,17 @@ cards.forEach((card,i)=>{if(i===0)card.classList.add('is-lit');else observer.obs
 @media(min-width:750px){#shopify-section-{{ section.id }} .flow-use-cases h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__intro p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy p{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
 @media(max-width:749px){#shopify-section-{{ section.id }} .flow-use-cases h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__intro p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
 @media(min-width:750px){#shopify-section-{{ section.id }} .flow-use-cases{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .flow-use-cases{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
+</style>
+
+<style>
+@media(min-width:851px){
+#flow-values-{{ section.id }} .flow-use-cases__projector-stage{overflow:visible}
+#flow-values-{{ section.id }} .flow-use-cases__projector .flow-use-cases__body{clip-path:none!important}
+#flow-values-{{ section.id }} .flow-use-cases__beam{display:block;position:absolute;inset:auto;left:var(--flow-lens-x,55%);top:var(--flow-lens-y,35%);width:var(--flow-beam-width,900px);height:min(80vh,700px);transform:translateY(-50%);opacity:1;z-index:1;pointer-events:none;clip-path:polygon(0 50%,100% 0,100% 100%);background:radial-gradient(ellipse 105% 68% at 8% 50%,rgba(255,232,172,.35),rgba(255,226,157,.14) 55%,rgba(255,229,174,.04) 82%,transparent 100%),linear-gradient(90deg,rgba(255,238,191,.23),rgba(255,236,183,.06));filter:blur(5px)}
+#flow-values-{{ section.id }} .flow-use-cases__card{position:relative;z-index:2}
+#flow-values-{{ section.id }}.is-scanning .flow-use-cases__card:not(.is-lit){opacity:0;visibility:visible;transform:translateY(18px)}
+#flow-values-{{ section.id }}.is-scanning .flow-use-cases__card.is-lit{opacity:1;visibility:visible;transform:translateY(0);box-shadow:0 14px 38px #d4a76435,0 0 42px #ffe6b439}
+}
+@media(max-width:850px){#flow-values-{{ section.id }} .flow-use-cases__projector .flow-use-cases__body{clip-path:none!important}#flow-values-{{ section.id }} .flow-use-cases__card{opacity:1!important;visibility:visible!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){#flow-values-{{ section.id }} .flow-use-cases__card{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important}}
 </style>

@@ -40,8 +40,8 @@
         "accessibility_label": "Flowlines brand and verified trust information",
         "flow_text_desktop": 14,
         "flow_text_mobile": 14,
-        "flow_pad_desktop": 20,
-        "flow_pad_mobile": 32
+        "flow_pad_desktop": 17,
+        "flow_pad_mobile": 27
       }
     },
     "flow_breakout_gallery": {

@@ -222,3 +222,7 @@
 @media(max-width:749px){#shopify-section-{{ section.id }} .fl-app h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-app .fl-app__lead{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-app .fl-app__content h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-app .fl-app__content p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
 @media(min-width:750px){#shopify-section-{{ section.id }} .fl-app{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-app{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
 </style>
+
+<style>
+@media(min-width:851px){#flow-app-journey-{{ section.id }} .fl-app__cards{width:70%;height:clamp(287px,30.1vw,413px);margin-inline:auto;gap:11px}#flow-app-journey-{{ section.id }} .fl-app__steps{width:70%;margin-inline:auto}}@media(max-width:850px) and (min-width:601px){#flow-app-journey-{{ section.id }} .fl-app__cards{width:82%;height:343px;margin-inline:auto}#flow-app-journey-{{ section.id }} .fl-app__steps{width:82%;margin-inline:auto}}
+</style>
