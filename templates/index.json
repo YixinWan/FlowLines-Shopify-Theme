@@ -1080,7 +1080,7 @@
       ],
       "name": "Community wall",
       "settings": {
-        "heading": "What testers make and say",
+        "heading": "What Our Testers Made and Said",
         "show_sample_labels": true,
         "flow_title_desktop": 44,
         "flow_title_mobile": 36,
@@ -1134,13 +1134,13 @@
       ],
       "name": "Flowlines FAQ",
       "settings": {
-        "flow_title_desktop": 50,
+        "flow_title_desktop": 44,
         "flow_title_mobile": 36,
         "flow_card_desktop": 27,
         "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 60,
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
@@ -1177,8 +1177,8 @@
     "flow_adjust",
     "flow_starter_cards",
     "flow_app_journey",
-    "carousel_74ccmQ",
     "flow_community",
+    "carousel_74ccmQ",
     "flow_faq_compact",
     "flow_motion_reels"
   ]
