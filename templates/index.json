@@ -52,6 +52,7 @@
       "type": "flow-artwork-breakout",
       "name": "Breakout gallery",
       "settings": {
+        "gallery_label": "Explore the gallery",
         "heading": "Your ideas. Out of the frame.",
         "description": "Real creations by our users, in everyday life.",
         "cta_link": "",
@@ -363,6 +364,7 @@
       "type": "flow-app-journey",
       "name": "How it works",
       "settings": {
+        "heading": "How It Works",
         "flow_title_desktop": 46,
         "flow_title_mobile": 36,
         "flow_subtitle_desktop": 22,
@@ -445,6 +447,8 @@
       ],
       "name": "Community wall",
       "settings": {
+        "scroll_speed": 150,
+        "gallery_label": "Visit the gallery",
         "heading": "What Our Testers Made and Said",
         "show_sample_labels": true,
         "flow_title_desktop": 46,
@@ -1074,6 +1078,7 @@
           ]
         }
       },
+      "disabled": true,
       "name": "Testers artwork",
       "settings": {
         "auto_scroll": true,
@@ -1096,8 +1101,7 @@
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
-      },
-      "disabled": true
+      }
     },
     "flow_faq_compact": {
       "type": "flow-faq-compact",
