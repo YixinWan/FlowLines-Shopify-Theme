@@ -22,10 +22,10 @@
         "flow_title_mobile": 32,
         "flow_subtitle_desktop": 23,
         "flow_subtitle_mobile": 18,
-        "flow_pad_bottom_desktop": 40,
         "flow_pad_desktop": 40,
-        "flow_pad_bottom_mobile": 32,
-        "flow_pad_mobile": 32
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_trust_marquee": {
@@ -43,8 +43,8 @@
         "flow_text_desktop": 14,
         "flow_text_mobile": 14,
         "flow_pad_desktop": 17,
-        "flow_pad_mobile": 27,
         "flow_pad_bottom_desktop": 17,
+        "flow_pad_mobile": 27,
         "flow_pad_bottom_mobile": 27
       }
     },
@@ -85,9 +85,9 @@
         "flow_card_mobile": 22,
         "flow_caption_desktop": 18,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 60,
+        "flow_pad_bottom_desktop": 20,
         "flow_pad_mobile": 32,
-        "flow_pad_bottom_desktop": 40,
         "flow_pad_bottom_mobile": 32
       }
     },
@@ -104,8 +104,8 @@
         "flow_subtitle_desktop": 22,
         "flow_subtitle_mobile": 17,
         "flow_pad_desktop": 56,
-        "flow_pad_mobile": 32,
         "flow_pad_bottom_desktop": 56,
+        "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
       }
     },
@@ -127,9 +127,9 @@
         "flow_subtitle_mobile": 17,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 50,
+        "flow_pad_bottom_desktop": 50,
         "flow_pad_mobile": 24,
-        "flow_pad_bottom_desktop": 40,
         "flow_pad_bottom_mobile": 24
       }
     },
@@ -191,12 +191,12 @@
         "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32,
-        "beam_lens_x": 75,
-        "beam_lens_y": 20,
+        "flow_pad_desktop": 60,
         "flow_pad_bottom_desktop": 40,
-        "flow_pad_bottom_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32,
+        "beam_lens_x": 74,
+        "beam_lens_y": 26
       }
     },
     "flow_creation_pains": {
@@ -251,11 +251,11 @@
         "flow_card_desktop": 27,
         "flow_card_mobile": 22,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 50,
-        "flow_gap_desktop": 24,
-        "flow_gap_mobile": 24,
         "flow_pad_bottom_desktop": 40,
-        "flow_pad_bottom_mobile": 50
+        "flow_pad_mobile": 50,
+        "flow_pad_bottom_mobile": 50,
+        "flow_gap_desktop": 24,
+        "flow_gap_mobile": 24
       }
     },
     "flow_personalization": {
@@ -280,8 +280,8 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32,
         "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
       }
     },
@@ -309,8 +309,8 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32,
         "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
       }
     },
@@ -334,8 +334,8 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32,
         "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
       }
     },
@@ -350,8 +350,8 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 56,
-        "flow_pad_mobile": 32,
         "flow_pad_bottom_desktop": 56,
+        "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
       }
     },
@@ -368,8 +368,8 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32,
         "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
       }
     },
@@ -1007,97 +1007,13 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32,
         "flow_pad_bottom_desktop": 40,
-        "flow_pad_bottom_mobile": 32
-      }
-    },
-    "flow_faq_compact": {
-      "type": "flow-faq-compact",
-      "blocks": {
-        "faq_handmade": {
-          "type": "question",
-          "settings": {
-            "question": "Does Flowlines One do the drawing for me?",
-            "answer": "Flowlines One projects a guide onto your surface. You follow the stages in the app and create the artwork by hand."
-          }
-        },
-        "faq_own_image": {
-          "type": "question",
-          "settings": {
-            "question": "Can I start with my own photo or image?",
-            "answer": "Yes. In the Flowlines app, you can choose an image, crop it, remove its background, or try a new style before you create."
-          }
-        },
-        "faq_adjust": {
-          "type": "question",
-          "settings": {
-            "question": "How do I fit a design to my surface?",
-            "answer": "Use the Flowlines app on your phone or iPad to resize the design, match your surface's proportions, and fine-tune the corners."
-          }
-        },
-        "faq_included": {
-          "type": "question",
-          "settings": {
-            "question": "What comes with Flowlines One?",
-            "answer": "The setup shown here includes the Flowlines One drawing projector, the guided drawing app, and art materials."
-          }
-        }
-      },
-      "block_order": [
-        "faq_handmade",
-        "faq_own_image",
-        "faq_adjust",
-        "faq_included"
-      ],
-      "name": "Flowlines FAQ",
-      "settings": {
-        "flow_title_desktop": 50,
-        "flow_title_mobile": 36,
-        "flow_card_desktop": 27,
-        "flow_card_mobile": 22,
-        "flow_caption_desktop": 17,
-        "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
         "flow_pad_mobile": 32,
-        "flow_pad_bottom_desktop": 40,
-        "flow_pad_bottom_mobile": 32
-      }
-    },
-    "flow_motion_reels": {
-      "type": "flow-motion-reels",
-      "disabled": true,
-      "name": "Flowlines motion reels",
-      "settings": {
-        "flow_title_desktop": 64,
-        "flow_title_mobile": 36,
-        "flow_subtitle_desktop": 22,
-        "flow_subtitle_mobile": 17,
-        "flow_card_desktop": 27,
-        "flow_card_mobile": 22,
-        "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32,
-        "flow_pad_bottom_desktop": 40,
         "flow_pad_bottom_mobile": 32
       }
     },
     "flow_community": {
       "type": "flow-community-wall",
-      "name": "Community wall",
-      "settings": {
-        "flow_title_desktop": 50,
-        "flow_title_mobile": 36,
-        "flow_card_desktop": 22,
-        "flow_card_mobile": 18,
-        "flow_caption_desktop": 14,
-        "flow_caption_mobile": 12,
-        "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32,
-        "flow_pad_bottom_desktop": 40,
-        "flow_pad_bottom_mobile": 32,
-        "heading": "What you can make",
-        "show_sample_labels": true
-      },
       "blocks": {
         "artwork_1": {
           "type": "artwork",
@@ -1161,7 +1077,91 @@
         "artwork_4",
         "artwork_5",
         "artwork_6"
-      ]
+      ],
+      "name": "Community wall",
+      "settings": {
+        "heading": "What you can make",
+        "show_sample_labels": true,
+        "flow_title_desktop": 50,
+        "flow_title_mobile": 36,
+        "flow_card_desktop": 22,
+        "flow_card_mobile": 18,
+        "flow_caption_desktop": 14,
+        "flow_caption_mobile": 12,
+        "flow_pad_desktop": 40,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32
+      }
+    },
+    "flow_faq_compact": {
+      "type": "flow-faq-compact",
+      "blocks": {
+        "faq_handmade": {
+          "type": "question",
+          "settings": {
+            "question": "Does Flowlines One do the drawing for me?",
+            "answer": "Flowlines One projects a guide onto your surface. You follow the stages in the app and create the artwork by hand."
+          }
+        },
+        "faq_own_image": {
+          "type": "question",
+          "settings": {
+            "question": "Can I start with my own photo or image?",
+            "answer": "Yes. In the Flowlines app, you can choose an image, crop it, remove its background, or try a new style before you create."
+          }
+        },
+        "faq_adjust": {
+          "type": "question",
+          "settings": {
+            "question": "How do I fit a design to my surface?",
+            "answer": "Use the Flowlines app on your phone or iPad to resize the design, match your surface's proportions, and fine-tune the corners."
+          }
+        },
+        "faq_included": {
+          "type": "question",
+          "settings": {
+            "question": "What comes with Flowlines One?",
+            "answer": "The setup shown here includes the Flowlines One drawing projector, the guided drawing app, and art materials."
+          }
+        }
+      },
+      "block_order": [
+        "faq_handmade",
+        "faq_own_image",
+        "faq_adjust",
+        "faq_included"
+      ],
+      "name": "Flowlines FAQ",
+      "settings": {
+        "flow_title_desktop": 50,
+        "flow_title_mobile": 36,
+        "flow_card_desktop": 27,
+        "flow_card_mobile": 22,
+        "flow_caption_desktop": 17,
+        "flow_caption_mobile": 15,
+        "flow_pad_desktop": 40,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32
+      }
+    },
+    "flow_motion_reels": {
+      "type": "flow-motion-reels",
+      "disabled": true,
+      "name": "Flowlines motion reels",
+      "settings": {
+        "flow_title_desktop": 64,
+        "flow_title_mobile": 36,
+        "flow_subtitle_desktop": 22,
+        "flow_subtitle_mobile": 17,
+        "flow_card_desktop": 27,
+        "flow_card_mobile": 22,
+        "flow_pad_desktop": 40,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32
+      }
     }
   },
   "order": [
