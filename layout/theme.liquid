@@ -44,9 +44,6 @@
           --fl-linen: #f6efe6;
           --fl-ink: #514b46;
           --fl-line: #e5d9cc;
-          --fl-peach: #f3dece;
-          --fl-wash: radial-gradient(ellipse 46% 58% at 9% 47%, #f3deceab, transparent 100%),
-                     radial-gradient(ellipse 42% 53% at 94% 61%, #e9d6bf91, transparent 100%);
         }
         #header-group .fl-top-ribbon, #MainContent .fl-signup, body .fl-waitlist-modal { background-color: var(--fl-ink); }
         #MainContent .fl-hero { background-color: #39332f; }
@@ -55,19 +52,12 @@
         #MainContent .fl-adjust, #MainContent .fl-app, #MainContent .fl-faq { background: var(--fl-paper); }
         #MainContent .fl-breakout .fl-breakout__backplate { background: #eee4d9 !important; }
         #MainContent .fl-breakout .fl-breakout__item:nth-child(even) .fl-breakout__backplate { background: #f2e1d4 !important; }
-        #MainContent .shopify-section .fl-film, #MainContent .shopify-section .fl-start {
-          background: var(--fl-wash), linear-gradient(var(--fl-paper), var(--fl-linen) 85%) !important;
+        #MainContent .shopify-section .fl-film, #MainContent .shopify-section .fl-start,
+        #MainContent .fl-pains, #MainContent .fl-process, #MainContent .fl-community {
+          background: var(--fl-paper) !important;
         }
         #MainContent .flow-use-cases__card, #MainContent .fl-community__card--quote { background-color: #fff; }
-        #MainContent .fl-pains {
-          background: radial-gradient(ellipse 44% 42% at 12% 38%, var(--fl-peach), transparent),
-                      radial-gradient(ellipse 44% 46% at 91% 62%, #efdfcd, transparent),
-                      linear-gradient(var(--fl-paper), #fcf4eb 45%, var(--fl-paper));
-        }
-        #MainContent .fl-process { background: linear-gradient(var(--fl-paper), var(--fl-linen) 32%, var(--fl-linen) 74%, var(--fl-paper)); }
-        #MainContent .fl-start .fl-start__card::before { background: linear-gradient(155deg, var(--fl-paper) 18%, #f0e3d5); }
-        #MainContent .fl-start .fl-start__copy { background-color: var(--fl-paper); }
-        #MainContent .fl-community { background: linear-gradient(var(--fl-paper),var(--fl-linen) 20%,var(--fl-linen) 82%,var(--fl-paper)); }
+        #MainContent .fl-start .fl-start__card::before, #MainContent .fl-start .fl-start__copy { background: var(--fl-linen); }
         #MainContent .fl-community__card--image { background-color: #faf6f0; }
         #MainContent .fl-community__card, #MainContent .fl-faq__list, #MainContent .fl-faq details { border-color: var(--fl-line); }
         #MainContent .museum12 { background-color: #eee3d4; }
