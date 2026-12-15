@@ -1,0 +1,96 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "flow-gallery-page",
+      "settings": {
+        "heading": "Gallery",
+        "intro": "A closer look at creative possibilities.",
+        "show_sample_labels": true,
+        "heading_desktop": 50,
+        "heading_mobile": 36,
+        "description_desktop": 22,
+        "description_mobile": 19,
+        "pad_top_desktop": 64,
+        "pad_bottom_desktop": 80,
+        "pad_top_mobile": 38,
+        "pad_bottom_mobile": 50
+      },
+      "blocks": {
+        "artwork_1": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-yellow-flowers.png",
+            "image_alt": "Golden flower study",
+            "description": "Golden flower study",
+            "username": "user1"
+          }
+        },
+        "artwork_2": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-thanksgiving.png",
+            "image_alt": "A painted holiday table",
+            "description": "A painted holiday table",
+            "username": "user2"
+          }
+        },
+        "artwork_3": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/1.png",
+            "image_alt": "Colorful friends",
+            "description": "Colorful friends",
+            "username": "user3"
+          }
+        },
+        "artwork_4": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-red-apple.png",
+            "image_alt": "A bright red apple",
+            "description": "A bright red apple",
+            "username": "user4"
+          }
+        },
+        "artwork_5": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-lakeside-village.png",
+            "image_alt": "Lakeside in color",
+            "description": "Lakeside in color",
+            "username": "user5"
+          }
+        },
+        "artwork_6": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-blue-rabbit.png",
+            "image_alt": "The blue rabbit",
+            "description": "The blue rabbit",
+            "username": "user6"
+          }
+        }
+      },
+      "block_order": [
+        "artwork_1",
+        "artwork_2",
+        "artwork_3",
+        "artwork_4",
+        "artwork_5",
+        "artwork_6"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

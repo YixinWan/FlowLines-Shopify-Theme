@@ -8,13 +8,13 @@
       <div class="fl-pains__track">
         {% for block in section.blocks %}
           <div class="fl-pains__pair" {{ block.shopify_attributes }}>
-            <article class="fl-pains__card fl-pains__card--problem">
+            <article class="fl-pains__card fl-pains__card--problem"><span class="fl-pains__status fl-pains__status--problem" aria-label="Problem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span>
               {% if block.settings.pain != blank %}
                 {{ block.settings.pain | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 749px) 90vw, 36vw', alt: block.settings.pain_heading }}
               {% endif %}
               <h3>{{ block.settings.pain_heading | escape }}</h3>
             </article>
-            <article class="fl-pains__card fl-pains__card--solution">
+            <article class="fl-pains__card fl-pains__card--solution"><span class="fl-pains__status fl-pains__status--solution" aria-label="Solution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg></span>
               {% if block.settings.solution != blank %}
                 {{ block.settings.solution | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 749px) 90vw, 36vw', alt: block.settings.solution_heading }}
               {% endif %}
@@ -345,3 +345,5 @@ show(0);
 @media(min-width:750px){#shopify-section-{{ section.id }} #flowlines-creation-pains{min-height:0!important;height:auto!important;display:block!important;padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop | default: 40 }}px!important}#shopify-section-{{ section.id }} #flowlines-creation-pains .fl-pains__inner{position:relative!important;min-height:0!important;gap:{{ section.settings.flow_gap_desktop | default: 24 }}px!important}}
 @media(max-width:749px){#shopify-section-{{ section.id }} #flowlines-creation-pains{min-height:0!important;height:auto!important;display:block!important;padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile | default: 32 }}px!important}#shopify-section-{{ section.id }} #flowlines-creation-pains .fl-pains__inner{gap:{{ section.settings.flow_gap_mobile | default: 24 }}px!important}}
 </style>
+
+<style>#flowlines-creation-pains .fl-pains__status{position:absolute;z-index:4;top:16px;left:16px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;box-shadow:0 5px 16px rgba(22,17,14,.18);border:1px solid rgba(255,255,255,.6)}#flowlines-creation-pains .fl-pains__status svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#flowlines-creation-pains .fl-pains__status--problem{background:#f8f7f4;color:#655e5b}#flowlines-creation-pains .fl-pains__status--solution{background:#386c53;color:#fff}@media(max-width:749px){#flowlines-creation-pains .fl-pains__status{top:12px;left:12px;width:32px;height:32px}#flowlines-creation-pains .fl-pains__status svg{width:17px;height:17px}}</style>

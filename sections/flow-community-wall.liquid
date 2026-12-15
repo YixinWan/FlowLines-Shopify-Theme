@@ -1,48 +1,63 @@
 <section id="flowlines-community" class="fl-community" aria-labelledby="fl-community-title-{{ section.id }}">
   <div class="fl-community__heading"><h2 id="fl-community-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2></div>
   {% if section.blocks.size > 0 %}
-  <div class="fl-community__viewport" aria-label="Scrolling creative inspiration gallery">
+  <div class="fl-community__viewport fl-community__viewport--desktop" aria-label="Scrolling artwork and comments">
     <div class="fl-community__columns">
       {% for column in (0..2) %}
-        <div class="fl-community__column{% if column == 1 or column == 3 %} fl-community__column--reverse{% endif %}">
+        <div class="fl-community__column{% if column == 1 %} fl-community__column--reverse{% endif %}">
           <div class="fl-community__rail">
             {% for repeat in (1..2) %}
               <div class="fl-community__set"{% if repeat == 2 %} aria-hidden="true"{% endif %}>
-                {% for item in (0..5) %}
-                  {% assign position = column | times: 4 | plus: item %}
-                  {% assign kind = position | modulo: 3 %}
-                  {% if kind == 0 %}
-                    {% assign artwork_index = position | divided_by: 3 %}
-                    {% assign artwork = section.blocks[artwork_index] %}
-                    <div class="fl-community__card fl-community__card--image">
-                      {% if artwork.settings.image != blank %}
-                        {{ artwork.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320,440,640', alt: artwork.settings.image_alt }}
-                      {% endif %}
-                      <span class="fl-community__image-label">@{{ artwork.settings.username | remove: '@' | escape }}</span>
-                    </div>
-                  {% else %}
-                    {% assign quote_index = position | divided_by: 2 | modulo: section.blocks.size %}
-                    {% assign artwork = section.blocks[quote_index] %}
-                    <div class="fl-community__card fl-community__card--quote">
-                      <span class="fl-community__quote-mark" aria-hidden="true">“</span>
-                      <p>{{ artwork.settings.comment | escape }}</p>
-                      <span class="fl-community__label">@{{ artwork.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>
-                    </div>
+                {% for block in section.blocks %}
+                  {% assign assigned_column = forloop.index0 | modulo: 3 %}
+                  {% if assigned_column == column %}
+                    {% if block.settings.image != blank %}
+                      <div class="fl-community__card fl-community__card--image"{% if repeat == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                        {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320,480,640,900', alt: block.settings.image_alt }}
+                        {% if block.settings.username != blank %}<span class="fl-community__image-label">@{{ block.settings.username | remove: '@' | escape }}</span>{% endif %}
+                      </div>
+                    {% endif %}
+                    {% if block.settings.comment != blank %}
+                      <div class="fl-community__card fl-community__card--quote">
+                        <span class="fl-community__quote-mark" aria-hidden="true">“</span>
+                        <p>{{ block.settings.comment | escape }}</p>
+                        {% if block.settings.username != blank %}<span class="fl-community__label">@{{ block.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>{% endif %}
+                      </div>
+                    {% endif %}
                   {% endif %}
                 {% endfor %}
-                {% if column < 2 %}
-                  {% assign mobile_artwork_index = column | plus: 4 %}
-                  {% assign mobile_artwork = section.blocks[mobile_artwork_index] %}
-                  {% if mobile_artwork != blank %}
-                    <div class="fl-community__card fl-community__card--image fl-community__mobile-extra">
-                      {% if mobile_artwork.settings.image != blank %}{{ mobile_artwork.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320,440,640', alt: mobile_artwork.settings.image_alt }}{% endif %}
-                      <span class="fl-community__image-label">@{{ mobile_artwork.settings.username | remove: '@' | escape }}</span>
-                    </div>
-                    <div class="fl-community__card fl-community__card--quote fl-community__mobile-extra">
-                      <span class="fl-community__quote-mark" aria-hidden="true">“</span><p>{{ mobile_artwork.settings.comment | escape }}</p><span class="fl-community__label">@{{ mobile_artwork.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>
-                    </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="fl-community__viewport fl-community__viewport--mobile" aria-label="Scrolling artwork and comments">
+    <div class="fl-community__columns">
+      {% for column in (0..1) %}
+        <div class="fl-community__column{% if column == 1 %} fl-community__column--reverse{% endif %}">
+          <div class="fl-community__rail">
+            {% for repeat in (1..2) %}
+              <div class="fl-community__set"{% if repeat == 2 %} aria-hidden="true"{% endif %}>
+                {% for block in section.blocks %}
+                  {% assign assigned_column = forloop.index0 | modulo: 2 %}
+                  {% if assigned_column == column %}
+                    {% if block.settings.image != blank %}
+                      <div class="fl-community__card fl-community__card--image"{% if repeat == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                        {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320,480,640,900', alt: block.settings.image_alt }}
+                        {% if block.settings.username != blank %}<span class="fl-community__image-label">@{{ block.settings.username | remove: '@' | escape }}</span>{% endif %}
+                      </div>
+                    {% endif %}
+                    {% if block.settings.comment != blank %}
+                      <div class="fl-community__card fl-community__card--quote">
+                        <span class="fl-community__quote-mark" aria-hidden="true">“</span>
+                        <p>{{ block.settings.comment | escape }}</p>
+                        {% if block.settings.username != blank %}<span class="fl-community__label">@{{ block.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>{% endif %}
+                      </div>
+                    {% endif %}
                   {% endif %}
-                {% endif %}
+                {% endfor %}
               </div>
             {% endfor %}
           </div>
@@ -213,7 +228,7 @@
         {
           "type": "textarea",
           "id": "comment",
-          "label": "Sample comment"
+          "label": "Comment"
         },
         {
           "type": "text",
@@ -223,7 +238,7 @@
       ]
     }
   ],
-  "max_blocks": 6
+  "max_blocks": 30
 }
 {% endschema %}
 
@@ -248,3 +263,5 @@
 </style>
 
 <style>#flowlines-community .fl-community__viewport{width:min(100%,1120px);height:614px;margin-inline:auto}#flowlines-community .fl-community__columns{grid-template-columns:repeat(3,minmax(0,1fr))}#flowlines-community .fl-community__card--image{height:258px;position:relative}#flowlines-community .fl-community__image-label{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 11px;border-radius:999px;background:rgba(47,33,27,.82);color:#fff;font-size:14px;font-weight:700;line-height:1.2;letter-spacing:.01em;box-shadow:0 3px 12px rgba(0,0,0,.14)}@media(max-width:749px){#flowlines-community .fl-community__viewport{height:461px}#flowlines-community .fl-community__columns{grid-template-columns:repeat(2,minmax(0,1fr))}#flowlines-community .fl-community__card--image{height:180px}#flowlines-community .fl-community__image-label{font-size:12px;left:8px;bottom:8px;padding:5px 8px;max-width:calc(100% - 16px)}}</style>
+
+<style>#flowlines-community .fl-community__viewport--mobile{display:none}@media(max-width:749px){#flowlines-community .fl-community__viewport--desktop{display:none}#flowlines-community .fl-community__viewport--mobile{display:block}}</style>

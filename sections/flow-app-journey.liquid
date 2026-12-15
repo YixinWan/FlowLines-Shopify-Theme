@@ -2,7 +2,7 @@
 <section class="fl-app" id="flow-app-journey-{{ section.id }}" aria-labelledby="fl-app-heading-{{ section.id }}">
   <div class="fl-app__inner">
     
-    <h2 id="fl-app-heading-{{ section.id }}">How it works</h2>
+    <h2 id="fl-app-heading-{{ section.id }}">HOW IT WORKS</h2>
     <p class="fl-app__lead"><strong class="fl-app__lead-em">Three clear steps</strong> from an idea to art you make by hand.</p>
     <div class="fl-app__steps" role="group" aria-label="Choose a step">
       <button type="button" class="fl-app__step is-active" data-step-tab="0" aria-pressed="true"><span>01</span> Choose</button>
@@ -257,3 +257,5 @@
 @media(min-width:601px) and (max-width:850px){#flow-app-journey-{{ section.id }} .fl-app__cards{width:91%;height:358px}#flow-app-journey-{{ section.id }} .fl-app__steps{width:91%}}
 @media(max-width:600px){#flow-app-journey-{{ section.id }} .fl-app__lead{margin-bottom:12px}#flow-app-journey-{{ section.id }} .fl-app__steps{margin-bottom:12px}}
 </style>
+
+<style>@media(min-width:851px){#flow-app-journey-{{ section.id }} .fl-app__cards{width:73.25%;height:clamp(300px,31.5vw,432px)}#flow-app-journey-{{ section.id }} .fl-app__steps{width:73.25%}}@media(min-width:601px) and (max-width:850px){#flow-app-journey-{{ section.id }} .fl-app__cards{width:100%;height:412px}#flow-app-journey-{{ section.id }} .fl-app__steps{width:100%}}@media(max-width:600px){#flow-app-journey-{{ section.id }} .fl-app__card{height:129px;min-height:129px}#flow-app-journey-{{ section.id }} .fl-app__card.is-active{height:449px}}</style>

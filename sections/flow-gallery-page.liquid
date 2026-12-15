@@ -1,0 +1,68 @@
+<section class="fl-gallery" aria-labelledby="fl-gallery-title-{{ section.id }}">
+  <div class="fl-gallery__inner">
+    <header class="fl-gallery__header">
+      <h1 id="fl-gallery-title-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+      {% if section.settings.intro != blank %}<p>{{ section.settings.intro | escape }}</p>{% endif %}
+    </header>
+    <div class="fl-gallery__grid">
+      {% for block in section.blocks %}
+        {% if block.settings.image != blank %}
+          <figure class="fl-gallery__artwork" {{ block.shopify_attributes }}>
+            <div class="fl-gallery__media">{{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '500,800,1100,1600', sizes: '(max-width: 749px) 100vw, 48vw', alt: block.settings.image_alt }}</div>
+            <figcaption class="fl-gallery__caption">
+              <span class="fl-gallery__description">{{ block.settings.description | escape }}</span>
+              {% if block.settings.username != blank %}<span class="fl-gallery__user">@{{ block.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>{% endif %}
+            </figcaption>
+          </figure>
+        {% elsif request.design_mode %}
+          <div class="fl-gallery__empty" {{ block.shopify_attributes }}>Choose an artwork image for this Gallery item.</div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<style>
+.fl-gallery{background:#fffaf6;color:#4b2419;padding:{{ section.settings.pad_top_desktop }}px 24px {{ section.settings.pad_bottom_desktop }}px}
+.fl-gallery__inner{max-width:1320px;margin:0 auto}
+.fl-gallery__header{text-align:center;margin:0 auto 42px}
+.fl-gallery__header h1{font-family:var(--font-heading--family,Arial,sans-serif);font-size:{{ section.settings.heading_desktop }}px;font-weight:700;line-height:1.06;letter-spacing:-.055em;margin:0;color:#4b2419}
+.fl-gallery__header p{font-size:18px;line-height:1.45;margin:14px auto 0;color:#80685f}
+.fl-gallery__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.fl-gallery__artwork{margin:0;min-width:0;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 13px 32px rgba(75,36,25,.08)}
+.fl-gallery__media{height:clamp(360px,42vw,590px);display:grid;place-items:center;background:radial-gradient(circle at 15% 14%,#fff9f1 0,transparent 42%),radial-gradient(circle at 88% 80%,#eee2d8 0,transparent 44%),#f6f0ea;overflow:hidden}
+.fl-gallery__media img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.fl-gallery__caption{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:19px 22px 22px}
+.fl-gallery__description{font-family:var(--font-heading--family,Arial,sans-serif);font-size:{{ section.settings.description_desktop }}px;font-weight:650;line-height:1.25}
+.fl-gallery__user{font-size:15px;font-weight:700;color:#a65335;white-space:nowrap}
+.fl-gallery__empty{padding:80px 24px;text-align:center;border:1px dashed #bfa89b;border-radius:20px}
+@media(max-width:749px){.fl-gallery{padding:{{ section.settings.pad_top_mobile }}px 16px {{ section.settings.pad_bottom_mobile }}px}.fl-gallery__header{margin-bottom:26px}.fl-gallery__header h1{font-size:{{ section.settings.heading_mobile }}px}.fl-gallery__header p{font-size:16px}.fl-gallery__grid{grid-template-columns:1fr;gap:18px}.fl-gallery__media{height:min(112vw,500px)}.fl-gallery__caption{padding:16px 18px 19px}.fl-gallery__description{font-size:{{ section.settings.description_mobile }}px}.fl-gallery__user{font-size:13px}}
+</style>
+{% schema %}
+{
+  "name": "Flowlines Gallery",
+  "settings": [
+    {"type":"text","id":"heading","label":"Page title","default":"Gallery"},
+    {"type":"text","id":"intro","label":"Intro","default":"A closer look at creative possibilities."},
+    {"type":"checkbox","id":"show_sample_labels","label":"Mark placeholder usernames as samples","default":true},
+    {"type":"header","content":"Typography and spacing"},
+    {"type":"range","id":"heading_desktop","label":"Title — desktop (px)","min":30,"max":80,"step":2,"default":50},
+    {"type":"range","id":"heading_mobile","label":"Title — mobile (px)","min":24,"max":52,"step":2,"default":36},
+    {"type":"range","id":"description_desktop","label":"Artwork description — desktop (px)","min":16,"max":32,"step":1,"default":22},
+    {"type":"range","id":"description_mobile","label":"Artwork description — mobile (px)","min":14,"max":28,"step":1,"default":19},
+    {"type":"range","id":"pad_top_desktop","label":"Top space — desktop (px)","min":0,"max":120,"step":2,"default":64},
+    {"type":"range","id":"pad_bottom_desktop","label":"Bottom space — desktop (px)","min":0,"max":120,"step":2,"default":80},
+    {"type":"range","id":"pad_top_mobile","label":"Top space — mobile (px)","min":0,"max":100,"step":2,"default":38},
+    {"type":"range","id":"pad_bottom_mobile","label":"Bottom space — mobile (px)","min":0,"max":100,"step":2,"default":50}
+  ],
+  "blocks": [
+    {"type":"artwork","name":"Artwork","settings":[
+      {"type":"image_picker","id":"image","label":"Artwork image"},
+      {"type":"text","id":"image_alt","label":"Image description"},
+      {"type":"text","id":"description","label":"Short artwork description"},
+      {"type":"text","id":"username","label":"Username (without @)"}
+    ]}
+  ],
+  "max_blocks":30,
+  "presets":[{"name":"Flowlines Gallery"}]
+}
+{% endschema %}
