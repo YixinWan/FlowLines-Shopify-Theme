@@ -2,7 +2,7 @@
 {% assign moves = pieces | minus: 2 | at_least: 0 %}
 {% assign duration = moves | plus: 1.4 %}
 
-<div id="walk-{{ section.id }}" class="museum12{% if pieces > 1 %} walkable{% endif %}" style="--travel:{{ duration | times: 72 }}svh">
+<div id="walk-{{ section.id }}" class="museum12{% if pieces > 1 %} walkable{% endif %}" style="--travel:{{ duration | times: 64.8 }}svh">
  <div class="fw-view">
  <div class="museum-hall" aria-hidden="true">
  <img class="museum-bg" src="{{ 'flow-museum-hall-v12.webp' | asset_url }}" width="1672" height="941" alt="" fetchpriority="high">
@@ -36,7 +36,7 @@
 .museum12 .fw-title p{font-size:clamp(13px,1.25vw,18px);margin:8px auto 0;line-height:1.35}
 .fw-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px;margin-top:32px}
 .fw-list figure{margin:0;min-width:0;text-align:center}
-.fw-frame{height:50svh;background:#fffdf6;box-sizing:border-box;border:clamp(5px,.58vw,10px) solid #402d20;padding:min(1.5vw,2.3svh);box-shadow:inset 0 0 0 2px #d1b78c,0 3px 0 #271b13,0 10px 16px #34221240,0 22px 40px #37241629}
+.fw-frame{height:45svh;background:#fffdf6;box-sizing:border-box;border:clamp(5px,.58vw,10px) solid #402d20;padding:min(1.5vw,2.3svh);box-shadow:inset 0 0 0 2px #d1b78c,0 3px 0 #271b13,0 10px 16px #34221240,0 22px 40px #37241629}
 .fw-frame img{display:block;width:100%;height:100%;object-fit:contain}
 .fw-list figcaption{margin:16px auto 0;width:fit-content;max-width:100%;padding:9px 16px;background:#fffdf5;box-shadow:0 3px 6px #41270f21;line-height:1.2;overflow-wrap:anywhere}
 .fw-list strong{display:block;font-size:var(--caption)}
@@ -46,8 +46,8 @@
 #shopify-section-{{ section.id }}:has(.museum12),main:has(.museum12){overflow:visible}
 .museum12 .fw-view{isolation:isolate}
 @media(max-width:749px){#walk-{{ section.id }}{--head:{{ section.settings.heading_mobile }}px;--caption:{{ section.settings.description_mobile }}px;--pt:{{ section.settings.pad_top_mobile }}px;--pb:{{ section.settings.pad_bottom_mobile }}px}}
-.museum12.walkable{height:calc(100svh + var(--travel));flex:none;}
-.museum12.walkable .fw-view{position:sticky;top:0;height:100svh;overflow:clip;box-sizing:border-box}
+.museum12.walkable{height:calc(90svh + var(--travel));flex:none;}
+.museum12.walkable .fw-view{position:sticky;top:0;height:90svh;overflow:clip;box-sizing:border-box}
 .walkable .museum-hall,.museum-bg,.wall-pictures{position:absolute;inset:0;width:100%;height:100%;display:block}
 .museum12 .museum-bg{object-fit:fill;max-width:none}
 .wall-pictures>div{position:absolute;left:0;top:58.7%;width:32%;height:48%;transform-origin:0 50%;border:clamp(5px,.65vw,12px) ridge #64442a;box-shadow:inset 0 0 8px #69492838,0 3px 2px #24170888,0 12px 16px #39210c66;padding:1.2vw;box-sizing:border-box;background:#fffaec}
@@ -60,10 +60,10 @@
 .museum12 .fw-cue{position:absolute;left:50%;bottom:clamp(14px,var(--pb),7svh);transform:translateX(-50%);padding:10px 20px;border-radius:22px;background:#342416c9;color:white;white-space:nowrap;font-size:14px}
 .walkable .fw-list{position:absolute;inset:0;display:flex;align-items:center;gap:0;margin:0;opacity:0;transform:translateY(6%) scale(.74)}
 .walkable figure{flex:0 0 50%;box-sizing:border-box;padding:0 3%;position:relative}
-.walkable .fw-frame{height:min(50svh,47vw);border-style:ridge;border-color:#64442a}
+.walkable .fw-frame{height:min(45svh,47vw);border-style:ridge;border-color:#64442a}
 .walkable figcaption{position:absolute;left:6%;right:6%;margin:1.7svh auto 0;max-width:88%;padding:8px 12px}
 .walkable .fw-list strong{font-size:min(var(--caption),3svh)}
-@media(max-width:749px){.walkable .fw-frame{height:min(44svh,66vw)}.walkable figure{padding:0 1.6%}.walkable figcaption{padding:6px;left:2%;right:2%;max-width:96%}.walkable .fw-list strong{font-size:min(var(--caption),4vw)}.walkable .fw-list span{font-size:12px}}
+@media(max-width:749px){.walkable .fw-frame{height:min(39.6svh,66vw)}.walkable figure{padding:0 1.6%}.walkable figcaption{padding:6px;left:2%;right:2%;max-width:96%}.walkable .fw-list strong{font-size:min(var(--caption),4vw)}.walkable .fw-list span{font-size:12px}}
 .museum12 .fw-opening{text-align:center}
 .museum12.walkable .fw-opening{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:linear-gradient(180deg,rgba(22,14,9,.42),rgba(22,14,9,.58) 52%,rgba(22,14,9,.37));pointer-events:none}
 .museum12.walkable .fw-opening p{font:400 min(clamp(29px,4.1vw,74px),7.5svh)/1.12 Georgia,serif;letter-spacing:-.028em;text-wrap:balance;width:min(86%,23em);margin:0;color:#fffaf0;text-shadow:0 2px 18px #20100273}
@@ -130,7 +130,7 @@
   "name": "Flowlines Gallery",
   "settings": [
     {"type":"text","id":"heading","label":"Page title","default":"Gallery"},
-    {"type":"text","id":"intro","label":"Opening message","default":"Every piece you make is one of a kind and worth treasuring."},
+    {"type":"text","id":"intro","label":"Opening message","default":"One of a kind, and meant to be treasured."},
     {"type":"checkbox","id":"show_sample_labels","label":"Mark placeholder usernames as samples","default":true},
     {"type":"header","content":"Typography and spacing"},
     {"type":"range","id":"heading_desktop","label":"Title — desktop (px)","min":30,"max":80,"step":2,"default":50},
