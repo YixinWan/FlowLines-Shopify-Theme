@@ -47,15 +47,24 @@
         }
         #header-group .fl-top-ribbon, #MainContent .fl-signup, body .fl-waitlist-modal { background-color: var(--fl-ink); }
         #MainContent .fl-hero { background-color: #39332f; }
-        #MainContent .flow-trust { background-color: var(--fl-linen); border-color: var(--fl-line); }
-        #MainContent .fl-breakout, #MainContent .flow-use-cases, #MainContent .fl-personal,
-        #MainContent .fl-adjust, #MainContent .fl-app, #MainContent .fl-faq { background: var(--fl-paper); }
+        {% if template.name == 'index' %}
+        /* One continuous wash sized to the full page, independent of section heights. */
+        #MainContent {
+          background:
+            radial-gradient(ellipse 86% 15% at 0% 18%, #e8d5b99e, transparent 100%),
+            radial-gradient(ellipse 90% 17% at 100% 44%, #ead8bfb8, transparent 100%),
+            radial-gradient(ellipse 84% 15% at 4% 69%, #e5d0b2a6, transparent 100%),
+            radial-gradient(ellipse 95% 14% at 98% 94%, #ebd9bfa8, transparent 100%),
+            linear-gradient(180deg, #fffcf7, #f6eddf 19%, #fffcf7 32%, #f7eee1 46%, #fffdf8 57%, #f5ebdc 71%, #fffcf7 83%, #f5ebdd);
+        }
+        #MainContent .flow-trust { border-color: var(--fl-line); }
+        #MainContent .shopify-section :is(.flow-trust, .fl-breakout, .fl-film, .flow-use-cases,
+          .fl-pains, .fl-personal, .fl-process, .fl-adjust, .fl-start, .fl-app, .fl-community, .fl-faq) {
+          background: transparent !important;
+        }
+        {% endif %}
         #MainContent .fl-breakout .fl-breakout__backplate { background: #eee4d9 !important; }
         #MainContent .fl-breakout .fl-breakout__item:nth-child(even) .fl-breakout__backplate { background: #f2e1d4 !important; }
-        #MainContent .shopify-section .fl-film, #MainContent .shopify-section .fl-start,
-        #MainContent .fl-pains, #MainContent .fl-process, #MainContent .fl-community {
-          background: var(--fl-paper) !important;
-        }
         #MainContent .flow-use-cases__card, #MainContent .fl-community__card--quote { background-color: #fff; }
         #MainContent .fl-start .fl-start__card::before, #MainContent .fl-start .fl-start__copy { background: var(--fl-linen); }
         #MainContent .fl-community__card--image { background-color: #faf6f0; }
