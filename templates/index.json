@@ -447,7 +447,7 @@
       ],
       "name": "Community wall",
       "settings": {
-        "scroll_speed": 150,
+        "scroll_speed": 200,
         "gallery_label": "Visit the gallery",
         "heading": "What Our Testers Made and Said",
         "show_sample_labels": true,
