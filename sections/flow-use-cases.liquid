@@ -77,14 +77,39 @@ if(!image.complete)image.addEventListener('load',alignBeam,{once:true});
 window.addEventListener('resize',alignBeam,{passive:true});
 const compact=window.matchMedia('(max-width:850px)');
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-if(compact.matches||reduced.matches||!('IntersectionObserver' in window)){cards.forEach(card=>card.classList.add('is-lit'));return}
-cards[0].classList.add('is-lit');
-root.classList.add('is-scanning');
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.add('is-lit');observer.unobserve(entry.target)}
-}),{threshold:.25,rootMargin:'-10% 0px -18% 0px'});
-cards.slice(1).forEach(card=>observer.observe(card));
-compact.addEventListener?.('change',event=>{if(event.matches){root.classList.remove('is-scanning');cards.forEach(card=>card.classList.add('is-lit'))}alignBeam()});
+const clamp=n=>Math.max(0,Math.min(1,n));
+const smooth=n=>n*n*(3-2*n);
+cards.forEach(c=>c.classList.add('is-lit'));
+function paint(){
+ if(!root.isConnected){window.removeEventListener('scroll',paint);window.removeEventListener('resize',alignBeam);window.removeEventListener('resize',paint);return}
+ const h=window.innerHeight;
+ const y=list.getBoundingClientRect().top;
+ const positions=cards.map(c=>y+c.offsetTop);
+ const simple=compact.matches||reduced.matches;
+ const lens=stage.getBoundingClientRect().top+parseFloat(stage.style.getPropertyValue('--flow-lens-y')||'0');
+ const end=Math.max(.54*h,Math.min(.68*h,lens+.27*h));
+ const start=Math.min(.91*h,end+Math.min(215,.26*h));
+ cards.forEach((card,i)=>{
+  const p=simple||i===0?1:clamp((start-positions[i])/(start-end));
+  const v=smooth(p),copy=smooth(clamp((p-.15)/.85));
+  card.style.setProperty('--reveal',v.toFixed(3));
+  card.style.setProperty('--letter',copy.toFixed(3));
+  card.style.setProperty('--gleam',(4*v*(1-v)).toFixed(3));
+ });
+}
+paint();
+window.addEventListener('scroll',paint,{passive:true});
+window.addEventListener('resize',paint,{passive:true});
+reduced.addEventListener('change',paint);
+const resize=new ResizeObserver(()=>{alignBeam();paint()});
+resize.observe(list);resize.observe(stage);
+const cleanup=event=>{
+ if(!event.target.contains(root))return;
+ resize.disconnect();reduced.removeEventListener('change',paint);
+ window.removeEventListener('scroll',paint);window.removeEventListener('resize',alignBeam);window.removeEventListener('resize',paint);
+ document.removeEventListener('shopify:section:unload',cleanup);
+};
+document.addEventListener('shopify:section:unload',cleanup);
 })();
 </script>
 {% schema %}
@@ -329,3 +354,12 @@ compact.addEventListener?.('change',event=>{if(event.matches){root.classList.rem
 </style>
 
 <style>#flow-values-{{ section.id }} .flow-use-cases__card{border:0}</style>
+
+<style>
+@media(min-width:851px) and (prefers-reduced-motion:no-preference){
+ #flow-values-{{ section.id }} .flow-use-cases__list{position:relative}
+ #flow-values-{{ section.id }} .flow-use-cases__card.is-lit{opacity:var(--reveal,1);transform:translateY(calc((1 - var(--reveal,1)) * 15px));transition:opacity .14s linear,transform .19s ease-out;box-shadow:0 10px 32px #6943240d}
+ #flow-values-{{ section.id }} .flow-use-cases__card::after{content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;opacity:var(--gleam,0);background:linear-gradient(104deg,#ffdd923d,transparent 72%);box-shadow:0 0 36px #ffdb975c;transition:opacity .16s}
+ #flow-values-{{ section.id }} .flow-use-cases__copy{opacity:var(--letter,1);transform:translateX(calc((1 - var(--letter,1)) * -9px));transition:opacity .2s,transform .24s ease-out}
+}
+</style>
