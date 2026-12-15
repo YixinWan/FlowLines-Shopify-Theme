@@ -196,7 +196,7 @@
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32,
         "beam_lens_x": 74,
-        "beam_lens_y": 26
+        "beam_lens_y": 24
       }
     },
     "flow_creation_pains": {
@@ -250,7 +250,7 @@
         "flow_subtitle_mobile": 17,
         "flow_card_desktop": 27,
         "flow_card_mobile": 22,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 60,
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 50,
         "flow_pad_bottom_mobile": 50,
@@ -279,7 +279,7 @@
         "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 60,
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
@@ -308,7 +308,7 @@
         "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 60,
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
@@ -333,8 +333,8 @@
         "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
-        "flow_pad_bottom_desktop": 40,
+        "flow_pad_desktop": 60,
+        "flow_pad_bottom_desktop": 20,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
       }
@@ -349,8 +349,8 @@
         "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 56,
-        "flow_pad_bottom_desktop": 56,
+        "flow_pad_desktop": 60,
+        "flow_pad_bottom_desktop": 60,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
       }
@@ -367,7 +367,7 @@
         "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 60,
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
@@ -1002,7 +1002,7 @@
         "padding-block-start": 24,
         "padding-block-end": 44,
         "show_sample_disclaimer": false,
-        "flow_title_desktop": 50,
+        "flow_title_desktop": 40,
         "flow_title_mobile": 36,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
@@ -1080,15 +1080,15 @@
       ],
       "name": "Community wall",
       "settings": {
-        "heading": "What you can make",
+        "heading": "What testers make and say",
         "show_sample_labels": true,
-        "flow_title_desktop": 50,
+        "flow_title_desktop": 44,
         "flow_title_mobile": 36,
         "flow_card_desktop": 22,
         "flow_card_mobile": 18,
         "flow_caption_desktop": 14,
         "flow_caption_mobile": 12,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 60,
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
