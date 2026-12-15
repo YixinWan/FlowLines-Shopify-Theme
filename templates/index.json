@@ -1036,6 +1036,7 @@
     },
     "flow_motion_reels": {
       "type": "flow-motion-reels",
+      "disabled": true,
       "name": "Flowlines motion reels",
       "settings": {
         "flow_title_desktop": 64,
@@ -1079,8 +1080,8 @@
     "flow_starter_cards",
     "flow_app_journey",
     "carousel_74ccmQ",
+    "flow_community",
     "flow_faq_compact",
-    "flow_motion_reels",
-    "flow_community"
+    "flow_motion_reels"
   ]
 }
