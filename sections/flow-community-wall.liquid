@@ -1,14 +1,6 @@
 <section id="flowlines-community" class="fl-community" aria-labelledby="fl-community-title-{{ section.id }}">
-  <div class="fl-community__heading">
-    <div>
-      <span class="fl-community__eyebrow">THE FLOWLINES COMMUNITY</span>
-      <h2 id="fl-community-title-{{ section.id }}">Made for the joy of creating.</h2>
-      <p>Little thoughts on the joy of making things by hand.</p>
-    </div>
-    <span class="fl-community__sample">Illustrative sentiments · Not actual customer testimonials</span>
-  </div>
-  {% assign art_names = 'flowlines-artwork-yellow-flowers.png|flowlines-artwork-thanksgiving.png|flowlines-artwork-colorful-friends.png|flowlines-artwork-red-apple.png|flowlines-artwork-lakeside-village.png|flowlines-artwork-blue-rabbit.png' | split: '|' %}
-  {% assign lines = 'I love the feeling of making something with my own hands!|This makes painting feel so much less intimidating.|The colors and little details make me smile.|I could spend hours getting lost in creating.|Such a lovely way to unwind after a long day.|Seeing an idea come to life on paper feels magical.|I never thought getting started could feel this fun.|I would love to share this creative moment with friends.' | split: '|' %}
+  <div class="fl-community__heading"><h2 id="fl-community-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2></div>
+  {% if section.blocks.size > 0 %}
   <div class="fl-community__viewport" aria-label="Scrolling creative inspiration gallery">
     <div class="fl-community__columns">
       {% for column in (0..3) %}
@@ -18,23 +10,37 @@
               <div class="fl-community__set"{% if repeat == 2 %} aria-hidden="true"{% endif %}>
                 {% for item in (0..3) %}
                   {% assign position = column | times: 4 | plus: item %}
-                  {% assign photo_index = position | modulo: 6 %}
-                  {% assign phrase_index = position | modulo: 8 %}
-                  {% assign image_name = art_names[photo_index] %}
-                  {% assign phrase = lines[phrase_index] %}
-                  {% assign is_image = position | modulo: 4 %}
-                  {% if is_image == 0 %}
+                  {% assign kind = position | modulo: 3 %}
+                  {% if kind == 0 %}
+                    {% assign artwork_index = position | divided_by: 3 %}
+                    {% assign artwork = section.blocks[artwork_index] %}
                     <div class="fl-community__card fl-community__card--image">
-                      <img src="{{ image_name | file_url }}" alt="Flowlines creative artwork preview" loading="lazy" width="440" height="440">
+                      {% if artwork.settings.image != blank %}
+                        {{ artwork.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320,440,640', alt: artwork.settings.image_alt }}
+                      {% endif %}
                     </div>
                   {% else %}
+                    {% assign quote_index = position | divided_by: 2 | modulo: section.blocks.size %}
+                    {% assign artwork = section.blocks[quote_index] %}
                     <div class="fl-community__card fl-community__card--quote">
                       <span class="fl-community__quote-mark" aria-hidden="true">“</span>
-                      <p>{{ phrase }}</p>
-                      <span class="fl-community__label">Illustrative quote</span>
+                      <p>{{ artwork.settings.comment | escape }}</p>
+                      <span class="fl-community__label">@{{ artwork.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>
                     </div>
                   {% endif %}
                 {% endfor %}
+                {% if column < 2 %}
+                  {% assign mobile_artwork_index = column | plus: 4 %}
+                  {% assign mobile_artwork = section.blocks[mobile_artwork_index] %}
+                  {% if mobile_artwork != blank %}
+                    <div class="fl-community__card fl-community__card--image fl-community__mobile-extra">
+                      {% if mobile_artwork.settings.image != blank %}{{ mobile_artwork.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320,440,640', alt: mobile_artwork.settings.image_alt }}{% endif %}
+                    </div>
+                    <div class="fl-community__card fl-community__card--quote fl-community__mobile-extra">
+                      <span class="fl-community__quote-mark" aria-hidden="true">“</span><p>{{ mobile_artwork.settings.comment | escape }}</p><span class="fl-community__label">@{{ mobile_artwork.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>
+                    </div>
+                  {% endif %}
+                {% endif %}
               </div>
             {% endfor %}
           </div>
@@ -42,8 +48,10 @@
       {% endfor %}
     </div>
   </div>
+  {% endif %}
 </section>
 <style>
+.fl-community__mobile-extra{display:none!important}
 .fl-community{padding:100px max(20px,calc((100vw - 1400px)/2));background:#fff;color:#252b2e;overflow:hidden}
 .fl-community__heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:40px}
 .fl-community__eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:#de8062}
@@ -66,13 +74,25 @@
 .fl-community__label{font-size:11px;letter-spacing:.04em;color:#999}
 @keyframes fl-community-up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @keyframes fl-community-down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-@media(max-width:749px){.fl-community{padding:64px 0 68px}.fl-community__heading{padding:0 20px;display:block;margin-bottom:25px}.fl-community h2{font-size:36px}.fl-community__heading p{font-size:15px}.fl-community__sample{display:block;margin-top:16px}.fl-community__viewport{height:480px}.fl-community__columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px}.fl-community__column:nth-child(n+3){display:none}.fl-community__set{gap:10px;padding-bottom:10px}.fl-community__card{border-radius:14px}.fl-community__card--image{height:180px}.fl-community__card--quote{min-height:160px;padding:17px}.fl-community__card--quote p{font-size:17px}.fl-community__quote-mark{font-size:35px}}
+@media(max-width:749px){.fl-community__mobile-extra{display:flex!important}.fl-community{padding:64px 0 68px}.fl-community__heading{padding:0 20px;display:block;margin-bottom:25px}.fl-community h2{font-size:36px}.fl-community__heading p{font-size:15px}.fl-community__sample{display:block;margin-top:16px}.fl-community__viewport{height:480px}.fl-community__columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px}.fl-community__column:nth-child(n+3){display:none}.fl-community__set{gap:10px;padding-bottom:10px}.fl-community__card{border-radius:14px}.fl-community__card--image{height:180px}.fl-community__card--quote{min-height:160px;padding:17px}.fl-community__card--quote p{font-size:17px}.fl-community__quote-mark{font-size:35px}}
 @media(prefers-reduced-motion:reduce){.fl-community__rail,.fl-community__column--reverse .fl-community__rail{animation:none;transform:none}.fl-community__viewport{overflow:auto;mask-image:none}}
 </style>
 {% schema %}
 {
   "name": "Community wall",
   "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Centered heading",
+      "default": "Made to create. Made to share."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sample_labels",
+      "label": "Mark usernames as samples",
+      "default": true
+    },
     {
       "type": "header",
       "content": "Typography and spacing"
@@ -94,24 +114,6 @@
       "max": 52,
       "step": 2,
       "default": 36
-    },
-    {
-      "type": "range",
-      "id": "flow_subtitle_desktop",
-      "label": "Heading description — desktop (px)",
-      "min": 16,
-      "max": 36,
-      "step": 1,
-      "default": 22
-    },
-    {
-      "type": "range",
-      "id": "flow_subtitle_mobile",
-      "label": "Heading description — mobile (px)",
-      "min": 14,
-      "max": 26,
-      "step": 1,
-      "default": 17
     },
     {
       "type": "range",
@@ -152,7 +154,16 @@
     {
       "type": "range",
       "id": "flow_pad_desktop",
-      "label": "Top and bottom space — desktop (px)",
+      "label": "Top space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_bottom_desktop",
+      "label": "Bottom space — desktop (px)",
       "min": 20,
       "max": 100,
       "step": 2,
@@ -161,7 +172,16 @@
     {
       "type": "range",
       "id": "flow_pad_mobile",
-      "label": "Top and bottom space — mobile (px)",
+      "label": "Top space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_bottom_mobile",
+      "label": "Bottom space — mobile (px)",
       "min": 20,
       "max": 80,
       "step": 2,
@@ -172,12 +192,55 @@
     {
       "name": "Community wall"
     }
-  ]
+  ],
+  "blocks": [
+    {
+      "type": "artwork",
+      "name": "Artwork and comment",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Artwork image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image description"
+        },
+        {
+          "type": "textarea",
+          "id": "comment",
+          "label": "Sample comment"
+        },
+        {
+          "type": "text",
+          "id": "username",
+          "label": "Username (without @)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6
 }
 {% endschema %}
 
 <style>
 @media(min-width:750px){#shopify-section-{{ section.id }} .fl-community h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__heading p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__card--quote p{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__label{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
 @media(max-width:749px){#shopify-section-{{ section.id }} .fl-community h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__heading p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__card--quote p{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__label{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
-@media(min-width:750px){#shopify-section-{{ section.id }} .fl-community{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-community{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-community{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-community{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile | default: 32 }}px!important}}
+</style>
+
+<style>
+#flowlines-community .fl-community__heading{display:block;text-align:center;margin-bottom:30px}
+#flowlines-community .fl-community__heading h2{font-family:var(--font-heading--family,Arial,sans-serif);font-weight:700;line-height:1.06;letter-spacing:-.055em;color:#4b2419;margin:0}
+#flowlines-community .fl-community__viewport{height:512px}
+#flowlines-community .fl-community__columns{gap:16px}
+#flowlines-community .fl-community__set{gap:16px;padding-bottom:16px}
+#flowlines-community .fl-community__card{border-radius:18px}
+#flowlines-community .fl-community__card--image{height:206px}
+#flowlines-community .fl-community__card--quote{min-height:160px;padding:22px}
+#flowlines-community .fl-community__quote-mark{font-size:38px}
+#flowlines-community .fl-community__card--quote p{margin:11px 0 16px}
+@media(max-width:749px){#flowlines-community .fl-community__viewport{height:384px}#flowlines-community .fl-community__columns{gap:8px}#flowlines-community .fl-community__set{gap:8px;padding-bottom:8px}#flowlines-community .fl-community__card--image{height:144px}#flowlines-community .fl-community__card--quote{min-height:128px;padding:14px}#flowlines-community .fl-community__heading{margin-bottom:22px}}
 </style>

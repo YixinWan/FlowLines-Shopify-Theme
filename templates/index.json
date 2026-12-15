@@ -21,7 +21,11 @@
         "flow_title_desktop": 66,
         "flow_title_mobile": 32,
         "flow_subtitle_desktop": 23,
-        "flow_subtitle_mobile": 18
+        "flow_subtitle_mobile": 18,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_desktop": 40,
+        "flow_pad_bottom_mobile": 32,
+        "flow_pad_mobile": 32
       }
     },
     "flow_trust_marquee": {
@@ -39,7 +43,9 @@
         "flow_text_desktop": 14,
         "flow_text_mobile": 14,
         "flow_pad_desktop": 17,
-        "flow_pad_mobile": 27
+        "flow_pad_mobile": 27,
+        "flow_pad_bottom_desktop": 17,
+        "flow_pad_bottom_mobile": 27
       }
     },
     "flow_breakout_gallery": {
@@ -80,7 +86,9 @@
         "flow_caption_desktop": 18,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_video_showcase": {
@@ -96,7 +104,9 @@
         "flow_subtitle_desktop": 22,
         "flow_subtitle_mobile": 17,
         "flow_pad_desktop": 56,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 56,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_email_signup": {
@@ -118,7 +128,9 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 24
+        "flow_pad_mobile": 24,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 24
       }
     },
     "flow_use_cases": {
@@ -182,7 +194,9 @@
         "flow_pad_desktop": 40,
         "flow_pad_mobile": 32,
         "beam_lens_x": 75,
-        "beam_lens_y": 20
+        "beam_lens_y": 20,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_creation_pains": {
@@ -239,7 +253,9 @@
         "flow_pad_desktop": 40,
         "flow_pad_mobile": 50,
         "flow_gap_desktop": 24,
-        "flow_gap_mobile": 24
+        "flow_gap_mobile": 24,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 50
       }
     },
     "flow_personalization": {
@@ -264,7 +280,9 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_process": {
@@ -291,7 +309,9 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_adjust": {
@@ -314,7 +334,9 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_starter_cards": {
@@ -328,7 +350,9 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 56,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 56,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_app_journey": {
@@ -344,7 +368,9 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "carousel_74ccmQ": {
@@ -498,7 +524,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>Golden flower study</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -583,7 +609,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>A painted holiday table</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -668,7 +694,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>Colorful friends</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -753,7 +779,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>A bright red apple</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -838,7 +864,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>Lakeside in color</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -923,7 +949,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>The blue rabbit</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -981,7 +1007,9 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_faq_compact": {
@@ -1031,7 +1059,9 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_motion_reels": {
@@ -1046,7 +1076,9 @@
         "flow_card_desktop": 27,
         "flow_card_mobile": 22,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_community": {
@@ -1055,15 +1087,81 @@
       "settings": {
         "flow_title_desktop": 64,
         "flow_title_mobile": 36,
-        "flow_subtitle_desktop": 22,
-        "flow_subtitle_mobile": 17,
-        "flow_card_desktop": 27,
-        "flow_card_mobile": 22,
-        "flow_caption_desktop": 17,
-        "flow_caption_mobile": 15,
+        "flow_card_desktop": 22,
+        "flow_card_mobile": 18,
+        "flow_caption_desktop": 14,
+        "flow_caption_mobile": 12,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
-      }
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_bottom_mobile": 32,
+        "heading": "Made to create. Made to share.",
+        "show_sample_labels": true
+      },
+      "blocks": {
+        "artwork_1": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-yellow-flowers.png",
+            "image_alt": "Flowlines artwork 1",
+            "comment": "The flowers were so satisfying to make.",
+            "username": "user1"
+          }
+        },
+        "artwork_2": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-thanksgiving.png",
+            "image_alt": "Flowlines artwork 2",
+            "comment": "This made our table feel personal.",
+            "username": "user2"
+          }
+        },
+        "artwork_3": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-colorful-friends.png",
+            "image_alt": "Flowlines artwork 3",
+            "comment": "Choosing the bright colors was my favorite part.",
+            "username": "user3"
+          }
+        },
+        "artwork_4": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-red-apple.png",
+            "image_alt": "Flowlines artwork 4",
+            "comment": "I enjoyed painting this little apple.",
+            "username": "user4"
+          }
+        },
+        "artwork_5": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-lakeside-village.png",
+            "image_alt": "Flowlines artwork 5",
+            "comment": "The landscape came together step by step.",
+            "username": "user5"
+          }
+        },
+        "artwork_6": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-blue-rabbit.png",
+            "image_alt": "Flowlines artwork 6",
+            "comment": "The rabbit's details made me smile.",
+            "username": "user6"
+          }
+        }
+      },
+      "block_order": [
+        "artwork_1",
+        "artwork_2",
+        "artwork_3",
+        "artwork_4",
+        "artwork_5",
+        "artwork_6"
+      ]
     }
   },
   "order": [
