@@ -237,7 +237,9 @@
         "flow_card_desktop": 27,
         "flow_card_mobile": 22,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 50
+        "flow_pad_mobile": 50,
+        "flow_gap_desktop": 24,
+        "flow_gap_mobile": 24
       }
     },
     "flow_personalization": {
@@ -973,6 +975,7 @@
         "icons_shape": "circle",
         "padding-block-start": 24,
         "padding-block-end": 44,
+        "show_sample_disclaimer": false,
         "flow_title_desktop": 50,
         "flow_title_mobile": 36,
         "flow_caption_desktop": 17,
@@ -1033,7 +1036,6 @@
     },
     "flow_motion_reels": {
       "type": "flow-motion-reels",
-      "disabled": true,
       "name": "Flowlines motion reels",
       "settings": {
         "flow_title_desktop": 64,
@@ -1048,7 +1050,6 @@
     },
     "flow_community": {
       "type": "flow-community-wall",
-      "disabled": true,
       "name": "Community wall",
       "settings": {
         "flow_title_desktop": 64,
