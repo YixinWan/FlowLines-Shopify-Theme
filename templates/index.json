@@ -134,6 +134,30 @@
         "flow_pad_bottom_mobile": 24
       }
     },
+    "flow_email_signup_6hKxrx": {
+      "type": "flow-email-signup",
+      "name": "Flowlines email signup",
+      "settings": {
+        "eyebrow": "THE EARLY CIRCLE",
+        "heading": "Join the Flowlines waitlist.",
+        "intro": "Be among the first to create with Flowlines One and help shape what comes next.",
+        "benefit_2": "A chance to be selected for free early product testing, with a product sent to you",
+        "benefit_3": "Special early-member pricing when Flowlines One launches",
+        "benefit_4": "Invitation to the official Flowlines Facebook group",
+        "email_placeholder": "Enter your email",
+        "button_label": "Join waitlist",
+        "flow_title_desktop": 50,
+        "flow_title_mobile": 30,
+        "flow_subtitle_desktop": 20,
+        "flow_subtitle_mobile": 17,
+        "flow_caption_desktop": 20,
+        "flow_caption_mobile": 15,
+        "flow_pad_desktop": 50,
+        "flow_pad_bottom_desktop": 50,
+        "flow_pad_mobile": 24,
+        "flow_pad_bottom_mobile": 24
+      }
+    },
     "flow_use_cases": {
       "type": "flow-use-cases",
       "blocks": {
@@ -1185,6 +1209,7 @@
     "flow_process",
     "flow_adjust",
     "flow_starter_cards",
+    "flow_email_signup_6hKxrx",
     "flow_app_journey",
     "flow_community",
     "carousel_74ccmQ",
