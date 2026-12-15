@@ -1085,7 +1085,7 @@
       "type": "flow-community-wall",
       "name": "Community wall",
       "settings": {
-        "flow_title_desktop": 64,
+        "flow_title_desktop": 50,
         "flow_title_mobile": 36,
         "flow_card_desktop": 22,
         "flow_card_mobile": 18,
@@ -1095,7 +1095,7 @@
         "flow_pad_mobile": 32,
         "flow_pad_bottom_desktop": 40,
         "flow_pad_bottom_mobile": 32,
-        "heading": "Made to create. Made to share.",
+        "heading": "What you can make",
         "show_sample_labels": true
       },
       "blocks": {
