@@ -97,7 +97,7 @@
         "flow_title_mobile": 36,
         "flow_subtitle_desktop": 22,
         "flow_subtitle_mobile": 17,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 56,
         "flow_pad_mobile": 32
       }
     },
@@ -182,7 +182,9 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "beam_lens_x": 75,
+        "beam_lens_y": 20
       }
     },
     "flow_creation_pains": {
