@@ -53,7 +53,7 @@
 <script>
 (()=>{const dialog=document.getElementById('FlowlinesWaitlistDialog-{{ section.id }}');if(!dialog||dialog.dataset.ready)return;dialog.dataset.ready='1';
 const open=()=>{if(!dialog.open){dialog.showModal();dialog.querySelector('input[type=email]')?.focus()}};
-document.addEventListener('click',event=>{const trigger=event.target.closest('[data-flow-waitlist-open]');if(!trigger)return;event.preventDefault();open()});
+document.addEventListener('click',event=>{const trigger=event.target.closest('[data-flow-waitlist-open]');if(!trigger)return;if(matchMedia('(max-width:749px)').matches&&dialog!==document.querySelector('.fl-waitlist-modal'))return;event.preventDefault();open()});
 dialog.querySelector('.fl-waitlist-modal__close')?.addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 dialog.querySelector('form')?.addEventListener('submit',()=>{try{sessionStorage.setItem('flow-waitlist-popup-return','1')}catch(e){}});
@@ -246,4 +246,20 @@ try{if(sessionStorage.getItem('flow-waitlist-popup-return')==='1'){sessionStorag
 @media(min-width:750px){#shopify-section-{{ section.id }} .fl-signup h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-signup .fl-signup__copy p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-signup .fl-signup__benefits li{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
 @media(max-width:749px){#shopify-section-{{ section.id }} .fl-signup h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-signup .fl-signup__copy p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-signup .fl-signup__benefits li{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
 @media(min-width:750px){#shopify-section-{{ section.id }} .fl-signup{padding-top:{{ section.settings.flow_pad_desktop | default: 24 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop | default: 24 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-signup{padding-top:{{ section.settings.flow_pad_mobile | default: 24 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile | default: 24 }}px!important}}
+</style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-signup{padding-inline:20px}
+#shopify-section-{{ section.id }} .fl-signup .fl-signup__inner{grid-template-columns:minmax(0,1fr);gap:18px}
+#shopify-section-{{ section.id }} .fl-signup .fl-signup__copy h2{white-space:normal!important;margin:9px 0 12px;line-height:1.1}
+#shopify-section-{{ section.id }} .fl-signup__copy p{line-height:1.45}
+#shopify-section-{{ section.id }} .fl-signup__benefits li{padding:10px 0 10px 19px;line-height:1.45}
+#shopify-section-{{ section.id }} .fl-signup__fields{flex-wrap:wrap;border-radius:12px;padding:4px;gap:4px}
+#shopify-section-{{ section.id }} .fl-signup__fields input,#shopify-section-{{ section.id }} .fl-signup__fields button{box-sizing:border-box;min-height:46px;padding:0 14px;font-size:16px;max-width:100%;border-radius:9px}
+#shopify-section-{{ section.id }} .fl-signup__fields input{min-width:0}
+#shopify-section-{{ section.id }} .fl-signup__fields button{white-space:normal}
+#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
+#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
+}
 </style>

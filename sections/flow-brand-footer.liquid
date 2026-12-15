@@ -87,3 +87,22 @@ try{if(sessionStorage.getItem('flow-waitlist-popup-return')==='1'){sessionStorag
 {% schema %}
 {"name":"Flowlines brand footer","settings":[],"presets":[{"name":"Flowlines brand footer"}]}
 {% endschema %}
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-footer{padding:23px 18px}
+#shopify-section-{{ section.id }} .fl-footer .fl-footer__inner{gap:12px;flex-wrap:nowrap}
+#shopify-section-{{ section.id }} .fl-footer__brand{min-width:0}
+#shopify-section-{{ section.id }} .fl-footer__brand .fl-footer__logo{width:min(41vw,205px);max-width:100%}
+#shopify-section-{{ section.id }} .fl-footer .fl-footer__join{min-height:46px;margin:0;gap:6px;padding:12px clamp(10px,3.2vw,18px);font-size:14px}
+#shopify-section-{{ section.id }} .fl-footer__brand p{font-size:12px;line-height:1.4;margin:9px 0 0}
+body .fl-waitlist-modal{max-height:85dvh;overscroll-behavior:contain;width:calc(100% - 24px);margin:auto;border-radius:18px}
+body .fl-waitlist-modal__shell{padding:42px 18px 18px;gap:15px;grid-template-columns:minmax(0,1fr)}
+body .fl-waitlist-modal__intro h2{font-size:28px;margin:8px 0 10px}
+body .fl-waitlist-modal__intro p{font-size:16px}
+body .fl-waitlist-modal .fl-signup__benefits li{padding:9px 0 9px 18px}
+body .fl-waitlist-modal .fl-signup__fields{display:grid;grid-template-columns:minmax(0,1fr);margin-top:12px;gap:4px}
+body .fl-waitlist-modal .fl-signup__fields input,body .fl-waitlist-modal .fl-signup__fields button{min-height:46px;font-size:16px;width:100%;box-sizing:border-box}
+body .fl-waitlist-modal__close{top:6px;right:8px}
+}
+</style>

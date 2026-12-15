@@ -158,3 +158,15 @@
 @media(max-width:749px){#shopify-section-{{ section.id }} .fl-faq h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-faq .fl-faq summary{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-faq .fl-faq__answer{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
 @media(min-width:750px){#shopify-section-{{ section.id }} .fl-faq{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-faq{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile | default: 32 }}px!important}}
 </style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-faq{padding-inline:18px}
+#shopify-section-{{ section.id }} .fl-faq h2{margin:0 auto 18px}
+#shopify-section-{{ section.id }} .fl-faq .fl-faq__list summary{gap:14px;padding:17px 0;font-size:min({{ section.settings.flow_card_mobile }}px,5vw)!important;line-height:1.32}
+#shopify-section-{{ section.id }} .fl-faq summary span{flex:none}
+#shopify-section-{{ section.id }} .fl-faq .fl-faq__answer{padding:0 6px 18px 0;line-height:1.55;overflow-wrap:anywhere}
+#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
+#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
+}
+</style>

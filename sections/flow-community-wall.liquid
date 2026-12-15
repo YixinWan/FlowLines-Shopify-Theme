@@ -287,3 +287,25 @@
 <style>#flowlines-community .fl-community__viewport{width:min(100%,1120px);height:614px;margin-inline:auto}#flowlines-community .fl-community__columns{grid-template-columns:repeat(3,minmax(0,1fr))}#flowlines-community .fl-community__card--image{height:258px;position:relative}#flowlines-community .fl-community__image-label{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 11px;border-radius:999px;background:rgba(47,33,27,.82);color:#fff;font-size:14px;font-weight:700;line-height:1.2;letter-spacing:.01em;box-shadow:0 3px 12px rgba(0,0,0,.14)}@media(max-width:749px){#flowlines-community .fl-community__viewport{height:461px}#flowlines-community .fl-community__columns{grid-template-columns:repeat(2,minmax(0,1fr))}#flowlines-community .fl-community__card--image{height:180px}#flowlines-community .fl-community__image-label{font-size:12px;left:8px;bottom:8px;padding:5px 8px;max-width:calc(100% - 16px)}}</style>
 
 <style>#flowlines-community .fl-community__viewport--mobile{display:none}@media(max-width:749px){#flowlines-community .fl-community__viewport--desktop{display:none}#flowlines-community .fl-community__viewport--mobile{display:block}}</style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-community .fl-community__heading{margin:0 auto 18px;padding-inline:16px}
+#shopify-section-{{ section.id }} .fl-community .fl-community__viewport--mobile{height:clamp(380px,58svh,530px)}
+#shopify-section-{{ section.id }} .fl-community .fl-community__columns{padding-inline:12px;gap:10px}
+#shopify-section-{{ section.id }} .fl-community .fl-community__set{gap:10px;padding-bottom:10px}
+#shopify-section-{{ section.id }} .fl-community .fl-community__card{border-radius:15px;min-width:0}
+#shopify-section-{{ section.id }} .fl-community .fl-community__card--image{height:clamp(150px,47vw,270px)}
+#shopify-section-{{ section.id }} .fl-community .fl-community__card--quote{padding:14px 12px;min-height:130px;overflow-wrap:anywhere}
+#shopify-section-{{ section.id }} .fl-community .fl-community__card--quote p{margin:7px 0 11px;line-height:1.28;text-wrap:pretty}
+#shopify-section-{{ section.id }} .fl-community .fl-community__quote-mark{font-size:28px}
+#shopify-section-{{ section.id }} .fl-community .fl-community__label{color:#73645b;letter-spacing:0}
+#shopify-section-{{ section.id }} .fl-community .fl-art-link{margin-top:12px}
+#shopify-section-{{ section.id }} .fl-community .fl-community__viewport--mobile:active .fl-community__rail{animation-play-state:paused}
+#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
+#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+#shopify-section-{{ section.id }} .fl-community__viewport--mobile:hover:not(:active):not(:focus-within) .fl-community__rail{animation-play-state:running}
+}
+}
+</style>

@@ -158,12 +158,16 @@ assign fg = section.settings[fk]
   }
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let last=0,raf=0;
+  const phoneRail=matchMedia('(max-width:749px)');
+  let touchUntil=0;
+  rail.addEventListener('touchstart',()=>{if(phoneRail.matches)touchUntil=Infinity},{passive:true});
+  for(const end of ['touchend','touchcancel'])rail.addEventListener(end,()=>{touchUntil=performance.now()+2400},{passive:true});
   const limit=()=>rail.children[original.length].offsetLeft-rail.children[0].offsetLeft;
   function tick(t){
     if(!root.isConnected){cancelAnimationFrame(raf);return}
-    if(!reduced.matches&&!document.hidden){
+    if(!reduced.matches&&!document.hidden&&(!phoneRail.matches||t>=touchUntil)){
       const elapsed=Math.min(t-last,40);
-      rail.scrollLeft+=elapsed*.067;
+      rail.scrollLeft+=elapsed*(phoneRail.matches ? .043:.067);
       if(rail.scrollLeft>=limit())rail.scrollLeft-=limit();
     }
     last=t;raf=requestAnimationFrame(tick);
@@ -546,4 +550,20 @@ assign fg = section.settings[fk]
 <style>
 #shopify-section-{{ section.id }} .fl-breakout__gallery{padding-top:28px;padding-bottom:26px}
 @media(max-width:720px){#shopify-section-{{ section.id }} .fl-breakout__gallery{padding-top:22px;padding-bottom:22px}}
+</style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-breakout__inner{padding-inline:0}
+#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__intro{padding-inline:18px}
+#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__gallery{gap:6px;padding:12px 6px 16px;overscroll-behavior-x:contain}
+#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item:nth-child(n){--rise:0px;flex-basis:min(77vw,340px)}
+#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__stage{height:min(81vw,365px)}
+#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item .fl-breakout__caption{width:92%;margin:0 auto!important;text-align:center}
+#shopify-section-{{ section.id }} .fl-breakout__caption h3{margin:0 0 5px;line-height:1.15}
+#shopify-section-{{ section.id }} .fl-breakout__caption p{margin:0;line-height:1.4}
+#shopify-section-{{ section.id }} .fl-breakout .fl-art-link{margin-top:4px}
+#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
+#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
+}
 </style>

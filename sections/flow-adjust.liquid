@@ -316,3 +316,23 @@
 <style>@media(min-width:681px){#flow-adjust-{{ section.id }} .fl-adjust__surfaces{right:-2.5%;bottom:83px}#flow-adjust-{{ section.id }} .fl-adjust__note{margin-top:-28px}}</style>
 
 <style>@media(min-width:681px){#flow-adjust-{{ section.id }} .fl-adjust__surfaces{bottom:33px}#flow-adjust-{{ section.id }} .fl-adjust__features{margin-top:0;padding-top:0}}</style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-adjust{padding-inline:18px}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__stage{display:block;max-width:500px;margin:auto;padding-bottom:0}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__header{margin-bottom:20px}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__main{width:100%;margin:0;aspect-ratio:1.65;border-radius:18px}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__note{width:100%;max-width:none;margin:12px 0 0;gap:10px;line-height:1.4}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__features{display:grid;grid-template-columns:1fr;margin:0;padding:21px 0 0;gap:13px}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__feature{gap:14px}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__icon{width:46px;height:46px;flex-basis:46px;border-radius:13px}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__icon svg{width:31px;height:31px}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__feature h3{line-height:1.2;margin:0;font-size:min({{ section.settings.flow_card_mobile }}px,5.2vw)!important}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__surfaces{position:relative;inset:auto;width:96%;height:clamp(86px,29vw,142px);margin:20px auto 6px}
+#shopify-section-{{ section.id }} .fl-adjust .fl-adjust__surface{border-width:3px;border-radius:12px}
+#shopify-section-{{ section.id }} .fl-adjust :is(.fl-adjust__main,.fl-adjust__feature,.fl-adjust__surface){opacity:1}
+#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
+#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
+}
+</style>

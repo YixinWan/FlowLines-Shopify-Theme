@@ -265,3 +265,24 @@
 </style>
 
 <style>@media(min-width:851px){#flow-app-journey-{{ section.id }} .fl-app__cards{width:73.25%;height:clamp(300px,31.5vw,432px)}#flow-app-journey-{{ section.id }} .fl-app__steps{width:73.25%}}@media(min-width:601px) and (max-width:850px){#flow-app-journey-{{ section.id }} .fl-app__cards{width:100%;height:412px}#flow-app-journey-{{ section.id }} .fl-app__steps{width:100%}}@media(max-width:600px){#flow-app-journey-{{ section.id }} .fl-app__card{height:129px;min-height:129px}#flow-app-journey-{{ section.id }} .fl-app__card.is-active{height:449px}}</style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-app{padding-inline:16px}
+#shopify-section-{{ section.id }} .fl-app .fl-app__inner{max-width:490px;margin:auto}
+#shopify-section-{{ section.id }} .fl-app .fl-app__steps{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+#shopify-section-{{ section.id }} .fl-app .fl-app__step{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:14px;min-width:0;gap:4px;min-height:58px;padding:5px 0}
+#shopify-section-{{ section.id }} .fl-app .fl-app__step span{font-size:12px;line-height:1.1;height:auto;width:auto}
+#shopify-section-{{ section.id }} .fl-app .fl-app__cards{flex-direction:column;gap:10px;width:100%;height:auto}
+#shopify-section-{{ section.id }} .fl-app .fl-app__cards .fl-app__card{flex:none;height:88px;min-height:88px;transition:height .4s ease;border-radius:16px}
+#shopify-section-{{ section.id }} .fl-app .fl-app__cards .fl-app__card.is-active{height:clamp(315px,92vw,422px)}
+#shopify-section-{{ section.id }} .fl-app .fl-app__content{left:16px;right:16px;bottom:16px}
+#shopify-section-{{ section.id }} .fl-app .fl-app__content h3{line-height:1.16;margin:0;text-wrap:balance}
+#shopify-section-{{ section.id }} .fl-app .fl-app__card:not(.is-active) .fl-app__content p{margin:0;max-height:0;overflow:hidden}
+#shopify-section-{{ section.id }} .fl-app .fl-app__card:not(.is-active) .fl-app__shade{background:linear-gradient(transparent,#180c07d4)}
+#shopify-section-{{ section.id }} .fl-app .fl-app__card.is-active .fl-app__content p{max-height:none;margin:8px 40px 0 0;line-height:1.35}
+#shopify-section-{{ section.id }} .fl-app .fl-app__expand{width:32px;height:32px}
+#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
+#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
+}
+</style>

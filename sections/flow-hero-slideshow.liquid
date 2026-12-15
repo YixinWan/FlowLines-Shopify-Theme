@@ -198,3 +198,15 @@
 </style>
 
 <style>@media(min-width:750px){#flow-hero-{{ section.id }} .fl-hero__content{padding-top:{{ section.settings.flow_pad_desktop }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop }}px!important}}@media(max-width:749px){#flow-hero-{{ section.id }} .fl-hero__content{padding-top:{{ section.settings.flow_pad_mobile }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile }}px!important}}</style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-hero{max-height:82svh;min-height:460px}
+#shopify-section-{{ section.id }} .fl-hero .fl-hero__content{padding-inline:clamp(18px,5vw,32px);justify-content:flex-end;box-sizing:border-box}
+#shopify-section-{{ section.id }} .fl-hero .fl-hero__shade{background:linear-gradient(0deg,#1b100cd9 0%,#20120e91 33%,#170f0714 77%)}
+#shopify-section-{{ section.id }} .fl-hero h1{margin-bottom:12px;line-height:1.08;text-wrap:balance}
+#shopify-section-{{ section.id }} .fl-hero p{margin-bottom:20px;line-height:1.38;max-width:34ch;text-wrap:pretty}
+#shopify-section-{{ section.id }} .fl-hero .fl-hero__cta{padding:14px 24px;min-height:48px;gap:24px}
+#shopify-section-{{ section.id }} .fl-hero .fl-hero__image{object-position:67% center}
+}
+</style>

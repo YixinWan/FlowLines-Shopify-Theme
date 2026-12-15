@@ -177,3 +177,13 @@
 @media(min-width:750px){#shopify-section-{{ section.id }} .flow-trust__wordmark{font-size:{{ section.settings.flow_text_desktop | default: 14 | times: 1.2857 | round }}px!important}}
 @media(max-width:749px){#shopify-section-{{ section.id }} .flow-trust__wordmark{font-size:{{ section.settings.flow_text_mobile | default: 14 | times: 1.2857 | round }}px!important}}
 </style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .flow-trust__group{gap:18px;padding-inline:12px}
+#shopify-section-{{ section.id }} .flow-trust__item img{max-height:25px;width:auto}
+#shopify-section-{{ section.id }} .flow-trust__item{line-height:1.25}
+#shopify-section-{{ section.id }} .flow-trust__track{align-items:center}
+#shopify-section-{{ section.id }} .flow-trust__item{min-height:26px}
+}
+</style>

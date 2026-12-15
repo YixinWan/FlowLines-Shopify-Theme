@@ -284,3 +284,19 @@
 </style>
 
 <style>#flow-process-{{ section.id }} .fl-process__media h3{background:#4b2419;color:#fff;box-shadow:0 4px 14px rgba(38,18,12,.25)}</style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-process{padding-inline:16px}
+#shopify-section-{{ section.id }} .fl-process .fl-process__header{margin-bottom:20px}
+#shopify-section-{{ section.id }} .fl-process .fl-process__grid{flex-direction:column;width:100%;max-width:480px;height:auto;margin-inline:auto;gap:12px}
+#shopify-section-{{ section.id }} .fl-process .fl-process__grid .fl-process__card{opacity:1;transform:none;width:100%;flex:none;height:auto;min-height:0;border-radius:18px}
+#shopify-section-{{ section.id }} .fl-process .fl-process__card .fl-process__media{flex:none;height:clamp(96px,27vw,132px);transition:height .4s ease}
+#shopify-section-{{ section.id }} .fl-process .fl-process__card.is-active .fl-process__media{height:clamp(215px,70vw,340px)}
+#shopify-section-{{ section.id }} .fl-process .fl-process__card .fl-process__media h3{top:12px;left:12px;padding:8px 13px;max-width:calc(100% - 24px);font-size:min({{ section.settings.flow_card_mobile }}px,5vw)!important;line-height:1.2;text-wrap:balance}
+#shopify-section-{{ section.id }} .fl-process .fl-process__card>p{margin:0;padding:11px 14px;line-height:1.38}
+#shopify-section-{{ section.id }} .fl-process__card:focus-within{outline:2px solid #aa603f;outline-offset:2px}
+#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
+#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
+}
+</style>
