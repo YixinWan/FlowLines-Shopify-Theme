@@ -18,7 +18,7 @@
         "text_1": "An intelligent drawing assistant that helps beginners create original artwork on paper.",
         "flow_height_desktop": 800,
         "flow_height_mobile": 592,
-        "flow_title_desktop": 66,
+        "flow_title_desktop": 70,
         "flow_title_mobile": 32,
         "flow_subtitle_desktop": 23,
         "flow_subtitle_mobile": 18,
@@ -77,16 +77,16 @@
         "image_6": "shopify://shop_images/flow-orange-phone-art.jpg",
         "title_6": "Color everywhere",
         "caption_6": "A phone case made personal.",
-        "flow_title_desktop": 50,
+        "flow_title_desktop": 46,
         "flow_title_mobile": 36,
         "flow_subtitle_desktop": 22,
         "flow_subtitle_mobile": 17,
-        "flow_card_desktop": 24,
+        "flow_card_desktop": 22,
         "flow_card_mobile": 22,
         "flow_caption_desktop": 18,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 60,
-        "flow_pad_bottom_desktop": 20,
+        "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
       }
@@ -99,7 +99,7 @@
         "video": "shopify://files/videos/flowlines-video-draft.mp4",
         "heading": "Less Screen Time. More Me Time.",
         "description": "See how Flowlines One brings a little more creativity into your everyday life.",
-        "flow_title_desktop": 50,
+        "flow_title_desktop": 46,
         "flow_title_mobile": 36,
         "flow_subtitle_desktop": 22,
         "flow_subtitle_mobile": 17,
@@ -166,7 +166,7 @@
         "more_ways": {
           "type": "use_case",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_rxam3krxam3krxam.jpg",
+            "image": "shopify://shop_images/807c5bb1d3c0_a_bright_warm_sunlit_tabletop_still_life_of_pain.png",
             "image_alt": "Hand-painted tote bag, ceramic mug and plate, phone case, wooden keychain and paper artwork",
             "heading": "More ways to create",
             "description": "Try different images, styles, and surfaces without the pressure."
@@ -183,13 +183,13 @@
       "settings": {
         "heading": "What You Can Do with Flowlines One",
         "subtitle": "Easy to start. Fun to explore. Meaningful to keep.",
-        "flow_title_desktop": 50,
+        "flow_title_desktop": 54,
         "flow_title_mobile": 36,
-        "flow_subtitle_desktop": 22,
+        "flow_subtitle_desktop": 30,
         "flow_subtitle_mobile": 17,
-        "flow_card_desktop": 27,
+        "flow_card_desktop": 30,
         "flow_card_mobile": 22,
-        "flow_caption_desktop": 17,
+        "flow_caption_desktop": 18,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 60,
         "flow_pad_bottom_desktop": 40,
@@ -324,10 +324,6 @@
         "feature_1": "Resize in seconds",
         "feature_2": "Match your canvas ratio",
         "feature_3": "Fine-tune the corners",
-        "surface_1": "shopify://shop_images/Gemini_Generated_Image_8ijht18ijht18ijh.jpg",
-        "surface_2": "shopify://shop_images/Gemini_Generated_Image_uhb3ihuhb3ihuhb3.jpg",
-        "surface_3": "shopify://shop_images/Gemini_Generated_Image_q4jiggq4jiggq4ji.jpg",
-        "surface_4": "shopify://shop_images/Gemini_Generated_Image_ywvqbeywvqbeywvq.jpg",
         "note": "All controls are done in the Flowlines app on your phone or iPad.",
         "flow_title_desktop": 50,
         "flow_title_mobile": 36,
@@ -371,6 +367,88 @@
         "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
+        "flow_pad_desktop": 60,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32
+      }
+    },
+    "flow_community": {
+      "type": "flow-community-wall",
+      "blocks": {
+        "artwork_1": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-yellow-flowers.png",
+            "image_alt": "Flowlines artwork 1",
+            "comment": "The flowers were so satisfying to make.",
+            "username": "user1"
+          }
+        },
+        "artwork_2": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-thanksgiving.png",
+            "image_alt": "Flowlines artwork 2",
+            "comment": "This made our table feel personal.",
+            "username": "user2"
+          }
+        },
+        "artwork_3": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-colorful-friends.png",
+            "image_alt": "Flowlines artwork 3",
+            "comment": "Choosing the bright colors was my favorite part.",
+            "username": "user3"
+          }
+        },
+        "artwork_4": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-red-apple.png",
+            "image_alt": "Flowlines artwork 4",
+            "comment": "I enjoyed painting this little apple.",
+            "username": "user4"
+          }
+        },
+        "artwork_5": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-lakeside-village.png",
+            "image_alt": "Flowlines artwork 5",
+            "comment": "The landscape came together step by step.",
+            "username": "user5"
+          }
+        },
+        "artwork_6": {
+          "type": "artwork",
+          "settings": {
+            "image": "shopify://shop_images/flowlines-artwork-blue-rabbit.png",
+            "image_alt": "Flowlines artwork 6",
+            "comment": "The rabbit's details made me smile.",
+            "username": "user6"
+          }
+        }
+      },
+      "block_order": [
+        "artwork_1",
+        "artwork_2",
+        "artwork_3",
+        "artwork_4",
+        "artwork_5",
+        "artwork_6"
+      ],
+      "name": "Community wall",
+      "settings": {
+        "heading": "What Our Testers Made and Said",
+        "show_sample_labels": true,
+        "flow_title_desktop": 44,
+        "flow_title_mobile": 36,
+        "flow_card_desktop": 22,
+        "flow_card_mobile": 18,
+        "flow_caption_desktop": 14,
+        "flow_caption_mobile": 12,
         "flow_pad_desktop": 60,
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
@@ -1016,88 +1094,6 @@
         "flow_pad_bottom_mobile": 32
       }
     },
-    "flow_community": {
-      "type": "flow-community-wall",
-      "blocks": {
-        "artwork_1": {
-          "type": "artwork",
-          "settings": {
-            "image": "shopify://shop_images/flowlines-artwork-yellow-flowers.png",
-            "image_alt": "Flowlines artwork 1",
-            "comment": "The flowers were so satisfying to make.",
-            "username": "user1"
-          }
-        },
-        "artwork_2": {
-          "type": "artwork",
-          "settings": {
-            "image": "shopify://shop_images/flowlines-artwork-thanksgiving.png",
-            "image_alt": "Flowlines artwork 2",
-            "comment": "This made our table feel personal.",
-            "username": "user2"
-          }
-        },
-        "artwork_3": {
-          "type": "artwork",
-          "settings": {
-            "image": "shopify://shop_images/flowlines-artwork-colorful-friends.png",
-            "image_alt": "Flowlines artwork 3",
-            "comment": "Choosing the bright colors was my favorite part.",
-            "username": "user3"
-          }
-        },
-        "artwork_4": {
-          "type": "artwork",
-          "settings": {
-            "image": "shopify://shop_images/flowlines-artwork-red-apple.png",
-            "image_alt": "Flowlines artwork 4",
-            "comment": "I enjoyed painting this little apple.",
-            "username": "user4"
-          }
-        },
-        "artwork_5": {
-          "type": "artwork",
-          "settings": {
-            "image": "shopify://shop_images/flowlines-artwork-lakeside-village.png",
-            "image_alt": "Flowlines artwork 5",
-            "comment": "The landscape came together step by step.",
-            "username": "user5"
-          }
-        },
-        "artwork_6": {
-          "type": "artwork",
-          "settings": {
-            "image": "shopify://shop_images/flowlines-artwork-blue-rabbit.png",
-            "image_alt": "Flowlines artwork 6",
-            "comment": "The rabbit's details made me smile.",
-            "username": "user6"
-          }
-        }
-      },
-      "block_order": [
-        "artwork_1",
-        "artwork_2",
-        "artwork_3",
-        "artwork_4",
-        "artwork_5",
-        "artwork_6"
-      ],
-      "name": "Community wall",
-      "settings": {
-        "heading": "What testers make and say",
-        "show_sample_labels": true,
-        "flow_title_desktop": 44,
-        "flow_title_mobile": 36,
-        "flow_card_desktop": 22,
-        "flow_card_mobile": 18,
-        "flow_caption_desktop": 14,
-        "flow_caption_mobile": 12,
-        "flow_pad_desktop": 60,
-        "flow_pad_bottom_desktop": 40,
-        "flow_pad_mobile": 32,
-        "flow_pad_bottom_mobile": 32
-      }
-    },
     "flow_faq_compact": {
       "type": "flow-faq-compact",
       "blocks": {
@@ -1138,13 +1134,13 @@
       ],
       "name": "Flowlines FAQ",
       "settings": {
-        "flow_title_desktop": 50,
+        "flow_title_desktop": 44,
         "flow_title_mobile": 36,
         "flow_card_desktop": 27,
         "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 60,
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32
@@ -1181,8 +1177,8 @@
     "flow_adjust",
     "flow_starter_cards",
     "flow_app_journey",
-    "carousel_74ccmQ",
     "flow_community",
+    "carousel_74ccmQ",
     "flow_faq_compact",
     "flow_motion_reels"
   ]
