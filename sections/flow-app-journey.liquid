@@ -2,7 +2,7 @@
 <section class="fl-app" id="flow-app-journey-{{ section.id }}" aria-labelledby="fl-app-heading-{{ section.id }}">
   <div class="fl-app__inner">
     
-    <h2 id="fl-app-heading-{{ section.id }}">HOW IT WORKS</h2>
+    <h2 id="fl-app-heading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
     <p class="fl-app__lead"><strong class="fl-app__lead-em">Three clear steps</strong> from an idea to art you make by hand.</p>
     <div class="fl-app__steps" role="group" aria-label="Choose a step">
       <button type="button" class="fl-app__step is-active" data-step-tab="0" aria-pressed="true"><span>01</span> Choose</button>
@@ -100,6 +100,12 @@
 {
   "name": "Flowlines app journey",
   "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "HOW IT WORKS"
+    },
     {
       "type": "header",
       "content": "Typography and spacing"

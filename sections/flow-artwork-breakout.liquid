@@ -16,7 +16,13 @@ assign fg = section.settings[fk]
 {% if i == 4 and img != blank %}<div class="fl-breakout__denim-detail" aria-hidden="true">{{ img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350,500,700', sizes: '240px', alt: '' }}</div>{% endif %}
 {% if i == 1 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-canvas-tote-cutout-v2.png?v=1796113043" loading="lazy" width="1000" height="1000" alt=""></div>{% elsif i == 5 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-paper-artwork-cutout.png?v=1796113053" loading="lazy" width="1000" height="1000" alt=""></div>{% elsif fg != blank %}<div class="fl-breakout__cutout">{{ fg | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 720px) 87vw, 38vw', alt: '' }}</div>{% endif %}{% endif %}</div>
 <div class="fl-breakout__caption"><h3>{{ section.settings[tk] | escape }}</h3><p>{{ section.settings[ck] | escape }}</p></div></article>
-{% endfor %}</div></div></section>
+{% endfor %}</div></div>{% if section.settings.gallery_label != blank %}<div class="fl-art-link"><a href="{{ routes.root_url }}pages/gallery">{{ section.settings.gallery_label | escape }} <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>{% endif %}
+</section>
+<style>
+#shopify-section-{{ section.id }} .fl-art-link{text-align:center;margin-top:6px}
+#shopify-section-{{ section.id }} .fl-art-link a{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:11px 23px;min-height:46px;color:#572f20;background:#fffaf4;border:1px solid #bc9278;border-radius:50px;text-decoration:none;font-size:16px;font-weight:650;line-height:1.35;transition:background .25s,color .25s}
+#shopify-section-{{ section.id }} .fl-art-link a:is(:hover,:focus-visible){background:#572f20;color:white}
+</style>
 <style>
 .fl-breakout{background:#fffcf7;color:#302b28;padding:90px 0 72px;overflow:hidden}.fl-breakout__inner{max-width:1480px;margin:auto;padding:0 clamp(20px,4vw,58px)}
 .fl-breakout__intro{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:20px}.fl-breakout__intro small{font-size:12px;font-weight:700;letter-spacing:.2em;color:#987363}
@@ -169,6 +175,12 @@ assign fg = section.settings[fk]
 {
   "name": "Breakout gallery",
   "settings": [
+    {
+      "type": "text",
+      "id": "gallery_label",
+      "label": "Gallery button text",
+      "default": "Explore the gallery"
+    },
     {
       "type": "textarea",
       "id": "heading",
