@@ -83,8 +83,8 @@
         "heading_mobile": 36,
         "description_desktop": 22,
         "description_mobile": 19,
-        "pad_top_desktop": 50,
-        "pad_bottom_desktop": 120,
+        "pad_top_desktop": 30,
+        "pad_bottom_desktop": 38,
         "pad_top_mobile": 38,
         "pad_bottom_mobile": 36
       }
