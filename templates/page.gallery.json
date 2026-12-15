@@ -11,19 +11,6 @@
   "sections": {
     "main": {
       "type": "flow-gallery-page",
-      "settings": {
-        "heading": "Gallery",
-        "intro": "Every piece you make is one of a kind and worth treasuring.",
-        "show_sample_labels": true,
-        "heading_desktop": 50,
-        "heading_mobile": 36,
-        "description_desktop": 22,
-        "description_mobile": 19,
-        "pad_top_desktop": 64,
-        "pad_bottom_desktop": 80,
-        "pad_top_mobile": 38,
-        "pad_bottom_mobile": 50
-      },
       "blocks": {
         "artwork_1": {
           "type": "artwork",
@@ -87,7 +74,20 @@
         "artwork_4",
         "artwork_5",
         "artwork_6"
-      ]
+      ],
+      "settings": {
+        "heading": "Gallery",
+        "intro": "Every piece you make is one of a kind and worth treasuring.",
+        "show_sample_labels": true,
+        "heading_desktop": 50,
+        "heading_mobile": 36,
+        "description_desktop": 22,
+        "description_mobile": 19,
+        "pad_top_desktop": 50,
+        "pad_bottom_desktop": 120,
+        "pad_top_mobile": 38,
+        "pad_bottom_mobile": 36
+      }
     }
   },
   "order": [
