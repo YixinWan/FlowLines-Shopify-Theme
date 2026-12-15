@@ -1,92 +1,166 @@
-<section class="fl-gallery" aria-labelledby="fl-gallery-title-{{ section.id }}">
-  <div class="fl-gallery__inner">
-    <header class="fl-gallery__header">
-      <h1 id="fl-gallery-title-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
-      {% if section.settings.intro != blank %}<p>{{ section.settings.intro | escape }}</p>{% endif %}
-    </header>
-    <flow-exhibition class="fl-gallery__grid">
-      {% for block in section.blocks %}
-        {% if block.settings.image != blank %}
-          <div class="fl-bay"><figure class="fl-gallery__artwork" {{ block.shopify_attributes }}>
-            <div class="fl-room" aria-hidden="true"><div class="fl-floor"></div><div class="fl-wall"></div></div>
-            <div class="fl-gallery__media" style="--ratio:{{ block.settings.image.aspect_ratio | default: 1 }}">{{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '500,800,1100,1600', sizes: '(max-width: 749px) 100vw, 80vw', alt: block.settings.image_alt }}</div>
-            <figcaption class="fl-gallery__caption">
-              <span class="fl-gallery__description">{{ block.settings.description | escape }}</span>
-              {% if block.settings.username != blank %}<span class="fl-gallery__user">@{{ block.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>{% endif %}
-            </figcaption>
-          </figure></div>
-        {% elsif request.design_mode %}
-          <div class="fl-gallery__empty" {{ block.shopify_attributes }}>Choose an artwork image for this Gallery item.</div>
-        {% endif %}
-      {% endfor %}
-    </flow-exhibition>
+<flow-art-walk id="walk-{{ section.id }}" aria-label="{{ section.settings.heading | escape }}">
+ <div class="fw-view">
+  <div class="fw-room" aria-hidden="true">
+   <svg viewBox="0 0 1000 600" preserveAspectRatio="none" width="100%" height="100%">
+    <defs>
+     <linearGradient id="plaster{{ section.id }}"><stop stop-color="#ccbda8"/><stop offset=".33" stop-color="#ede3d3"/><stop offset=".5" stop-color="#a69986"/><stop offset=".67" stop-color="#e5d9c5"/><stop offset="1" stop-color="#bfaf98"/></linearGradient>
+     <linearGradient id="stone{{ section.id }}" x2="0" y2="1"><stop stop-color="#938575"/><stop offset=".42" stop-color="#cdbca4"/><stop offset="1" stop-color="#e4d6c1"/></linearGradient>
+     <radialGradient id="glow{{ section.id }}"><stop stop-color="#fffef3" stop-opacity=".96"/><stop offset="1" stop-color="#fff5d9" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1000" height="600" fill="url(#plaster{{ section.id }})"/>
+    <path d="M0 0H1000L560 254H440Z" fill="#ede6da"/>
+    <path d="M95 0L455 254M905 0L545 254" stroke="#bcb09e" stroke-width="5"/>
+    <path d="M99 0L456 254M901 0L544 254" stroke="#fffcdf" stroke-width="3"/>
+    <path d="M0 146L440 272M1000 146L560 272M237 146V414M763 146V414M355 211V354M645 211V354" fill="none" stroke="#554127" opacity=".11"/>
+    {% for side in (0..1) %}
+    <g {% if side == 1 %}transform="translate(1000 0) scale(-1 1)"{% endif %}>
+     <ellipse cx="125" cy="270" rx="173" ry="230" fill="url(#glow{{ section.id }})"/>
+     <ellipse cx="303" cy="281" rx="92" ry="135" fill="url(#glow{{ section.id }})"/>
+     <ellipse cx="392" cy="285" rx="47" ry="73" fill="url(#glow{{ section.id }})"/>
+     <path d="M0 513L440 316V325L0 535Z" fill="#84715b"/>
+     <path d="M0 513L440 316" stroke="#fff9e9" stroke-width="3"/>
+     <g fill="#594f42"><rect x="169" y="50" width="16" height="18" rx="4"/><rect x="308" y="151" width="10" height="12" rx="3"/><rect x="385" y="205" width="6" height="8" rx="2"/></g>
+     <path d="M170 67h14M308 162h10M385 212h6" stroke="#fff7d5" stroke-width="3"/>
+    </g>
+    {% endfor %}
+    <path d="M0 531L440 323H560L1000 531V600H0Z" fill="url(#stone{{ section.id }})"/>
+    <g stroke="#705c47" stroke-opacity=".24" fill="none">
+     <path d="M-160 600L492 323M85 600L495 323M300 600L498 323M500 600V323M700 600L502 323M915 600L505 323M1160 600L508 323M0 549H1000M147 462H853M273 402H727M347 367H653M390 347H610M418 333H582"/>
+    </g>
+    <ellipse cx="500" cy="462" rx="204" ry="210" fill="url(#glow{{ section.id }})" opacity=".52"/>
+    <path d="M440 254H560V323H440Z" fill="#a89983"/>
+    <path d="M478 323V286a22 22 0 0 1 44 0V323Z" fill="#665847"/>
+    <path d="M485 323V287a15 15 0 0 1 30 0V323Z" fill="#fff9df"/>
+   </svg>
   </div>
-</section>
-<style>
-.fl-gallery{background:#f7f3eb;color:#49271b;padding-block:{{ section.settings.pad_top_desktop }}px {{ section.settings.pad_bottom_desktop }}px}
-.fl-gallery__header{text-align:center;padding:0 18px 36px}
-.fl-gallery__header h1{font:700 {{ section.settings.heading_desktop }}px/1.06 var(--font-heading--family,Arial,sans-serif);letter-spacing:-.055em;margin:0;color:inherit}
-.fl-gallery__header p{margin:12px auto 0;font-size:18px;color:#745647}
-.fl-gallery__grid{display:block;counter-reset:piece}
-.fl-bay{counter-increment:piece;--paint:#ded4c4;--side:#b0a391;--dir:1}
-.fl-bay:nth-child(even){--dir:-1}
-.fl-bay:nth-child(3n+2){--paint:#b6bdb1;--side:#78857a}
-.fl-bay:nth-child(3n){--paint:#dbb7a1;--side:#a37761}
-.fl-gallery__artwork{margin:0;isolation:isolate;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.6svh,26px);min-height:86svh;padding:5svh 0 9svh;overflow:hidden;background:var(--paint);perspective:1050px}
-.fl-room,.fl-wall,.fl-floor{position:absolute;inset:0;pointer-events:none}
-.fl-room{z-index:-1;inset-inline:-16%;background:linear-gradient(90deg,var(--side),var(--paint) 26% 74%,var(--side));transform-origin:center 45%;transform:translate3d(calc(var(--dir) * var(--shift,0vw)),0,var(--wall-z,0px))}
-.fl-wall{inset:0 19% 13%;background:radial-gradient(ellipse 45% 105% at 50% 0%,#fffcebde,transparent 95%),linear-gradient(90deg,#38200921,transparent 12% 88%,#38200921),var(--paint);box-shadow:0 8px 22px #38241238,inset 0 -5px #fff6; border-bottom:2px solid #55402e55}
-.fl-wall:before{content:"";position:absolute;inset:0;background:linear-gradient(113deg,transparent 35%,#fff2 47%,transparent 58%);opacity:.65}
-.fl-floor{top:87%;background:repeating-linear-gradient(0deg,#66442e22 0 1px,transparent 1px 35px),repeating-linear-gradient(90deg,#70492d25 0 1px,transparent 1px 9%),linear-gradient(#ac9077,#dec9b1);transform-origin:top;transform:perspective(260px) rotateX(61deg);height:50%}
-.fl-gallery__media{position:relative;box-sizing:content-box;flex:none;width:min(68vw,calc(51svh * var(--ratio)),930px);aspect-ratio:var(--ratio);background:#fffdf7;--mat:clamp(10px,1.6vw,26px);padding:var(--mat);border:clamp(5px,.62vw,11px) solid #493324;box-shadow:inset 0 0 0 2px #d8c7a5,0 2px 0 #291e13,0 9px 12px #27190d45,0 25px 45px #27190d30;transform:translate3d(calc(var(--dir) * var(--shift,0vw)),0,var(--frame-z,0px)) rotateY(var(--tilt,0deg));transform-origin:center 100%}
-.fl-gallery__media img{position:absolute;inset:var(--mat);display:block;width:calc(100% - 2 * var(--mat));height:calc(100% - 2 * var(--mat));object-fit:contain}
-.fl-gallery__caption{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;max-width:85%;padding:11px 19px;background:#fffcf4;box-shadow:0 3px 6px #311d0c24;overflow-wrap:anywhere}
-.fl-gallery__caption:before{content:counter(piece,decimal-leading-zero);grid-row:1/3;align-self:stretch;display:grid;align-items:center;border-right:1px solid #cbbca7;padding-right:14px;font:italic 25px Georgia,serif;color:#936c46}
-.fl-gallery__description{font:650 {{ section.settings.description_desktop }}px/1.2 var(--font-heading--family,Arial,sans-serif)}
-.fl-gallery__user{font-size:14px;color:#755442}
-.fl-gallery__empty{text-align:center;padding:36px}
-@media(max-width:749px){.fl-gallery{padding-block:{{ section.settings.pad_top_mobile }}px {{ section.settings.pad_bottom_mobile }}px}.fl-gallery__header h1{font-size:{{ section.settings.heading_mobile }}px}.fl-gallery__description{font-size:{{ section.settings.description_mobile }}px}.fl-gallery__artwork{min-height:68svh}.fl-wall{inset-inline:15%}.fl-gallery__media{width:min(78vw,calc(46svh * var(--ratio)))}}
-@media(prefers-reduced-motion:no-preference) and (min-height:520px){flow-exhibition[data-walk] .fl-bay{height:148svh}flow-exhibition[data-walk] .fl-gallery__artwork{position:sticky;top:0;height:100svh;box-sizing:border-box;padding-top:10svh;padding-bottom:12svh}flow-exhibition[data-walk] .fl-gallery__media{will-change:transform}}
-@media(prefers-reduced-motion:reduce){.fl-room,.fl-gallery__media{transform:none}}
-</style>
-<script>
-if(!customElements.get('flow-exhibition')){
- customElements.define('flow-exhibition',class extends HTMLElement{
-  connectedCallback(){
-   this.setAttribute('data-walk','');
-   const rooms=Array.from(this.querySelectorAll('.fl-bay'));
-   const motion=matchMedia('(prefers-reduced-motion:no-preference) and (min-height:520px)');
-   const draw=()=>{
-    this.frame=0;
-    if(!motion.matches){rooms.forEach(room=>room.removeAttribute('style'));return}
-    const h=window.innerHeight;
-    rooms.forEach((room,index)=>{
-     const rect=room.getBoundingClientRect();
-     if(rect.bottom<0||rect.top>h)return;
-     const t=Math.min(1,Math.max(0,(h*.36-rect.top)/Math.max(1,rect.height-h*.74)));
-     const remaining=1-t*t*(3-2*t);
-     room.style.setProperty('--shift',remaining*(innerWidth<750?5:13)+'vw');
-     room.style.setProperty('--tilt',remaining*(index%2?19:-19)+'deg');
-     room.style.setProperty('--frame-z',-590*remaining+'px');
-     room.style.setProperty('--wall-z',165* (1-remaining)+'px');
-    });
-   };
-   this.tick=()=>{if(!this.frame)this.frame=requestAnimationFrame(draw)};
-   this.motion=motion;
-   motion.addEventListener('change',this.tick);
-   window.addEventListener('scroll',this.tick,{passive:true});
-   window.addEventListener('resize',this.tick);
-   draw();
-  }
-  disconnectedCallback(){
-   cancelAnimationFrame(this.frame);
-   this.frame=0;
-   window.removeEventListener('scroll',this.tick);
-   window.removeEventListener('resize',this.tick);
-   this.motion.removeEventListener('change',this.tick);
-  }
- });
+  <header class="fw-title"><h1>{{ section.settings.heading | escape }}</h1>{% if section.settings.intro != blank %}<p>{{ section.settings.intro | escape }}</p>{% endif %}</header>
+  <div class="fw-list">
+   {% for block in section.blocks %}
+    {% if block.settings.image != blank %}
+     <figure {{ block.shopify_attributes }}>
+      <div class="fw-frame">
+       {{ block.settings.image | image_url: width: 1800 | image_tag: loading: 'eager', widths: '360,600,900,1200,1800', sizes: '46vw', alt: block.settings.image_alt }}
+      </div>
+      <figcaption><strong>{{ block.settings.description | escape }}</strong>
+       {% if block.settings.username != blank %}<span>@{{ block.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>{% endif %}
+      </figcaption>
+     </figure>
+    {% elsif request.design_mode %}<div {{ block.shopify_attributes }}>Choose an artwork image.</div>{% endif %}
+   {% endfor %}
+  </div>
+  <div class="fw-cue" aria-hidden="true">Scroll to explore ↓</div>
+ </div>
+</flow-art-walk><style>
+#walk-{{ section.id }}{display:block;position:relative;color:#462f21;background:#ede5d7;--head:{{ section.settings.heading_desktop }}px;--caption:{{ section.settings.description_desktop }}px;--pt:{{ section.settings.pad_top_desktop }}px;--pb:{{ section.settings.pad_bottom_desktop }}px}
+#walk-{{ section.id }} .fw-view{padding:var(--pt) 4vw var(--pb);background:radial-gradient(ellipse at 25% 20%,#fffef5,transparent 40%),radial-gradient(ellipse at 75% 20%,#fffef5,transparent 40%),linear-gradient(#d1c4b0,#efe6d7 65%,#cabead 88%,#ac9981 88.2%,#ddcdb9)}
+flow-art-walk .fw-title{text-align:center;position:relative;z-index:3}
+flow-art-walk h1{font:700 var(--head)/1.06 var(--font-heading--family,Arial,sans-serif);letter-spacing:-.05em;color:inherit;margin:0}
+flow-art-walk .fw-title p{font-size:clamp(13px,1.25vw,18px);margin:8px auto 0;line-height:1.35}
+.fw-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px;margin-top:32px}
+.fw-list figure{margin:0;min-width:0;text-align:center}
+.fw-frame{height:50svh;background:#fffdf6;box-sizing:border-box;border:clamp(5px,.58vw,10px) solid #402d20;padding:min(1.5vw,2.3svh);box-shadow:inset 0 0 0 2px #d1b78c,0 3px 0 #271b13,0 10px 16px #34221240,0 22px 40px #37241629}
+.fw-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.fw-list figcaption{margin:16px auto 0;width:fit-content;max-width:100%;padding:9px 16px;background:#fffdf5;box-shadow:0 3px 6px #41270f21;line-height:1.2;overflow-wrap:anywhere}
+.fw-list strong{display:block;font-size:var(--caption)}
+.fw-list span{display:block;font-size:14px;margin-top:4px;color:#785843}
+.fw-room,.fw-cue{display:none}
+flow-art-walk[data-tour] .fw-view{position:sticky;top:0;height:100svh;overflow:hidden;box-sizing:border-box}
+flow-art-walk[data-tour] .fw-room{display:block;position:absolute;inset:0;transform-origin:50% 48%;pointer-events:none}
+flow-art-walk[data-tour] .fw-title{position:absolute;top:min(var(--pt),7svh);inset-inline:0}
+flow-art-walk[data-tour] .fw-list{position:absolute;inset:0;margin:0;display:block}
+flow-art-walk[data-tour] figure{position:absolute;top:48%;left:0;width:42%;height:49%;transform-origin:0 50%;will-change:auto}
+flow-art-walk[data-tour] .fw-frame{height:100%}
+flow-art-walk[data-tour] .fw-cue{display:block;position:absolute;bottom:min(var(--pb),6svh);width:100%;left:0;text-align:center;font-size:14px;font-weight:600;letter-spacing:.045em}
+@media(max-width:749px){
+#walk-{{ section.id }}{--head:{{ section.settings.heading_mobile }}px;--caption:{{ section.settings.description_mobile }}px;--pt:{{ section.settings.pad_top_mobile }}px;--pb:{{ section.settings.pad_bottom_mobile }}px}
+.fw-list{grid-template-columns:1fr}
+flow-art-walk[data-tour] figure{width:45%;height:min(45svh,67vw);top:48%}
+flow-art-walk[data-tour] .fw-title p{max-width:70%}
+flow-art-walk[data-tour] .fw-list figcaption{padding:7px 6px;margin-top:12px}
+flow-art-walk[data-tour] .fw-list strong{font-size:min(var(--caption),4vw)}
+flow-art-walk[data-tour] .fw-list span{font-size:12px}
 }
+</style><script>
+if(!customElements.get('flow-art-walk'))customElements.define('flow-art-walk',class extends HTMLElement{
+ connectedCallback(){
+  const view=this.querySelector('.fw-view'),room=this.querySelector('.fw-room'),cue=this.querySelector('.fw-cue'),intro=this.querySelector('.fw-title p');
+  const art=Array.from(this.querySelectorAll('figure'));
+  const media=matchMedia('(prefers-reduced-motion:no-preference) and (min-height:500px)');
+  const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x);
+  let w,h,a,b,unit;
+  const draw=()=>{
+   this.frame=0;
+   if(!this.hasAttribute('data-tour'))return;
+   const progress=Math.max(0,-this.getBoundingClientRect().top/unit);
+   const t=ease(clamp(progress)),fade=ease(clamp((t-.22)/.55));
+   const step=Math.min(art.length-2,Math.max(0,progress-1.26));
+   const slide=Math.floor(step)+ease(clamp((step%1)/.72));
+   room.style.transform='scale('+(1+t*.65)+')';
+   room.style.opacity=1-fade;
+   if(intro)intro.style.opacity=1-t;
+   cue.style.opacity=1-clamp(t*4);
+   const pitch=w*.5;
+   art.forEach((el,i)=>{
+    const row=Math.floor(i/2),right=i%2;
+    const near=[.026,.249,.36][row]??.42,far=[.212,.337,.404][row]??.44;
+    const flat=(w*.5-a)*.5+(i-slide)*pitch;
+    const u=row?1:t;
+    const left=(right?1-far:near)*w;
+    const start=left*(1-u)+flat*u;
+    const width=(far-near)*w*(1-u)+a*u;
+    const sy0=(.5-(right?far:near))*h/b*(1-u)+u;
+    const sy1=(.5-(right?near:far))*h/b*(1-u)+u;
+    const q=sy0/sy1;
+    const matrix='matrix3d('+[width*q/a,0,0,(q-1)/a,0,sy0,0,0,0,0,1,0,0,0,0,1].join(',')+')';
+    el.style.transform='translate('+start+'px,-50%) '+matrix;
+    el.style.opacity=row?fade:1;
+    el.style.visibility=(start+width<0||start>w||row&&fade===0)?'hidden':'visible';
+    el.querySelector('figcaption').style.opacity=ease(clamp((t-.74)/.26));
+   });
+   Array.from(this.querySelectorAll('.fw-echo')).reverse().forEach((el,i)=>{
+    const row=Math.floor(i/2)+1,right=i%2;
+    const n=row===1?.249:.36,f=row===1?.337:.404;
+    const x=(right?1-f:n)*w;
+    const y=(.5-(right?f:n))*h/b,q=y/((.5-(right?n:f))*h/b);
+    el.style.transform='translate('+x+'px,-50%) matrix3d('+[(f-n)*w*q/a,0,0,(q-1)/a,0,y,0,0,0,0,1,0,0,0,0,1].join(',')+')';
+    el.style.opacity=1-fade;
+   });
+  };
+  this.resize=()=>{
+   const active=media.matches&&art.length>=2;
+   this.toggleAttribute('data-tour',active);
+   this.querySelectorAll('.fw-echo').forEach(e=>e.remove());
+   if(!active){
+    this.style.height='';
+    art.forEach(el=>{el.removeAttribute('style');el.querySelector('figcaption').style.opacity=''});
+    if(intro)intro.style.opacity='';
+    return;
+   }
+   w=view.clientWidth;h=view.clientHeight;a=art[0].offsetWidth;b=art[0].offsetHeight;unit=h*.82;
+   if(!w||!a||!b)return;
+   this.style.height=(h+unit*(1.48+art.length-2))+'px';
+   art.slice(2,6).forEach(el=>{
+    const ghost=document.createElement('figure');ghost.className='fw-echo';ghost.setAttribute('aria-hidden','true');
+    ghost.append(el.firstElementChild.cloneNode(true));el.parentElement.prepend(ghost);
+   });
+   draw();
+  };
+  this.tick=()=>{if(!this.frame)this.frame=requestAnimationFrame(draw)};
+  this.select=e=>{
+   const i=art.indexOf(e.target);
+   if(i>=0&&this.hasAttribute('data-tour'))window.scrollBy(0,this.getBoundingClientRect().top+unit*(1.14+Math.min(i,art.length-2)));
+  };
+  this.media=media;media.addEventListener('change',this.resize);
+  window.addEventListener('resize',this.resize);window.addEventListener('scroll',this.tick,{passive:true});
+  this.addEventListener('shopify:block:select',this.select);
+  this.resize();
+ }
+ disconnectedCallback(){
+  cancelAnimationFrame(this.frame);this.frame=0;
+  window.removeEventListener('resize',this.resize);window.removeEventListener('scroll',this.tick);
+  this.removeEventListener('shopify:block:select',this.select);this.media.removeEventListener('change',this.resize);
+ }
+});
 </script>
 {% schema %}
 {
