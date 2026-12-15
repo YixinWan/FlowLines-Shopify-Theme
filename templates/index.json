@@ -1148,16 +1148,40 @@
     "flow_faq_compact": {
       "type": "flow-faq-compact",
       "blocks": {
-        "question_4CwTRf": {
+        "faq_handmade": {
           "type": "question",
           "settings": {
-            "question": "Example",
-            "answer": "111"
+            "question": "Does Flowlines One do the drawing for me?",
+            "answer": "Flowlines One projects a guide onto your surface. You follow the stages in the app and create the artwork by hand."
+          }
+        },
+        "faq_own_image": {
+          "type": "question",
+          "settings": {
+            "question": "Can I start with my own photo or image?",
+            "answer": "Yes. In the Flowlines app, you can choose an image, crop it, remove its background, or try a new style before you create."
+          }
+        },
+        "faq_adjust": {
+          "type": "question",
+          "settings": {
+            "question": "How do I fit a design to my surface?",
+            "answer": "Use the Flowlines app on your phone or iPad to resize the design, match your surface's proportions, and fine-tune the corners."
+          }
+        },
+        "faq_included": {
+          "type": "question",
+          "settings": {
+            "question": "What comes with Flowlines One?",
+            "answer": "The setup shown here includes the Flowlines One drawing projector, the guided drawing app, and art materials."
           }
         }
       },
       "block_order": [
-        "question_4CwTRf"
+        "faq_handmade",
+        "faq_own_image",
+        "faq_adjust",
+        "faq_included"
       ],
       "name": "Flowlines FAQ",
       "settings": {
