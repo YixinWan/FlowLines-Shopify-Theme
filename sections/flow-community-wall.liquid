@@ -98,7 +98,7 @@
     {
       "type": "range",
       "id": "flow_subtitle_desktop",
-      "label": "Subtitle — desktop (px)",
+      "label": "Heading description — desktop (px)",
       "min": 16,
       "max": 36,
       "step": 1,
@@ -107,7 +107,7 @@
     {
       "type": "range",
       "id": "flow_subtitle_mobile",
-      "label": "Subtitle — mobile (px)",
+      "label": "Heading description — mobile (px)",
       "min": 14,
       "max": 26,
       "step": 1,
@@ -116,7 +116,7 @@
     {
       "type": "range",
       "id": "flow_card_desktop",
-      "label": "Card headings — desktop (px)",
+      "label": "Quote text — desktop (px)",
       "min": 18,
       "max": 44,
       "step": 1,
@@ -125,7 +125,7 @@
     {
       "type": "range",
       "id": "flow_card_mobile",
-      "label": "Card headings — mobile (px)",
+      "label": "Quote text — mobile (px)",
       "min": 16,
       "max": 34,
       "step": 1,
@@ -134,7 +134,7 @@
     {
       "type": "range",
       "id": "flow_caption_desktop",
-      "label": "Image and card copy — desktop (px)",
+      "label": "Quote label — desktop (px)",
       "min": 12,
       "max": 28,
       "step": 1,
@@ -143,7 +143,7 @@
     {
       "type": "range",
       "id": "flow_caption_mobile",
-      "label": "Image and card copy — mobile (px)",
+      "label": "Quote label — mobile (px)",
       "min": 12,
       "max": 24,
       "step": 1,
@@ -177,7 +177,7 @@
 {% endschema %}
 
 <style>
-@media(min-width:750px){#shopify-section-{{ section.id }} .fl-community h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__header p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__card h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__card p{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
-@media(max-width:749px){#shopify-section-{{ section.id }} .fl-community h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__header p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__card h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__card p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-community h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__heading p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__card--quote p{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__label{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .fl-community h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__heading p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__card--quote p{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__label{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
 @media(min-width:750px){#shopify-section-{{ section.id }} .fl-community{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-community{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
 </style>

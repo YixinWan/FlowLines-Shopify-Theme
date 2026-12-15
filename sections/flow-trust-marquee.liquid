@@ -154,3 +154,8 @@
 @media(min-width:750px){#shopify-section-{{ section.id }} .flow-trust .flow-trust__item{font-size:{{ section.settings.flow_text_desktop | default: 14 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .flow-trust .flow-trust__item{font-size:{{ section.settings.flow_text_mobile | default: 14 }}px!important}}
 @media(min-width:750px){#shopify-section-{{ section.id }} .flow-trust{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .flow-trust{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
 </style>
+
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .flow-trust__wordmark{font-size:{{ section.settings.flow_text_desktop | default: 14 | times: 1.2857 | round }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .flow-trust__wordmark{font-size:{{ section.settings.flow_text_mobile | default: 14 | times: 1.2857 | round }}px!important}}
+</style>

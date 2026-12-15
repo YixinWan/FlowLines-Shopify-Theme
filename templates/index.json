@@ -21,9 +21,7 @@
         "flow_title_desktop": 66,
         "flow_title_mobile": 32,
         "flow_subtitle_desktop": 23,
-        "flow_subtitle_mobile": 18,
-        "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_subtitle_mobile": 18
       }
     },
     "flow_trust_marquee": {
@@ -239,7 +237,9 @@
         "flow_card_desktop": 27,
         "flow_card_mobile": 22,
         "flow_pad_desktop": 20,
-        "flow_pad_mobile": 50
+        "flow_pad_mobile": 50,
+        "flow_gap_desktop": 24,
+        "flow_gap_mobile": 24
       }
     },
     "flow_personalization": {
@@ -498,7 +498,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>“Watching the flowers come together was so satisfying.”</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -583,7 +583,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>“Making this for our table felt really special.”</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -668,7 +668,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>“I had fun choosing these bright colors.”</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -753,7 +753,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>“Finishing this simple still life made me proud.”</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -838,7 +838,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>“The small steps made this landscape feel possible.”</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -923,7 +923,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "",
+                    "text": "<p>“Painting the rabbit’s little details made me smile.”</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -977,12 +977,11 @@
         "padding-block-end": 44,
         "flow_title_desktop": 50,
         "flow_title_mobile": 36,
-        "flow_card_desktop": 27,
-        "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32
+        "flow_pad_mobile": 32,
+        "show_sample_disclaimer": true
       }
     },
     "flow_faq_compact": {
@@ -1015,13 +1014,21 @@
             "question": "What comes with Flowlines One?",
             "answer": "The setup shown here includes the Flowlines One drawing projector, the guided drawing app, and art materials."
           }
+        },
+        "faq_launch_2027": {
+          "type": "question",
+          "settings": {
+            "question": "When is Flowlines One expected to launch?",
+            "answer": "We currently expect Flowlines One to launch in the first half of 2027. This is an estimate and may change. Join the waitlist for updates on availability."
+          }
         }
       },
       "block_order": [
         "faq_handmade",
         "faq_own_image",
         "faq_adjust",
-        "faq_included"
+        "faq_included",
+        "faq_launch_2027"
       ],
       "name": "Flowlines FAQ",
       "settings": {
