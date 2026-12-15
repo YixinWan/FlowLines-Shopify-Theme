@@ -492,37 +492,11 @@
                   },
                   "blocks": {}
                 },
-                "text_qayrY8": {
-                  "type": "text",
-                  "name": "t:names.heading",
-                  "settings": {
-                    "text": "<p>Floral study</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "center",
-                    "type_preset": "h5",
-                    "font": "var(--font-body--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
                 "text_LmfPkx": {
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Flowers in vibrant color</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -547,7 +521,6 @@
               },
               "block_order": [
                 "image_tnPCck",
-                "text_qayrY8",
                 "text_LmfPkx"
               ]
             },
@@ -604,37 +577,11 @@
                   },
                   "blocks": {}
                 },
-                "text_rybWbL": {
-                  "type": "text",
-                  "name": "t:names.heading",
-                  "settings": {
-                    "text": "<p>Thanksgiving art</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "center",
-                    "type_preset": "h5",
-                    "font": "var(--font-body--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
                 "text_ACYbM7": {
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>A festive hand-painted menu</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -659,7 +606,6 @@
               },
               "block_order": [
                 "image_iYYJkR",
-                "text_rybWbL",
                 "text_ACYbM7"
               ]
             },
@@ -716,37 +662,11 @@
                   },
                   "blocks": {}
                 },
-                "text_FFiRF6": {
-                  "type": "text",
-                  "name": "t:names.heading",
-                  "settings": {
-                    "text": "<p>Colorful friends</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "center",
-                    "type_preset": "h5",
-                    "font": "var(--font-body--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
                 "text_4qefk6": {
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Bold colors, joyful characters</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -771,7 +691,6 @@
               },
               "block_order": [
                 "image_x6BqjY",
-                "text_FFiRF6",
                 "text_4qefk6"
               ]
             },
@@ -828,37 +747,11 @@
                   },
                   "blocks": {}
                 },
-                "text_Pqqpqx": {
-                  "type": "text",
-                  "name": "t:names.heading",
-                  "settings": {
-                    "text": "<p>Apple study</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "center",
-                    "type_preset": "h5",
-                    "font": "var(--font-body--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
                 "text_qYXzTK": {
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>A simple still-life painting</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -883,7 +776,6 @@
               },
               "block_order": [
                 "image_tkahAV",
-                "text_Pqqpqx",
                 "text_qYXzTK"
               ]
             },
@@ -940,37 +832,11 @@
                   },
                   "blocks": {}
                 },
-                "text_qayrY8": {
-                  "type": "text",
-                  "name": "t:names.heading",
-                  "settings": {
-                    "text": "<p>Lakeside landscape</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "center",
-                    "type_preset": "h5",
-                    "font": "var(--font-body--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
                 "text_LmfPkx": {
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Colorful waterside scenery</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -995,7 +861,6 @@
               },
               "block_order": [
                 "image_tnPCck",
-                "text_qayrY8",
                 "text_LmfPkx"
               ]
             },
@@ -1052,37 +917,11 @@
                   },
                   "blocks": {}
                 },
-                "text_qayrY8": {
-                  "type": "text",
-                  "name": "t:names.heading",
-                  "settings": {
-                    "text": "<p>Blue rabbit</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "center",
-                    "type_preset": "h5",
-                    "font": "var(--font-body--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
                 "text_LmfPkx": {
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>A playful painted portrait</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -1107,7 +946,6 @@
               },
               "block_order": [
                 "image_tnPCck",
-                "text_qayrY8",
                 "text_LmfPkx"
               ]
             }
