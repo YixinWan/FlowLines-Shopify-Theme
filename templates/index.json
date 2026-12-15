@@ -16,7 +16,7 @@
         "image_1": "shopify://shop_images/flowlines-creative-session.jpg",
         "title_1": "Find your flow.\nPaint your masterpiece.",
         "text_1": "An intelligent drawing assistant that helps beginners create original artwork on paper.",
-        "flow_height_desktop": 700,
+        "flow_height_desktop": 800,
         "flow_height_mobile": 592,
         "flow_title_desktop": 66,
         "flow_title_mobile": 32,
@@ -236,10 +236,8 @@
         "flow_subtitle_mobile": 17,
         "flow_card_desktop": 27,
         "flow_card_mobile": 22,
-        "flow_pad_desktop": 20,
-        "flow_pad_mobile": 50,
-        "flow_gap_desktop": 24,
-        "flow_gap_mobile": 24
+        "flow_pad_desktop": 40,
+        "flow_pad_mobile": 50
       }
     },
     "flow_personalization": {
@@ -327,7 +325,7 @@
         "flow_card_mobile": 22,
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
-        "flow_pad_desktop": 40,
+        "flow_pad_desktop": 56,
         "flow_pad_mobile": 32
       }
     },
@@ -498,7 +496,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>“Watching the flowers come together was so satisfying.”</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -583,7 +581,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>“Making this for our table felt really special.”</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -668,7 +666,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>“I had fun choosing these bright colors.”</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -753,7 +751,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>“Finishing this simple still life made me proud.”</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -838,7 +836,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>“The small steps made this landscape feel possible.”</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -923,7 +921,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>“Painting the rabbit’s little details made me smile.”</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "center",
@@ -980,8 +978,7 @@
         "flow_caption_desktop": 17,
         "flow_caption_mobile": 15,
         "flow_pad_desktop": 40,
-        "flow_pad_mobile": 32,
-        "show_sample_disclaimer": true
+        "flow_pad_mobile": 32
       }
     },
     "flow_faq_compact": {
@@ -1014,21 +1011,13 @@
             "question": "What comes with Flowlines One?",
             "answer": "The setup shown here includes the Flowlines One drawing projector, the guided drawing app, and art materials."
           }
-        },
-        "faq_launch_2027": {
-          "type": "question",
-          "settings": {
-            "question": "When is Flowlines One expected to launch?",
-            "answer": "We currently expect Flowlines One to launch in the first half of 2027. This is an estimate and may change. Join the waitlist for updates on availability."
-          }
         }
       },
       "block_order": [
         "faq_handmade",
         "faq_own_image",
         "faq_adjust",
-        "faq_included",
-        "faq_launch_2027"
+        "faq_included"
       ],
       "name": "Flowlines FAQ",
       "settings": {
