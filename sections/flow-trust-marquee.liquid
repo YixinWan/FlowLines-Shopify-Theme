@@ -187,3 +187,12 @@
 #shopify-section-{{ section.id }} .flow-trust__item{min-height:26px}
 }
 </style>
+
+<style media="(max-width:749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .flow-trust{padding-top:{{ section.settings.flow_pad_mobile | default: 27 | times: 0.7 | round }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile | default: 27 | times: 0.7 | round }}px!important}
+#shopify-section-{{ section.id }} .flow-trust .flow-trust__item{min-height:18px;line-height:1}
+#shopify-section-{{ section.id }} .flow-trust .flow-trust__item img{display:block;max-height:18px;max-width:108px;width:auto;object-fit:contain}
+#shopify-section-{{ section.id }} .flow-trust .flow-trust__separator{font-size:16px;line-height:1}
+}
+</style>

@@ -210,3 +210,13 @@
 #shopify-section-{{ section.id }} .fl-hero .fl-hero__image{object-position:67% center}
 }
 </style>
+
+<style media="(max-width:749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-hero[id]{display:flex;align-items:flex-end;height:auto!important;min-height:min({{ section.settings.flow_height_mobile | default: 592 }}px,82svh,138vw);max-height:none;background:#342820}
+#shopify-section-{{ section.id }} .fl-hero[id] .fl-hero__content{height:auto;width:100%;margin:auto auto 0;padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}
+#shopify-section-{{ section.id }} .fl-hero[id] .fl-hero__image{height:clamp(230px,76vw,410px);object-fit:cover;object-position:46% 45%;mask-image:linear-gradient(#000 74%,transparent);-webkit-mask-image:linear-gradient(#000 74%,transparent)}
+#shopify-section-{{ section.id }} .fl-hero[id] .fl-hero__shade{background:linear-gradient(transparent 62%,#342820 100%);height:clamp(230px,76vw,410px)}
+#shopify-section-{{ section.id }} .fl-hero[id]{padding-top:clamp(172px,59vw,320px);box-sizing:border-box}
+}
+</style>
