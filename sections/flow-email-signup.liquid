@@ -1,11 +1,17 @@
-<section class="fl-signup" id="waitlist" aria-label="Flowlines waitlist email signup">
+{% assign fl_form_id = 'FlowlinesEarlySignup-' | append: section.id %}
+{% assign fl_anchor = 'waitlist' %}
+{% assign fl_section_key = section.id | split: '__' | last %}
+{% if fl_section_key != 'flow_email_signup' and request.page_type == 'index' %}
+  {% assign fl_anchor = 'waitlist-' | append: section.id %}
+{% endif %}
+<section class="fl-signup" id="{{ fl_anchor }}" aria-label="Flowlines waitlist email signup">
   <div class="fl-signup__inner">
     <div class="fl-signup__copy"><span>{{ section.settings.eyebrow | escape }}</span><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.intro | escape }}</p></div>
     <div class="fl-signup__form">
       <ul class="fl-signup__benefits" role="list">
         <li>{% if section.settings.benefit_2 contains 'free early product testing' %}{% assign benefit_2_parts = section.settings.benefit_2 | split: 'free early product testing' %}{{ benefit_2_parts.first | escape }}<strong>free early product testing</strong>{{ benefit_2_parts.last | escape }}{% else %}{{ section.settings.benefit_2 | escape }}{% endif %}</li><li>{% if section.settings.benefit_3 contains 'early-member pricing' %}{% assign benefit_3_parts = section.settings.benefit_3 | split: 'early-member pricing' %}{{ benefit_3_parts.first | escape }}<strong>early-member pricing</strong>{{ benefit_3_parts.last | escape }}{% else %}{{ section.settings.benefit_3 | escape }}{% endif %}</li><li>{{ section.settings.benefit_4 | escape }}</li>
       </ul>
-      {% form 'customer', id: 'FlowlinesEarlySignup' %}
+      {% form 'customer', id: fl_form_id, data-shopify-captcha: 'true' %}
         <input type="hidden" name="contact[tags]" value="newsletter,flowlines-early-access">
         <div class="fl-signup__fields"><label class="visually-hidden" for="FlowlinesSignupEmail-{{ section.id }}">Email address</label><input id="FlowlinesSignupEmail-{{ section.id }}" type="email" name="contact[email]" placeholder="{{ section.settings.email_placeholder | escape }}" autocomplete="email" required value="{{ form.email | escape }}"><button type="submit">{{ section.settings.button_label | escape }}</button></div>
         {% if form.posted_successfully? %}<p class="fl-signup__message" role="status">You're on the list. See you soon!</p>{% elsif form.errors %}<div class="fl-signup__message fl-signup__message--error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
@@ -13,6 +19,7 @@
     </div>
   </div>
 </section>
+{% if fl_anchor == 'waitlist' %}
 <dialog class="fl-waitlist-modal" id="FlowlinesWaitlistDialog-{{ section.id }}" aria-labelledby="FlowlinesDialogTitle-{{ section.id }}">
   <div class="fl-waitlist-modal__shell">
     <button class="fl-waitlist-modal__close" type="button" aria-label="Close waitlist form">×</button>
@@ -25,7 +32,7 @@
       <ul class="fl-signup__benefits" role="list">
         <li>{% if section.settings.benefit_2 contains 'free early product testing' %}{% assign benefit_2_parts = section.settings.benefit_2 | split: 'free early product testing' %}{{ benefit_2_parts.first | escape }}<strong>free early product testing</strong>{{ benefit_2_parts.last | escape }}{% else %}{{ section.settings.benefit_2 | escape }}{% endif %}</li><li>{% if section.settings.benefit_3 contains 'early-member pricing' %}{% assign benefit_3_parts = section.settings.benefit_3 | split: 'early-member pricing' %}{{ benefit_3_parts.first | escape }}<strong>early-member pricing</strong>{{ benefit_3_parts.last | escape }}{% else %}{{ section.settings.benefit_3 | escape }}{% endif %}</li><li>{{ section.settings.benefit_4 | escape }}</li>
       </ul>
-      {% form 'customer', id: 'FlowlinesPopupSignup' %}
+      {% form 'customer', id: 'FlowlinesPopupSignup', data-shopify-captcha: 'true' %}
         <input type="hidden" name="contact[tags]" value="newsletter,flowlines-early-access">
         <div class="fl-signup__fields">
           <label class="visually-hidden" for="FlowlinesPopupEmail-{{ section.id }}">Email address</label>
@@ -37,6 +44,7 @@
     </div>
   </div>
 </dialog>
+{% endif %}
 <style>
 .fl-waitlist-modal{width:min(920px,calc(100vw - 32px));max-height:min(88vh,800px);padding:0;border:0;border-radius:22px;background:#514b46;color:#fff;box-shadow:0 30px 90px #1a151380;overflow:auto}
 .fl-waitlist-modal::backdrop{background:#17120fcc;backdrop-filter:blur(5px)}
@@ -51,13 +59,45 @@
 @media(max-width:700px){.fl-waitlist-modal__shell{grid-template-columns:1fr;gap:24px;padding:52px 22px 28px}.fl-waitlist-modal__intro h2{font-size:32px}.fl-waitlist-modal__intro p{font-size:16px}.fl-waitlist-modal .fl-signup__benefits li{font-size:15px}}
 </style>
 <script>
-(()=>{const dialog=document.getElementById('FlowlinesWaitlistDialog-{{ section.id }}');if(!dialog||dialog.dataset.ready)return;dialog.dataset.ready='1';
-const open=()=>{if(!dialog.open){dialog.showModal();dialog.querySelector('input[type=email]')?.focus()}};
-document.addEventListener('click',event=>{const trigger=event.target.closest('[data-flow-waitlist-open]');if(!trigger)return;event.preventDefault();open()});
-dialog.querySelector('.fl-waitlist-modal__close')?.addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
-dialog.querySelector('form')?.addEventListener('submit',()=>{try{sessionStorage.setItem('flow-waitlist-popup-return','1')}catch(e){}});
-try{if(sessionStorage.getItem('flow-waitlist-popup-return')==='1'){sessionStorage.removeItem('flow-waitlist-popup-return');open()}}catch(e){}
+(() => {
+  const dialog = document.getElementById('FlowlinesWaitlistDialog-{{ section.id }}');
+  if (!dialog || dialog.dataset.ready) return;
+  dialog.dataset.ready = '1';
+  const open = () => {
+    if (!dialog.open) dialog.showModal();
+    const result = dialog.querySelector('[role="alert"], [role="status"]');
+    if (result) { result.tabIndex = -1; result.focus(); }
+    else dialog.querySelector('input[type=email]')?.focus();
+  };
+  document.addEventListener('click', event => {
+    if (!dialog.isConnected || !event.target.closest('[data-flow-waitlist-open]')) return;
+    event.preventDefault();
+    open();
+  });
+  dialog.querySelector('.fl-waitlist-modal__close')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  const key = 'flow-waitlist-attempt';
+  document.addEventListener('submit', event => {
+    if (!event.target.matches('.fl-signup form, .fl-waitlist-modal form, .flow-header-signup form')) return;
+    try { sessionStorage.setItem(key, String(Date.now())); } catch (_) {}
+  }, true);
+  const showResult = () => {
+    const result = dialog.querySelector('[role="alert"], [role="status"]');
+    if (!result) return;
+    let recent = false;
+    try {
+      recent = Date.now() - Number(sessionStorage.getItem(key)) < 1800000;
+      sessionStorage.removeItem(key);
+    } catch (_) {}
+    if (!recent && !/^#Flowlines(Popup|Early|Header)Signup/.test(location.hash)) return;
+    if (result.matches('[role="status"]')) {
+      dialog.querySelector('.fl-signup__fields').style.display = 'none';
+      result.style.cssText = 'font-size:20px;line-height:1.4;font-weight:600;color:white';
+    }
+    open();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showResult, {once:true});
+  else showResult();
 })();
 </script>
 
