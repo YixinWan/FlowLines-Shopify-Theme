@@ -1,29 +1,38 @@
 <section id="flowlines-community" class="fl-community" aria-labelledby="fl-community-title-{{ section.id }}">
-  <div class="fl-community__heading"><h2 id="fl-community-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2></div>
-  {% if section.blocks.size > 0 %}
-  <div class="fl-community__viewport fl-community__viewport--desktop" aria-label="Scrolling artwork and comments">
+  <div class="fl-community__heading">
+    <div>
+      <span class="fl-community__eyebrow">THE FLOWLINES COMMUNITY</span>
+      <h2 id="fl-community-title-{{ section.id }}">Made for the joy of creating.</h2>
+      <p>Little thoughts on the joy of making things by hand.</p>
+    </div>
+    <span class="fl-community__sample">Illustrative sentiments · Not actual customer testimonials</span>
+  </div>
+  {% assign art_names = 'flowlines-artwork-yellow-flowers.png|flowlines-artwork-thanksgiving.png|flowlines-artwork-colorful-friends.png|flowlines-artwork-red-apple.png|flowlines-artwork-lakeside-village.png|flowlines-artwork-blue-rabbit.png' | split: '|' %}
+  {% assign lines = 'I love the feeling of making something with my own hands!|This makes painting feel so much less intimidating.|The colors and little details make me smile.|I could spend hours getting lost in creating.|Such a lovely way to unwind after a long day.|Seeing an idea come to life on paper feels magical.|I never thought getting started could feel this fun.|I would love to share this creative moment with friends.' | split: '|' %}
+  <div class="fl-community__viewport" aria-label="Scrolling creative inspiration gallery">
     <div class="fl-community__columns">
-      {% for column in (0..2) %}
-        <div class="fl-community__column{% if column == 1 %} fl-community__column--reverse{% endif %}">
+      {% for column in (0..3) %}
+        <div class="fl-community__column{% if column == 1 or column == 3 %} fl-community__column--reverse{% endif %}">
           <div class="fl-community__rail">
             {% for repeat in (1..2) %}
               <div class="fl-community__set"{% if repeat == 2 %} aria-hidden="true"{% endif %}>
-                {% for block in section.blocks %}
-                  {% assign assigned_column = forloop.index0 | modulo: 3 %}
-                  {% if assigned_column == column %}
-                    {% if block.settings.image != blank %}
-                      <div class="fl-community__card fl-community__card--image"{% if repeat == 1 %} {{ block.shopify_attributes }}{% endif %}>
-                        {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320,480,640,900', alt: block.settings.image_alt }}
-                        {% if block.settings.username != blank %}<span class="fl-community__image-label">@{{ block.settings.username | remove: '@' | escape }}</span>{% endif %}
-                      </div>
-                    {% endif %}
-                    {% if block.settings.comment != blank %}
-                      <div class="fl-community__card fl-community__card--quote">
-                        <span class="fl-community__quote-mark" aria-hidden="true">“</span>
-                        <p>{{ block.settings.comment | escape }}</p>
-                        {% if block.settings.username != blank %}<span class="fl-community__label">@{{ block.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>{% endif %}
-                      </div>
-                    {% endif %}
+                {% for item in (0..3) %}
+                  {% assign position = column | times: 4 | plus: item %}
+                  {% assign photo_index = position | modulo: 6 %}
+                  {% assign phrase_index = position | modulo: 8 %}
+                  {% assign image_name = art_names[photo_index] %}
+                  {% assign phrase = lines[phrase_index] %}
+                  {% assign is_image = position | modulo: 4 %}
+                  {% if is_image == 0 %}
+                    <div class="fl-community__card fl-community__card--image">
+                      <img src="{{ image_name | file_url }}" alt="Flowlines creative artwork preview" loading="lazy" width="440" height="440">
+                    </div>
+                  {% else %}
+                    <div class="fl-community__card fl-community__card--quote">
+                      <span class="fl-community__quote-mark" aria-hidden="true">“</span>
+                      <p>{{ phrase }}</p>
+                      <span class="fl-community__label">Illustrative quote</span>
+                    </div>
                   {% endif %}
                 {% endfor %}
               </div>
@@ -33,48 +42,8 @@
       {% endfor %}
     </div>
   </div>
-  <div class="fl-community__viewport fl-community__viewport--mobile" aria-label="Scrolling artwork and comments">
-    <div class="fl-community__columns">
-      {% for column in (0..1) %}
-        <div class="fl-community__column{% if column == 1 %} fl-community__column--reverse{% endif %}">
-          <div class="fl-community__rail">
-            {% for repeat in (1..2) %}
-              <div class="fl-community__set"{% if repeat == 2 %} aria-hidden="true"{% endif %}>
-                {% for block in section.blocks %}
-                  {% assign assigned_column = forloop.index0 | modulo: 2 %}
-                  {% if assigned_column == column %}
-                    {% if block.settings.image != blank %}
-                      <div class="fl-community__card fl-community__card--image"{% if repeat == 1 %} {{ block.shopify_attributes }}{% endif %}>
-                        {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320,480,640,900', alt: block.settings.image_alt }}
-                        {% if block.settings.username != blank %}<span class="fl-community__image-label">@{{ block.settings.username | remove: '@' | escape }}</span>{% endif %}
-                      </div>
-                    {% endif %}
-                    {% if block.settings.comment != blank %}
-                      <div class="fl-community__card fl-community__card--quote">
-                        <span class="fl-community__quote-mark" aria-hidden="true">“</span>
-                        <p>{{ block.settings.comment | escape }}</p>
-                        {% if block.settings.username != blank %}<span class="fl-community__label">@{{ block.settings.username | remove: '@' | escape }}{% if section.settings.show_sample_labels %} · sample{% endif %}</span>{% endif %}
-                      </div>
-                    {% endif %}
-                  {% endif %}
-                {% endfor %}
-              </div>
-            {% endfor %}
-          </div>
-        </div>
-      {% endfor %}
-    </div>
-  </div>
-  {% endif %}
-{% if section.settings.gallery_label != blank %}<div class="fl-art-link"><a href="{{ routes.root_url }}pages/gallery">{{ section.settings.gallery_label | escape }} <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>{% endif %}
 </section>
 <style>
-#shopify-section-{{ section.id }} .fl-art-link{text-align:center;margin-top:18px}
-#shopify-section-{{ section.id }} .fl-art-link a{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:11px 23px;min-height:46px;color:#572f20;background:#fffaf4;border:1px solid #bc9278;border-radius:50px;text-decoration:none;font-size:16px;font-weight:650;line-height:1.35;transition:background .25s,color .25s}
-#shopify-section-{{ section.id }} .fl-art-link a:is(:hover,:focus-visible){background:#572f20;color:white}
-</style>
-<style>
-.fl-community__mobile-extra{display:none!important}
 .fl-community{padding:100px max(20px,calc((100vw - 1400px)/2));background:#fff;color:#252b2e;overflow:hidden}
 .fl-community__heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:40px}
 .fl-community__eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:#de8062}
@@ -84,8 +53,8 @@
 .fl-community__viewport{height:640px;position:relative;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent)}
 .fl-community__columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;height:100%}
 .fl-community__column{height:100%;overflow:hidden}
-.fl-community__rail{display:flex;flex-direction:column;animation:fl-community-up {{ 4500.0 | divided_by: section.settings.scroll_speed }}s linear infinite;will-change:transform}
-.fl-community__column--reverse .fl-community__rail{animation-name:fl-community-down;animation-duration:{{ 5200.0 | divided_by: section.settings.scroll_speed }}s;transform:translateY(-50%)}
+.fl-community__rail{display:flex;flex-direction:column;animation:fl-community-up 45s linear infinite;will-change:transform}
+.fl-community__column--reverse .fl-community__rail{animation-name:fl-community-down;animation-duration:52s;transform:translateY(-50%)}
 .fl-community__viewport:hover .fl-community__rail,.fl-community__viewport:focus-within .fl-community__rail{animation-play-state:paused}
 .fl-community__set{display:flex;flex-direction:column;gap:20px;padding-bottom:20px}
 .fl-community__card{border:1px solid #ececec;border-radius:22px;overflow:hidden;background:#f8f8f8}
@@ -97,215 +66,9 @@
 .fl-community__label{font-size:11px;letter-spacing:.04em;color:#999}
 @keyframes fl-community-up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @keyframes fl-community-down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-@media(max-width:749px){.fl-community__mobile-extra{display:flex!important}.fl-community{padding:64px 0 68px}.fl-community__heading{padding:0 20px;display:block;margin-bottom:25px}.fl-community h2{font-size:36px}.fl-community__heading p{font-size:15px}.fl-community__sample{display:block;margin-top:16px}.fl-community__viewport{height:480px}.fl-community__columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px}.fl-community__column:nth-child(n+3){display:none}.fl-community__set{gap:10px;padding-bottom:10px}.fl-community__card{border-radius:14px}.fl-community__card--image{height:180px}.fl-community__card--quote{min-height:160px;padding:17px}.fl-community__card--quote p{font-size:17px}.fl-community__quote-mark{font-size:35px}}
+@media(max-width:749px){.fl-community{padding:64px 0 68px}.fl-community__heading{padding:0 20px;display:block;margin-bottom:25px}.fl-community h2{font-size:36px}.fl-community__heading p{font-size:15px}.fl-community__sample{display:block;margin-top:16px}.fl-community__viewport{height:480px}.fl-community__columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px}.fl-community__column:nth-child(n+3){display:none}.fl-community__set{gap:10px;padding-bottom:10px}.fl-community__card{border-radius:14px}.fl-community__card--image{height:180px}.fl-community__card--quote{min-height:160px;padding:17px}.fl-community__card--quote p{font-size:17px}.fl-community__quote-mark{font-size:35px}}
 @media(prefers-reduced-motion:reduce){.fl-community__rail,.fl-community__column--reverse .fl-community__rail{animation:none;transform:none}.fl-community__viewport{overflow:auto;mask-image:none}}
 </style>
 {% schema %}
-{
-  "name": "Community wall",
-  "settings": [
-    {
-      "type": "range",
-      "id": "scroll_speed",
-      "label": "Scroll speed",
-      "min": 25,
-      "max": 250,
-      "step": 5,
-      "unit": "%",
-      "default": 100
-    },
-    {
-      "type": "text",
-      "id": "gallery_label",
-      "label": "Gallery button text",
-      "default": "Visit the gallery"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Centered heading",
-      "default": "Made to create. Made to share."
-    },
-    {
-      "type": "checkbox",
-      "id": "show_sample_labels",
-      "label": "Mark usernames as samples",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "Typography and spacing"
-    },
-    {
-      "type": "range",
-      "id": "flow_title_desktop",
-      "label": "Section heading — desktop (px)",
-      "min": 28,
-      "max": 80,
-      "step": 2,
-      "default": 64
-    },
-    {
-      "type": "range",
-      "id": "flow_title_mobile",
-      "label": "Section heading — mobile (px)",
-      "min": 24,
-      "max": 52,
-      "step": 2,
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "flow_card_desktop",
-      "label": "Quote text — desktop (px)",
-      "min": 18,
-      "max": 44,
-      "step": 1,
-      "default": 27
-    },
-    {
-      "type": "range",
-      "id": "flow_card_mobile",
-      "label": "Quote text — mobile (px)",
-      "min": 16,
-      "max": 34,
-      "step": 1,
-      "default": 22
-    },
-    {
-      "type": "range",
-      "id": "flow_caption_desktop",
-      "label": "Quote label — desktop (px)",
-      "min": 12,
-      "max": 28,
-      "step": 1,
-      "default": 17
-    },
-    {
-      "type": "range",
-      "id": "flow_caption_mobile",
-      "label": "Quote label — mobile (px)",
-      "min": 12,
-      "max": 24,
-      "step": 1,
-      "default": 15
-    },
-    {
-      "type": "range",
-      "id": "flow_pad_desktop",
-      "label": "Top space — desktop (px)",
-      "min": 20,
-      "max": 100,
-      "step": 2,
-      "default": 40
-    },
-    {
-      "type": "range",
-      "id": "flow_pad_bottom_desktop",
-      "label": "Bottom space — desktop (px)",
-      "min": 20,
-      "max": 100,
-      "step": 2,
-      "default": 40
-    },
-    {
-      "type": "range",
-      "id": "flow_pad_mobile",
-      "label": "Top space — mobile (px)",
-      "min": 20,
-      "max": 80,
-      "step": 2,
-      "default": 32
-    },
-    {
-      "type": "range",
-      "id": "flow_pad_bottom_mobile",
-      "label": "Bottom space — mobile (px)",
-      "min": 20,
-      "max": 80,
-      "step": 2,
-      "default": 32
-    }
-  ],
-  "presets": [
-    {
-      "name": "Community wall"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "artwork",
-      "name": "Artwork and comment",
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Artwork image"
-        },
-        {
-          "type": "text",
-          "id": "image_alt",
-          "label": "Image description"
-        },
-        {
-          "type": "textarea",
-          "id": "comment",
-          "label": "Comment"
-        },
-        {
-          "type": "text",
-          "id": "username",
-          "label": "Username (without @)"
-        }
-      ]
-    }
-  ],
-  "max_blocks": 30
-}
+{"name":"Community wall","settings":[],"presets":[{"name":"Community wall"}]}
 {% endschema %}
-
-<style>
-@media(min-width:750px){#shopify-section-{{ section.id }} .fl-community h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__heading p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__card--quote p{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__label{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
-@media(max-width:749px){#shopify-section-{{ section.id }} .fl-community h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__heading p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__card--quote p{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-community .fl-community__label{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
-@media(min-width:750px){#shopify-section-{{ section.id }} .fl-community{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-community{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile | default: 32 }}px!important}}
-</style>
-
-<style>
-#flowlines-community .fl-community__heading{display:block;text-align:center;margin-bottom:30px}
-#flowlines-community .fl-community__heading h2{font-family:var(--font-heading--family,Arial,sans-serif);font-weight:700;line-height:1.06;letter-spacing:-.055em;color:#4b2419;margin:0}
-#flowlines-community .fl-community__viewport{height:512px}
-#flowlines-community .fl-community__columns{gap:16px}
-#flowlines-community .fl-community__set{gap:16px;padding-bottom:16px}
-#flowlines-community .fl-community__card{border-radius:18px}
-#flowlines-community .fl-community__card--image{height:206px}
-#flowlines-community .fl-community__card--quote{min-height:160px;padding:22px}
-#flowlines-community .fl-community__quote-mark{font-size:38px}
-#flowlines-community .fl-community__card--quote p{margin:11px 0 16px}
-@media(max-width:749px){#flowlines-community .fl-community__viewport{height:384px}#flowlines-community .fl-community__columns{gap:8px}#flowlines-community .fl-community__set{gap:8px;padding-bottom:8px}#flowlines-community .fl-community__card--image{height:144px}#flowlines-community .fl-community__card--quote{min-height:128px;padding:14px}#flowlines-community .fl-community__heading{margin-bottom:22px}}
-</style>
-
-<style>#flowlines-community .fl-community__viewport{width:min(100%,1120px);height:614px;margin-inline:auto}#flowlines-community .fl-community__columns{grid-template-columns:repeat(3,minmax(0,1fr))}#flowlines-community .fl-community__card--image{height:258px;position:relative}#flowlines-community .fl-community__image-label{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 11px;border-radius:999px;background:rgba(47,33,27,.82);color:#fff;font-size:14px;font-weight:700;line-height:1.2;letter-spacing:.01em;box-shadow:0 3px 12px rgba(0,0,0,.14)}@media(max-width:749px){#flowlines-community .fl-community__viewport{height:461px}#flowlines-community .fl-community__columns{grid-template-columns:repeat(2,minmax(0,1fr))}#flowlines-community .fl-community__card--image{height:180px}#flowlines-community .fl-community__image-label{font-size:12px;left:8px;bottom:8px;padding:5px 8px;max-width:calc(100% - 16px)}}</style>
-
-<style>#flowlines-community .fl-community__viewport--mobile{display:none}@media(max-width:749px){#flowlines-community .fl-community__viewport--desktop{display:none}#flowlines-community .fl-community__viewport--mobile{display:block}}</style>
-
-<style media="(max-width: 749px)">
-@media screen and (max-width:749px){
-#shopify-section-{{ section.id }} .fl-community .fl-community__heading{margin:0 auto 18px;padding-inline:16px}
-#shopify-section-{{ section.id }} .fl-community .fl-community__viewport--mobile{height:clamp(380px,58svh,530px)}
-#shopify-section-{{ section.id }} .fl-community .fl-community__columns{padding-inline:12px;gap:10px}
-#shopify-section-{{ section.id }} .fl-community .fl-community__set{gap:10px;padding-bottom:10px}
-#shopify-section-{{ section.id }} .fl-community .fl-community__card{border-radius:15px;min-width:0}
-#shopify-section-{{ section.id }} .fl-community .fl-community__card--image{height:clamp(150px,47vw,270px)}
-#shopify-section-{{ section.id }} .fl-community .fl-community__card--quote{padding:14px 12px;min-height:130px;overflow-wrap:anywhere}
-#shopify-section-{{ section.id }} .fl-community .fl-community__card--quote p{margin:7px 0 11px;line-height:1.28;text-wrap:pretty}
-#shopify-section-{{ section.id }} .fl-community .fl-community__quote-mark{font-size:28px}
-#shopify-section-{{ section.id }} .fl-community .fl-community__label{color:#73645b;letter-spacing:0}
-#shopify-section-{{ section.id }} .fl-community .fl-art-link{margin-top:12px}
-#shopify-section-{{ section.id }} .fl-community .fl-community__viewport--mobile:active .fl-community__rail{animation-play-state:paused}
-#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
-#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
-@media (hover:none) and (prefers-reduced-motion:no-preference){
-#shopify-section-{{ section.id }} .fl-community__viewport--mobile:hover:not(:active):not(:focus-within) .fl-community__rail{animation-play-state:running}
-}
-}
-</style>

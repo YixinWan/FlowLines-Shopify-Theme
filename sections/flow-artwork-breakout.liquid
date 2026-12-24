@@ -14,15 +14,9 @@ assign fg = section.settings[fk]
 <div class="fl-breakout__stage">{% if i == 1 and fg != blank %}<div class="fl-breakout__tote-composition">{{ fg | image_url: width: 1200 | image_tag: loading: "lazy", widths: "400,700,1000,1200", sizes: "(max-width: 720px) 84vw, 32vw", alt: section.settings[tk] }}</div>{% elsif i == 2 and fg != blank %}<div class="fl-breakout__phone-composition">{{ fg | image_url: width: 1200 | image_tag: loading: "lazy", widths: "400,700,1000,1200", sizes: "(max-width: 720px) 84vw, 32vw", alt: section.settings[tk] }}</div>{% else %}<div class="fl-breakout__backplate"></div><div class="fl-breakout__photo">{% if img != blank %}{{ img | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400,600,800,1000', sizes: '(max-width: 720px) 78vw, 32vw', alt: section.settings[tk] }}{% endif %}</div>
 {% if i == 5 and img != blank %}<div class="fl-breakout__paper-pop" aria-hidden="true">{{ img | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450,700,900', sizes: '(max-width: 720px) 85vw, 40vw', alt: '' }}</div>{% endif %}
 {% if i == 4 and img != blank %}<div class="fl-breakout__denim-detail" aria-hidden="true">{{ img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350,500,700', sizes: '240px', alt: '' }}</div>{% endif %}
-{% if i == 1 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-canvas-tote-cutout-v2.png?v=1796113043" loading="lazy" width="1000" height="1000" alt=""></div>{% elsif i == 5 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-paper-artwork-cutout.png?v=1796113053" loading="lazy" width="1000" height="1000" alt=""></div>{% elsif fg != blank %}<div class="fl-breakout__cutout">{{ fg | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 720px) 87vw, 38vw', alt: '' }}</div>{% endif %}{% endif %}</div>
+{% if i == 1 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-canvas-tote-cutout-v2.png?v=1796113043" loading="lazy" alt=""></div>{% elsif i == 5 %}<div class="fl-breakout__cutout fl-breakout__cutout--new"><img src="https://cdn.shopify.com/s/files/1/0825/9462/7823/files/flowlines-paper-artwork-cutout.png?v=1796113053" loading="lazy" alt=""></div>{% elsif fg != blank %}<div class="fl-breakout__cutout">{{ fg | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 720px) 87vw, 38vw', alt: '' }}</div>{% endif %}{% endif %}</div>
 <div class="fl-breakout__caption"><h3>{{ section.settings[tk] | escape }}</h3><p>{{ section.settings[ck] | escape }}</p></div></article>
-{% endfor %}</div></div>{% if section.settings.gallery_label != blank %}<div class="fl-art-link"><a href="{{ routes.root_url }}pages/gallery">{{ section.settings.gallery_label | escape }} <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>{% endif %}
-</section>
-<style>
-#shopify-section-{{ section.id }} .fl-art-link{text-align:center;margin-top:6px}
-#shopify-section-{{ section.id }} .fl-art-link a{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:11px 23px;min-height:46px;color:#572f20;background:#fffaf4;border:1px solid #bc9278;border-radius:50px;text-decoration:none;font-size:16px;font-weight:650;line-height:1.35;transition:background .25s,color .25s}
-#shopify-section-{{ section.id }} .fl-art-link a:is(:hover,:focus-visible){background:#572f20;color:white}
-</style>
+{% endfor %}</div></div></section>
 <style>
 .fl-breakout{background:#fffcf7;color:#302b28;padding:90px 0 72px;overflow:hidden}.fl-breakout__inner{max-width:1480px;margin:auto;padding:0 clamp(20px,4vw,58px)}
 .fl-breakout__intro{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:20px}.fl-breakout__intro small{font-size:12px;font-weight:700;letter-spacing:.2em;color:#987363}
@@ -158,22 +152,12 @@ assign fg = section.settings[fk]
   }
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let last=0,raf=0;
-  const phoneRail=matchMedia('(max-width:749px)');
-  let touchUntil=0, phoneDistance=0;
-  rail.addEventListener('touchstart',()=>{if(phoneRail.matches)touchUntil=performance.now()+3200},{passive:true});
-  rail.addEventListener('touchmove',()=>{if(phoneRail.matches)touchUntil=performance.now()+2400},{passive:true});
-  for(const end of ['touchend','touchcancel'])rail.addEventListener(end,()=>{touchUntil=performance.now()+2400},{passive:true});
   const limit=()=>rail.children[original.length].offsetLeft-rail.children[0].offsetLeft;
   function tick(t){
     if(!root.isConnected){cancelAnimationFrame(raf);return}
-    if(!reduced.matches&&!document.hidden&&(!phoneRail.matches||t>=touchUntil)){
+    if(!reduced.matches&&!document.hidden){
       const elapsed=Math.min(t-last,40);
-      if(phoneRail.matches){
-        phoneDistance+=elapsed*.043;
-        const pixels=Math.floor(phoneDistance);
-        phoneDistance-=pixels;
-        if(pixels)rail.scrollLeft+=pixels;
-      }else rail.scrollLeft+=elapsed*.067;
+      rail.scrollLeft+=elapsed*.067;
       if(rail.scrollLeft>=limit())rail.scrollLeft-=limit();
     }
     last=t;raf=requestAnimationFrame(tick);
@@ -182,274 +166,18 @@ assign fg = section.settings[fk]
 })();
 </script>
 {% schema %}
-{
-  "name": "Breakout gallery",
-  "settings": [
-    {
-      "type": "text",
-      "id": "gallery_label",
-      "label": "Gallery button text",
-      "default": "Explore the gallery"
-    },
-    {
-      "type": "textarea",
-      "id": "heading",
-      "label": "Main heading",
-      "default": "Your ideas. Out of the frame."
-    },
-    {
-      "type": "textarea",
-      "id": "description",
-      "label": "Description",
-      "default": "Real creations by our users, in everyday life."
-    },
-    {
-      "type": "url",
-      "id": "cta_link",
-      "label": "Explore link"
-    },
-    {
-      "type": "text",
-      "id": "cta_label",
-      "label": "Explore text",
-      "default": "Explore the creations"
-    },
-    {
-      "type": "image_picker",
-      "id": "image_1",
-      "label": "Card 1 photo"
-    },
-    {
-      "type": "image_picker",
-      "id": "foreground_1",
-      "label": "Card 1 transparent subject"
-    },
-    {
-      "type": "text",
-      "id": "title_1",
-      "label": "Card 1 title",
-      "default": "Canvas stories"
-    },
-    {
-      "type": "text",
-      "id": "caption_1",
-      "label": "Card 1 caption",
-      "default": "A blank tote, a new beginning."
-    },
-    {
-      "type": "image_picker",
-      "id": "image_2",
-      "label": "Card 2 photo"
-    },
-    {
-      "type": "image_picker",
-      "id": "foreground_2",
-      "label": "Card 2 transparent subject"
-    },
-    {
-      "type": "text",
-      "id": "title_2",
-      "label": "Card 2 title",
-      "default": "Everyday art"
-    },
-    {
-      "type": "text",
-      "id": "caption_2",
-      "label": "Card 2 caption",
-      "default": "Make something personal."
-    },
-    {
-      "type": "image_picker",
-      "id": "image_3",
-      "label": "Card 3 photo"
-    },
-    {
-      "type": "image_picker",
-      "id": "foreground_3",
-      "label": "Card 3 transparent subject"
-    },
-    {
-      "type": "text",
-      "id": "title_3",
-      "label": "Card 3 title",
-      "default": "A colorful moment"
-    },
-    {
-      "type": "text",
-      "id": "caption_3",
-      "label": "Card 3 caption",
-      "default": "Small details, big joy."
-    },
-    {
-      "type": "image_picker",
-      "id": "image_4",
-      "label": "Card 4 photo"
-    },
-    {
-      "type": "text",
-      "id": "title_4",
-      "label": "Card 4 title",
-      "default": "Painted denim"
-    },
-    {
-      "type": "text",
-      "id": "caption_4",
-      "label": "Card 4 caption",
-      "default": "Wear your own artwork."
-    },
-    {
-      "type": "image_picker",
-      "id": "image_5",
-      "label": "Card 5 photo"
-    },
-    {
-      "type": "text",
-      "id": "title_5",
-      "label": "Card 5 title",
-      "default": "Drawn by hand"
-    },
-    {
-      "type": "text",
-      "id": "caption_5",
-      "label": "Card 5 caption",
-      "default": "Ideas on paper."
-    },
-    {
-      "type": "image_picker",
-      "id": "image_6",
-      "label": "Card 6 photo"
-    },
-    {
-      "type": "text",
-      "id": "title_6",
-      "label": "Card 6 title",
-      "default": "Color everywhere"
-    },
-    {
-      "type": "text",
-      "id": "caption_6",
-      "label": "Card 6 caption",
-      "default": "A phone case made personal."
-    },
-    {
-      "type": "header",
-      "content": "Typography and spacing"
-    },
-    {
-      "type": "range",
-      "id": "flow_title_desktop",
-      "label": "Section heading — desktop (px)",
-      "min": 28,
-      "max": 80,
-      "step": 2,
-      "default": 64
-    },
-    {
-      "type": "range",
-      "id": "flow_title_mobile",
-      "label": "Section heading — mobile (px)",
-      "min": 24,
-      "max": 52,
-      "step": 2,
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "flow_subtitle_desktop",
-      "label": "Subtitle — desktop (px)",
-      "min": 16,
-      "max": 36,
-      "step": 1,
-      "default": 22
-    },
-    {
-      "type": "range",
-      "id": "flow_subtitle_mobile",
-      "label": "Subtitle — mobile (px)",
-      "min": 14,
-      "max": 26,
-      "step": 1,
-      "default": 17
-    },
-    {
-      "type": "range",
-      "id": "flow_card_desktop",
-      "label": "Artwork titles — desktop (px)",
-      "min": 18,
-      "max": 44,
-      "step": 1,
-      "default": 27
-    },
-    {
-      "type": "range",
-      "id": "flow_card_mobile",
-      "label": "Artwork titles — mobile (px)",
-      "min": 16,
-      "max": 34,
-      "step": 1,
-      "default": 22
-    },
-    {
-      "type": "range",
-      "id": "flow_caption_desktop",
-      "label": "Artwork descriptions — desktop (px)",
-      "min": 12,
-      "max": 28,
-      "step": 1,
-      "default": 17
-    },
-    {
-      "type": "range",
-      "id": "flow_caption_mobile",
-      "label": "Artwork descriptions — mobile (px)",
-      "min": 12,
-      "max": 24,
-      "step": 1,
-      "default": 15
-    },
-    {
-      "type": "range",
-      "id": "flow_pad_desktop",
-      "label": "Top space — desktop (px)",
-      "min": 20,
-      "max": 100,
-      "step": 2,
-      "default": 40
-    },
-    {
-      "type": "range",
-      "id": "flow_pad_bottom_desktop",
-      "label": "Bottom space — desktop (px)",
-      "min": 20,
-      "max": 100,
-      "step": 2,
-      "default": 40
-    },
-    {
-      "type": "range",
-      "id": "flow_pad_mobile",
-      "label": "Top space — mobile (px)",
-      "min": 20,
-      "max": 80,
-      "step": 2,
-      "default": 32
-    },
-    {
-      "type": "range",
-      "id": "flow_pad_bottom_mobile",
-      "label": "Bottom space — mobile (px)",
-      "min": 20,
-      "max": 80,
-      "step": 2,
-      "default": 32
-    }
-  ],
-  "presets": [
-    {
-      "name": "Breakout gallery"
-    }
-  ]
-}
+{"name":"Breakout gallery","settings":[
+{"type":"textarea","id":"heading","label":"Main heading","default":"Your ideas. Out of the frame."},
+{"type":"textarea","id":"description","label":"Description","default":"Real creations by our users, in everyday life."},
+{"type":"url","id":"cta_link","label":"Explore link"},
+{"type":"text","id":"cta_label","label":"Explore text","default":"Explore the creations"},
+{"type":"image_picker","id":"image_1","label":"Card 1 photo"},{"type":"image_picker","id":"foreground_1","label":"Card 1 transparent subject"},{"type":"text","id":"title_1","label":"Card 1 title","default":"Canvas stories"},{"type":"text","id":"caption_1","label":"Card 1 caption","default":"A blank tote, a new beginning."},
+{"type":"image_picker","id":"image_2","label":"Card 2 photo"},{"type":"image_picker","id":"foreground_2","label":"Card 2 transparent subject"},{"type":"text","id":"title_2","label":"Card 2 title","default":"Everyday art"},{"type":"text","id":"caption_2","label":"Card 2 caption","default":"Make something personal."},
+{"type":"image_picker","id":"image_3","label":"Card 3 photo"},{"type":"image_picker","id":"foreground_3","label":"Card 3 transparent subject"},{"type":"text","id":"title_3","label":"Card 3 title","default":"A colorful moment"},{"type":"text","id":"caption_3","label":"Card 3 caption","default":"Small details, big joy."},
+{"type":"image_picker","id":"image_4","label":"Card 4 photo"},{"type":"text","id":"title_4","label":"Card 4 title","default":"Painted denim"},{"type":"text","id":"caption_4","label":"Card 4 caption","default":"Wear your own artwork."},
+{"type":"image_picker","id":"image_5","label":"Card 5 photo"},{"type":"text","id":"title_5","label":"Card 5 title","default":"Drawn by hand"},{"type":"text","id":"caption_5","label":"Card 5 caption","default":"Ideas on paper."},
+{"type":"image_picker","id":"image_6","label":"Card 6 photo"},{"type":"text","id":"title_6","label":"Card 6 title","default":"Color everywhere"},{"type":"text","id":"caption_6","label":"Card 6 caption","default":"A phone case made personal."}
+],"presets":[{"name":"Breakout gallery"}]}
 {% endschema %}<style>
 /* Compact gallery scale while preserving caption sizes. */
 .fl-breakout{padding-top:78px;padding-bottom:65px}
@@ -529,54 +257,4 @@ assign fg = section.settings[fk]
 /* Blend the pale baked-in image backgrounds into the white gallery. */
 .fl-breakout__tote-composition img{filter:brightness(1.055);mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 .fl-breakout__phone-composition img{filter:brightness(1.10);mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
-</style>
-
-<style>
-@media(min-width:750px){#shopify-section-{{ section.id }} .fl-breakout h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__intro p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item p{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
-@media(max-width:749px){#shopify-section-{{ section.id }} .fl-breakout h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__intro p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
-@media(min-width:750px){#shopify-section-{{ section.id }} .fl-breakout{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-breakout{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile | default: 32 }}px!important}}
-</style>
-
-<style>
-@media(min-width:721px){#shopify-section-{{ section.id }} .fl-breakout__intro{margin-bottom:40px!important}}@media(max-width:720px){#shopify-section-{{ section.id }} .fl-breakout__intro{margin-bottom:25px!important}}
-</style>
-
-<style>
-#shopify-section-{{ section.id }} .fl-breakout__intro{margin-bottom:0!important}
-</style>
-
-<style>
-#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+1){--rise:-18px;--angle:-1deg}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+2){--rise:32px;--angle:.8deg}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+3){--rise:-12px;--angle:-1.1deg}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+4){--rise:40px;--angle:1.2deg}#shopify-section-{{ section.id }} .fl-breakout__caption,#shopify-section-{{ section.id }} .fl-breakout__item--plain .fl-breakout__caption{width:70%;box-sizing:border-box;margin:clamp(-58px,-4vw,-36px) auto 0;padding:0 8px;text-align:center}@media(max-width:720px){#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+1){--rise:-9px}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+2){--rise:16px}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+3){--rise:-6px}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+4){--rise:20px}#shopify-section-{{ section.id }} .fl-breakout__caption,#shopify-section-{{ section.id }} .fl-breakout__item--plain .fl-breakout__caption{margin-top:-40px}}
-</style>
-
-<style>
-#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+1){--rise:-8px;--angle:-.5deg}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+2){--rise:14px;--angle:.4deg}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+3){--rise:-6px;--angle:-.5deg}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+4){--rise:18px;--angle:.6deg}#shopify-section-{{ section.id }} .fl-breakout__caption,#shopify-section-{{ section.id }} .fl-breakout__item--plain .fl-breakout__caption{width:70%;box-sizing:border-box;margin:8px auto 0!important;padding:0 8px;text-align:center;position:relative;z-index:5}@media(max-width:720px){#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+1){--rise:-4px}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+2){--rise:8px}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+3){--rise:-3px}#shopify-section-{{ section.id }} .fl-breakout__item:nth-child(6n+4){--rise:10px}}
-</style>
-
-<style>
-#shopify-section-{{ section.id }} .fl-breakout__gallery{padding-top:28px;padding-bottom:26px}
-@media(max-width:720px){#shopify-section-{{ section.id }} .fl-breakout__gallery{padding-top:22px;padding-bottom:22px}}
-</style>
-
-<style media="(max-width: 749px)">
-@media screen and (max-width:749px){
-#shopify-section-{{ section.id }} .fl-breakout__inner{padding-inline:0}
-#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__intro{padding-inline:18px}
-#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__gallery{gap:6px;margin:0;padding:12px 6px 16px;overscroll-behavior-x:contain}
-#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item:nth-child(n){--rise:0px;flex-basis:min(77vw,340px)}
-#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__stage{height:min(81vw,365px)}
-#shopify-section-{{ section.id }} .fl-breakout .fl-breakout__item .fl-breakout__caption{width:92%;margin:0 auto!important;text-align:center}
-#shopify-section-{{ section.id }} .fl-breakout__caption h3{margin:0 0 5px;line-height:1.15}
-#shopify-section-{{ section.id }} .fl-breakout__caption p{margin:0;line-height:1.4}
-#shopify-section-{{ section.id }} .fl-breakout .fl-art-link{margin-top:4px}
-#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
-#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
-}
-</style>
-
-<style>
-.fl-breakout__tote-composition:has(img[src*="f1c3213898e2"]){mix-blend-mode:normal;filter:drop-shadow(0 8px 9px #452e201f)}
-.fl-breakout__tote-composition img[src*="f1c3213898e2"]{filter:none;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201135%201386%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M280%20155%20Q286%20111%20327%20113%20L645%20154%20L882%20138%20Q940%20134%20943%20197%20L984%20895%20Q984%20928%20949%20938%20L830%20983%20L827%201013%20Q823%201050%20786%201045%20L667%201033%20L521%201075%20Q504%201079%20498%201058%20L479%201011%20L217%20981%20Q180%20977%20185%20940%20Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201135%201386%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M280%20155%20Q286%20111%20327%20113%20L645%20154%20L882%20138%20Q940%20134%20943%20197%20L984%20895%20Q984%20928%20949%20938%20L830%20983%20L827%201013%20Q823%201050%20786%201045%20L667%201033%20L521%201075%20Q504%201079%20498%201058%20L479%201011%20L217%20981%20Q180%20977%20185%20940%20Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat}
-.fl-breakout__phone-composition:has(img[src*="ba02c761d770"]){mix-blend-mode:normal;filter:drop-shadow(0 8px 9px #452e201f)}
-.fl-breakout__phone-composition img[src*="ba02c761d770"]{filter:none;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201086%201448%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M191%20431%20L175%20405%20Q152%20365%20194%20338%20L447%20184%20Q490%20158%20518%20205%20L579%20307%20H823%20C870%20307%20907%20345%20907%20391%20V584%20C932%20598%20949%20618%20967%20625%20Q981%20631%20981%20647%20V933%20Q980%20960%20951%20953%20Q933%20949%20907%20949%20V1077%20C907%201124%20870%201160%20823%201160%20H275%20C228%201160%20191%201124%20191%201076%20Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201086%201448%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M191%20431%20L175%20405%20Q152%20365%20194%20338%20L447%20184%20Q490%20158%20518%20205%20L579%20307%20H823%20C870%20307%20907%20345%20907%20391%20V584%20C932%20598%20949%20618%20967%20625%20Q981%20631%20981%20647%20V933%20Q980%20960%20951%20953%20Q933%20949%20907%20949%20V1077%20C907%201124%20870%201160%20823%201160%20H275%20C228%201160%20191%201124%20191%201076%20Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat}
 </style>
