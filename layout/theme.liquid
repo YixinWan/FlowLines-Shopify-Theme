@@ -36,6 +36,38 @@
     {% endif %}
 
     {{ content_for_header }}
+    {% if template.name == 'index' or template.suffix == 'gallery' %}
+      <style id="flowlines-page-palette">
+        /* Flowlines page palette */
+        :root {
+          --fl-paper: #fffcf7;
+          --fl-linen: #f6efe6;
+          --fl-ink: #514b46;
+          --fl-line: #e5d9cc;
+        }
+        #header-group .fl-top-ribbon, #MainContent .fl-signup, body .fl-waitlist-modal { background-color: var(--fl-ink); }
+        #MainContent .fl-hero { background-color: #39332f; }
+        #MainContent .flow-trust { background-color: var(--fl-linen); border-color: var(--fl-line); }
+        #MainContent .fl-breakout, #MainContent .flow-use-cases, #MainContent .fl-personal,
+        #MainContent .fl-adjust, #MainContent .fl-app, #MainContent .fl-faq { background: var(--fl-paper); }
+        #MainContent .fl-breakout .fl-breakout__backplate { background: #eee4d9 !important; }
+        #MainContent .fl-breakout .fl-breakout__item:nth-child(even) .fl-breakout__backplate { background: #f2e1d4 !important; }
+        #MainContent .shopify-section .fl-film, #MainContent .shopify-section .fl-start,
+        #MainContent .fl-pains, #MainContent .fl-process, #MainContent .fl-community {
+          background: var(--fl-paper) !important;
+        }
+        #MainContent .flow-use-cases__card, #MainContent .fl-community__card--quote { background-color: #fff; }
+        #MainContent .fl-start .fl-start__card::before, #MainContent .fl-start .fl-start__copy { background: var(--fl-linen); }
+        #MainContent .fl-community__card--image { background-color: #faf6f0; }
+        #MainContent .fl-community__card, #MainContent .fl-faq__list, #MainContent .fl-faq details { border-color: var(--fl-line); }
+        #MainContent .museum12 { background-color: #eee3d4; }
+        #MainContent .museum12 .fw-frame, #MainContent .museum12 .fw-list figcaption { background-color: var(--fl-paper); }
+        footer .fl-footer, footer .shopify-section:has([data-testid="footer-utilities"]) > :is(.section-background,.section) {
+          background-color: var(--fl-ink) !important;
+        }
+        footer [data-testid="footer-utilities"] { border-color: #ffffff30; }
+      </style>
+    {% endif %}
   </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
@@ -152,7 +184,6 @@
         .fl-faq h2,
         .flow-duo__heading h2 {
           font-family: var(--font-heading--family, inherit) !important;
-          font-size: clamp(38px, 4.7vw, 68px) !important;
           font-weight: 700 !important;
           line-height: 1.02 !important;
           letter-spacing: -.055em !important;
@@ -168,7 +199,6 @@
           .fl-videos__heading h2,
           .fl-faq h2,
           .flow-duo__heading h2 {
-            font-size: clamp(30px, 8vw, 48px) !important;
             white-space: normal;
           }
         }
