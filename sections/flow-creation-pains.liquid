@@ -2,19 +2,19 @@
   <div class="fl-pains__inner">
     <header class="fl-pains__intro">
       <h2 id="fl-pains-title-{{ section.id }}">{{ section.settings.title_first | escape }} <span>{{ section.settings.title_second | escape }}</span></h2>
-      <p>{{ section.settings.intro_first | escape }} <strong>{{ section.settings.intro_highlight | escape }}</strong></p>
+      <p>{% if section.settings.intro_first != blank %}<span>{{ section.settings.intro_first | escape }}</span>{% endif %}<strong>{{ section.settings.intro_highlight | escape }}</strong></p>
     </header>
     <div class="fl-pains__viewport" tabindex="0" aria-label="Pain point comparisons">
       <div class="fl-pains__track">
         {% for block in section.blocks %}
           <div class="fl-pains__pair" {{ block.shopify_attributes }}>
-            <article class="fl-pains__card fl-pains__card--problem">
+            <article class="fl-pains__card fl-pains__card--problem"><span class="fl-pains__status fl-pains__status--problem" aria-label="Problem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span>
               {% if block.settings.pain != blank %}
                 {{ block.settings.pain | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 749px) 90vw, 36vw', alt: block.settings.pain_heading }}
               {% endif %}
               <h3>{{ block.settings.pain_heading | escape }}</h3>
             </article>
-            <article class="fl-pains__card fl-pains__card--solution">
+            <article class="fl-pains__card fl-pains__card--solution"><span class="fl-pains__status fl-pains__status--solution" aria-label="Solution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg></span>
               {% if block.settings.solution != blank %}
                 {{ block.settings.solution | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400,700,1000,1200', sizes: '(max-width: 749px) 90vw, 36vw', alt: block.settings.solution_heading }}
               {% endif %}
@@ -31,7 +31,7 @@
           <button class="fl-pains__dot{% if forloop.first %} is-active{% endif %}" type="button" data-pain-dot="{{ forloop.index0 }}" aria-label="{{ block.settings.pain_heading | escape }} — {{ block.settings.solution_heading | escape }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>
         {% endfor %}
       </div>
-      <a class="fl-pains__cta" href="#waitlist">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>
+      <a class="fl-pains__cta" href="#waitlist" data-flow-waitlist-open>{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -97,10 +97,6 @@ const panels=[...root.querySelectorAll('.fl-pains__pair')];
 const dots=[...root.querySelectorAll('[data-pain-dot]')];
 if(panels.length<2)return;
 const mobile=window.matchMedia('(max-width:749px)');
-const before=panels[panels.length-1].cloneNode(true),after=panels[0].cloneNode(true);
-for(const clone of [before,after]){clone.setAttribute('aria-hidden','true');clone.setAttribute('inert','');clone.removeAttribute('data-shopify-editor-block')}
-track.prepend(before);
-track.append(after);
 let index=0,locked=false,accumulated=0,resetTimer;
 function show(next){
 index=Math.max(0,Math.min(panels.length-1,next));
@@ -108,22 +104,19 @@ if(!mobile.matches){const target=panels[index];track.style.transform='translate3
 [...track.children].forEach(panel=>panel.classList.toggle('is-active',panel===panels[index]));
 dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===index);dot.setAttribute('aria-current',String(i===index))});
 }
+const wheelThreshold={{ section.settings.wheel_threshold | default: 240 }},pauseMs={{ section.settings.wheel_pause | default: 900 }};
 root.addEventListener('wheel',event=>{
-if(mobile.matches||event.ctrlKey)return;
-const rect=root.getBoundingClientRect();
-if(Math.abs((rect.top+rect.bottom-window.innerHeight)/2)>=Math.min(100,window.innerHeight*.12))return;
-const delta=Math.abs(event.deltaY)>=Math.abs(event.deltaX)?event.deltaY:event.deltaX;
-if(!delta)return;
-const direction=Math.sign(delta);
-if((direction>0&&index===panels.length-1)||(direction<0&&index===0))return;
-event.preventDefault();
-if(locked)return;
-accumulated+=delta;
-clearTimeout(resetTimer);
-resetTimer=setTimeout(()=>{accumulated=0},220);
-if(Math.abs(accumulated)<120)return;
-show(index+Math.sign(accumulated));
-accumulated=0;locked=true;setTimeout(()=>{locked=false},950);
+ if(mobile.matches||event.ctrlKey)return;
+ const rect=root.getBoundingClientRect();
+ if(rect.top>innerHeight*.25||rect.bottom<innerHeight*.75)return;
+ const direction=Math.sign(event.deltaY);
+ if(!direction||(direction<0&&index===0)||(direction>0&&index===panels.length-1))return;
+ event.preventDefault();
+ if(locked)return;
+ accumulated+=event.deltaY;
+ clearTimeout(resetTimer);resetTimer=setTimeout(()=>accumulated=0,350);
+ if(Math.abs(accumulated)<wheelThreshold)return;
+ show(index+Math.sign(accumulated));accumulated=0;locked=true;setTimeout(()=>locked=false,pauseMs);
 },{passive:false});
 viewport.addEventListener('keydown',event=>{if(mobile.matches)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();show(index+(event.key==='ArrowRight'?1:-1))}});
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
@@ -134,16 +127,264 @@ show(0);
 })();
 </script>
 {% schema %}
-{"name":"Creative pain points","settings":[
-{"type":"text","id":"title_first","label":"Heading first line","default":"You have the idea."},
-{"type":"text","id":"title_second","label":"Heading second line","default":"Where do you begin?"},
-{"type":"text","id":"intro_first","label":"Intro first sentence","default":"The hardest part is starting."},
-{"type":"text","id":"intro_highlight","label":"Highlighted intro","default":"Flowlines One helps beginners get past the most common roadblocks."},
-{"type":"text","id":"link_label","label":"Button label","default":"Try Flowlines One"}
-],"blocks":[{"type":"comparison","name":"Comparison","settings":[
-{"type":"text","id":"pain_heading","label":"Pain point text"},
-{"type":"text","id":"solution_heading","label":"Solution text"},
-{"type":"image_picker","id":"pain","label":"Pain point image"},
-{"type":"image_picker","id":"solution","label":"Solution image"}
-]}],"max_blocks":6,"presets":[{"name":"Creative pain points"}]}
+{
+  "name": "Creative pain points",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_first",
+      "label": "Heading first line",
+      "default": "You have the idea."
+    },
+    {
+      "type": "text",
+      "id": "title_second",
+      "label": "Heading second line",
+      "default": "Where do you begin?"
+    },
+    {
+      "type": "text",
+      "id": "intro_first",
+      "label": "Intro first sentence",
+      "default": "The hardest part is starting."
+    },
+    {
+      "type": "text",
+      "id": "intro_highlight",
+      "label": "Highlighted intro",
+      "default": "Flowlines One helps beginners get past the most common roadblocks."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Button label",
+      "default": "Try Flowlines One"
+    },
+    {
+      "type": "range",
+      "id": "wheel_threshold",
+      "label": "Scroll needed to switch card",
+      "min": 80,
+      "max": 600,
+      "step": 20,
+      "default": 240
+    },
+    {
+      "type": "range",
+      "id": "wheel_pause",
+      "label": "Pause after switching (ms)",
+      "min": 300,
+      "max": 1800,
+      "step": 100,
+      "default": 900
+    },
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Section heading — desktop (px)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Section heading — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_desktop",
+      "label": "Intro text — desktop (px)",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_mobile",
+      "label": "Intro text — mobile (px)",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_card_desktop",
+      "label": "Comparison card text — desktop (px)",
+      "min": 18,
+      "max": 44,
+      "step": 1,
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "flow_card_mobile",
+      "label": "Comparison card text — mobile (px)",
+      "min": 16,
+      "max": 34,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Top space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_bottom_desktop",
+      "label": "Bottom space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Top space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_bottom_mobile",
+      "label": "Bottom space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "flow_gap_desktop",
+      "label": "Heading, cards and action gap — desktop (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "flow_gap_mobile",
+      "label": "Heading, cards and action gap — mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "comparison",
+      "name": "Comparison",
+      "settings": [
+        {
+          "type": "text",
+          "id": "pain_heading",
+          "label": "Pain point text"
+        },
+        {
+          "type": "text",
+          "id": "solution_heading",
+          "label": "Solution text"
+        },
+        {
+          "type": "image_picker",
+          "id": "pain",
+          "label": "Pain point image"
+        },
+        {
+          "type": "image_picker",
+          "id": "solution",
+          "label": "Solution image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Creative pain points"
+    }
+  ]
+}
 {% endschema %}
+
+<style>#flowlines-creation-pains .fl-pains__intro p{font-size:clamp(17px,2.2vw,30px);line-height:1.35}#flowlines-creation-pains .fl-pains__intro p span,#flowlines-creation-pains .fl-pains__intro p strong{display:block}#flowlines-creation-pains .fl-pains__intro strong{font-weight:700}@media(max-width:749px){#flowlines-creation-pains .fl-pains__intro p{font-size:17px}}</style>
+<style>@media(min-width:750px){#flowlines-creation-pains{display:block;min-height:300svh;padding:0 24px}#flowlines-creation-pains .fl-pains__inner{position:sticky;top:0;min-height:100svh;box-sizing:border-box;align-content:center}#flowlines-creation-pains .fl-pains__pair{height:clamp(360px,51svh,650px)}}@media(max-width:749px){#flowlines-creation-pains{min-height:0}}</style>
+<style>@media(min-width:750px){#flowlines-creation-pains{display:grid;min-height:112svh;padding:50px 24px}#flowlines-creation-pains .fl-pains__inner{position:relative;top:auto;min-height:0}}</style>
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-pains h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .fl-pains .fl-pains__intro p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .fl-pains .fl-pains__card h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .fl-pains h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .fl-pains .fl-pains__intro p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .fl-pains .fl-pains__card h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-pains{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-pains{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile | default: 32 }}px!important}}
+</style>
+
+<style>
+@media(min-width:750px){#flowlines-creation-pains{min-height:0!important;height:auto!important;align-items:stretch}#flowlines-creation-pains .fl-pains__inner{align-content:start;gap:24px}#flowlines-creation-pains .fl-pains__intro{margin-bottom:0}}
+</style>
+
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} #flowlines-creation-pains{min-height:0!important;height:auto!important;display:block!important;padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop | default: 40 }}px!important}#shopify-section-{{ section.id }} #flowlines-creation-pains .fl-pains__inner{position:relative!important;min-height:0!important;gap:{{ section.settings.flow_gap_desktop | default: 24 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} #flowlines-creation-pains{min-height:0!important;height:auto!important;display:block!important;padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile | default: 32 }}px!important}#shopify-section-{{ section.id }} #flowlines-creation-pains .fl-pains__inner{gap:{{ section.settings.flow_gap_mobile | default: 24 }}px!important}}
+</style>
+
+<style>#flowlines-creation-pains .fl-pains__status{position:absolute;z-index:4;top:16px;left:16px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;box-shadow:0 5px 16px rgba(22,17,14,.18);border:1px solid rgba(255,255,255,.6)}#flowlines-creation-pains .fl-pains__status svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#flowlines-creation-pains .fl-pains__status--problem{background:#f8f7f4;color:#655e5b}#flowlines-creation-pains .fl-pains__status--solution{background:#386c53;color:#fff}@media(max-width:749px){#flowlines-creation-pains .fl-pains__status{top:12px;left:12px;width:32px;height:32px}#flowlines-creation-pains .fl-pains__status svg{width:17px;height:17px}}</style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-pains{padding-inline:16px}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__inner{grid-template-columns:minmax(0,1fr);gap:16px}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__viewport{min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__track{gap:0;transform:none!important}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;flex:0 0 100%;filter:none;scroll-snap-align:start;scroll-snap-stop:always}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__pair .fl-pains__card{min-width:0;height:clamp(224px,65vw,360px);border-radius:15px;margin:0}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__card h3{left:10px;right:10px;bottom:13px;line-height:1.16;font-size:min({{ section.settings.flow_card_mobile | default: 22 }}px,4.45vw)!important;text-wrap:balance;overflow-wrap:anywhere}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__card:after{inset:32% 0 0;background:linear-gradient(transparent,#201008cc)}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__dots{gap:0}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__dot{width:42px;height:42px;background:transparent;display:grid;place-items:center}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__dot::before{content:"";width:10px;height:10px;border-radius:99px;background:#cfb5a5}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__dot.is-active::before{background:#83452b;width:22px}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__footer{gap:5px;margin-top:-10px}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__cta{min-height:46px;padding:12px 22px;font-size:16px}
+#shopify-section-{{ section.id }} .fl-pains .fl-pains__dot.is-active{background:transparent;transform:none}
+#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
+#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
+}
+</style>
+
+<script>
+(()=>{
+ const area=document.getElementById('shopify-section-{{ section.id }}');
+ const viewport=area?.querySelector('.fl-pains__viewport');
+ if(!viewport)return;
+ const phone=matchMedia('(max-width:749px)');
+ const dots=[...area.querySelectorAll('[data-pain-dot]')];
+ const pairs=[...area.querySelectorAll('.fl-pains__pair')];
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>{
+   if(phone.matches)viewport.scrollLeft=i*viewport.clientWidth;
+ }));
+ viewport.addEventListener('scroll',()=>{
+   if(!phone.matches||!viewport.clientWidth)return;
+   const current=Math.round(viewport.scrollLeft/viewport.clientWidth);
+   dots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===current);dot.setAttribute('aria-current',String(i===current));pairs[i]?.classList.toggle('is-active',i===current)});
+ },{passive:true});
+})();
+</script>
