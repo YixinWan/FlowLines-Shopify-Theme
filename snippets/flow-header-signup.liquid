@@ -138,23 +138,20 @@
           result(false, 'We couldn’t confirm your signup. Please try again.');
         }
       }
-      form.addEventListener('submit', event => {
+      handlers.set(form, event => {
         if (pending) { event.preventDefault(); return; }
-        joining();
-      }, true);
-      handlers.set(form, () => {
-        if (pending) return true;
-        if (nativeRetry || !form.checkValidity()) return false;
-        // If protection is re-enabled in Preferences, defer to Shopify.
-        if (form.querySelector('[name="h-captcha-response"], [name="g-recaptcha-response"]')) return false;
-        send(new FormData(form));
-        return true;
+        if (nativeRetry || !form.checkValidity()) return;
+        // Defer to Shopify if form protection is enabled again.
+        if (form.querySelector('[name="h-captcha-response"], [name="g-recaptcha-response"]')) return;
+        const data = new FormData(form);
+        event.preventDefault();
+        send(data);
       });
     }
-    // Respect native validation and any existing Shopify submit handlers.
+    // Handle only these waitlist forms before the event bubbles through the theme.
     window.addEventListener('submit', event => {
-      if (!event.defaultPrevented && handlers.get(event.target)?.()) event.preventDefault();
-    });
+      if (!event.defaultPrevented) handlers.get(event.target)?.(event);
+    }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWaitlist, { once: true });
   else initWaitlist();
