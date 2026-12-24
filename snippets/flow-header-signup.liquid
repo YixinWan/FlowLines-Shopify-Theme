@@ -1,7 +1,7 @@
 {% comment %} Compact early-access signup in the persistent header; shares Shopify customer list with the homepage form. {% endcomment %}
 <div class="flow-header-signup">
   {% form 'customer', id: 'FlowlinesHeaderSignup' %}
-    <input type="hidden" name="contact[tags]" value="newsletter,flowlines-early-access,signup-header">
+    <input type="hidden" name="contact[tags]" value="newsletter,flowlines-early-access">
     <div class="flow-header-signup__fields">
       <label class="visually-hidden" for="FlowlinesHeaderEmail">Email address</label>
       <input id="FlowlinesHeaderEmail" type="email" name="contact[email]" placeholder="Your email" autocomplete="email" required value="{{ form.email | escape }}">

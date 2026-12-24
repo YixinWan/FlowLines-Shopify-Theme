@@ -4,10 +4,9 @@
   {% endif %}
   <div class="fl-hero__shade"></div>
   <div class="fl-hero__content">
-    <span class="fl-hero__eyebrow">FLOWLINES · CREATE WITH CONFIDENCE</span>
     <h1>{{ section.settings.title_1 | escape | newline_to_br }}</h1>
     <p>{{ section.settings.text_1 | escape }}</p>
-    <a class="fl-hero__cta" href="/#waitlist">Join Waitlist <span aria-hidden="true">↗</span></a>
+    <a class="fl-hero__cta" href="#waitlist" data-flow-waitlist-open>Join Waitlist <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 <style>
@@ -23,7 +22,127 @@
 @media(max-width:749px){#flow-hero-{{ section.id }}{height:650px}#flow-hero-{{ section.id }} .fl-hero__image{object-position:60% center}#flow-hero-{{ section.id }} .fl-hero__shade{background:linear-gradient(0deg,rgba(10,18,22,.68),rgba(10,18,22,.28) 78%)}#flow-hero-{{ section.id }} .fl-hero__content{padding:72px 24px 100px}#flow-hero-{{ section.id }} h1{font-size:clamp(38px,10vw,52px)}#flow-hero-{{ section.id }} p{font-size:18px}}
 </style>
 {% schema %}
-{"name":"Flowlines hero","settings":[{"type":"image_picker","id":"image_1","label":"Hero image"},{"type":"textarea","id":"title_1","label":"Headline","default":"Find your flow. Paint your masterpiece."},{"type":"text","id":"text_1","label":"Description","default":"An intelligent drawing assistant that helps beginners create original artwork on paper."}],"presets":[{"name":"Flowlines hero"}]}
+{
+  "name": "Flowlines hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Hero image"
+    },
+    {
+      "type": "textarea",
+      "id": "title_1",
+      "label": "Headline",
+      "default": "Find your flow. Paint your masterpiece."
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Description",
+      "default": "An intelligent drawing assistant that helps beginners create original artwork on paper."
+    },
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_height_desktop",
+      "label": "Height — desktop (px)",
+      "min": 480,
+      "max": 1000,
+      "step": 20,
+      "default": 720
+    },
+    {
+      "type": "range",
+      "id": "flow_height_mobile",
+      "label": "Height — mobile (px)",
+      "min": 440,
+      "max": 760,
+      "step": 8,
+      "default": 592
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Title — desktop (px)",
+      "min": 40,
+      "max": 100,
+      "step": 2,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Title — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_desktop",
+      "label": "Description — desktop (px)",
+      "min": 16,
+      "max": 32,
+      "step": 1,
+      "default": 23
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_mobile",
+      "label": "Description — mobile (px)",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Content top space — desktop (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_bottom_desktop",
+      "label": "Content bottom space — desktop (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Content top space — mobile (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_bottom_mobile",
+      "label": "Content bottom space — mobile (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flowlines hero"
+    }
+  ]
+}
 {% endschema %}
 <style>
 #flow-hero-{{ section.id }} h1{max-width:1000px;font-size:clamp(44px,5vw,72px);white-space:nowrap}
@@ -70,5 +189,24 @@
 #flow-hero-{{ section.id }} .fl-hero__content{max-width:1900px;padding-left:clamp(36px,4vw,76px);padding-right:40px}
 #flow-hero-{{ section.id }} h1{font-size:clamp(56px,5.9vw,88px)}
 #flow-hero-{{ section.id }} p{font-size:clamp(21px,1.85vw,27px)}
+}
+</style>
+
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .fl-hero{height:{{ section.settings.flow_height_desktop | default: 720 }}px!important}#shopify-section-{{ section.id }} .fl-hero h1{font-size:{{ section.settings.flow_title_desktop | default: 80 }}px!important}#shopify-section-{{ section.id }} .fl-hero p{font-size:{{ section.settings.flow_subtitle_desktop | default: 23 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .fl-hero{height:{{ section.settings.flow_height_mobile | default: 592 }}px!important}#shopify-section-{{ section.id }} .fl-hero h1{font-size:{{ section.settings.flow_title_mobile | default: 32 }}px!important;white-space:normal!important}#shopify-section-{{ section.id }} .fl-hero p{font-size:{{ section.settings.flow_subtitle_mobile | default: 18 }}px!important}}
+
+</style>
+
+<style>@media(min-width:750px){#flow-hero-{{ section.id }} .fl-hero__content{padding-top:{{ section.settings.flow_pad_desktop }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop }}px!important}}@media(max-width:749px){#flow-hero-{{ section.id }} .fl-hero__content{padding-top:{{ section.settings.flow_pad_mobile }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile }}px!important}}</style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .fl-hero{max-height:82svh;min-height:460px}
+#shopify-section-{{ section.id }} .fl-hero .fl-hero__content{padding-inline:clamp(18px,5vw,32px);justify-content:flex-end;box-sizing:border-box}
+#shopify-section-{{ section.id }} .fl-hero .fl-hero__shade{background:linear-gradient(0deg,#1b100cd9 0%,#20120e91 33%,#170f0714 77%)}
+#shopify-section-{{ section.id }} .fl-hero h1{margin-bottom:12px;line-height:1.08;text-wrap:balance}
+#shopify-section-{{ section.id }} .fl-hero p{margin-bottom:20px;line-height:1.38;max-width:34ch;text-wrap:pretty}
+#shopify-section-{{ section.id }} .fl-hero .fl-hero__cta{padding:14px 24px;min-height:48px;gap:24px}
+#shopify-section-{{ section.id }} .fl-hero .fl-hero__image{object-position:67% center}
 }
 </style>
