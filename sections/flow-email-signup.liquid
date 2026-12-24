@@ -11,7 +11,7 @@
       <ul class="fl-signup__benefits" role="list">
         <li>{% if section.settings.benefit_2 contains 'free early product testing' %}{% assign benefit_2_parts = section.settings.benefit_2 | split: 'free early product testing' %}{{ benefit_2_parts.first | escape }}<strong>free early product testing</strong>{{ benefit_2_parts.last | escape }}{% else %}{{ section.settings.benefit_2 | escape }}{% endif %}</li><li>{% if section.settings.benefit_3 contains 'early-member pricing' %}{% assign benefit_3_parts = section.settings.benefit_3 | split: 'early-member pricing' %}{{ benefit_3_parts.first | escape }}<strong>early-member pricing</strong>{{ benefit_3_parts.last | escape }}{% else %}{{ section.settings.benefit_3 | escape }}{% endif %}</li><li>{{ section.settings.benefit_4 | escape }}</li>
       </ul>
-      {% form 'customer', id: fl_form_id, data-shopify-captcha: 'true' %}
+      {% form 'customer', id: fl_form_id %}
         <input type="hidden" name="contact[tags]" value="newsletter,flowlines-early-access">
         <div class="fl-signup__fields"><label class="visually-hidden" for="FlowlinesSignupEmail-{{ section.id }}">Email address</label><input id="FlowlinesSignupEmail-{{ section.id }}" type="email" name="contact[email]" placeholder="{{ section.settings.email_placeholder | escape }}" autocomplete="email" required value="{{ form.email | escape }}"><button type="submit">{{ section.settings.button_label | escape }}</button></div>
         {% if form.posted_successfully? %}<p class="fl-signup__message" role="status">You're on the list. See you soon!</p>{% elsif form.errors %}<div class="fl-signup__message fl-signup__message--error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
@@ -32,7 +32,7 @@
       <ul class="fl-signup__benefits" role="list">
         <li>{% if section.settings.benefit_2 contains 'free early product testing' %}{% assign benefit_2_parts = section.settings.benefit_2 | split: 'free early product testing' %}{{ benefit_2_parts.first | escape }}<strong>free early product testing</strong>{{ benefit_2_parts.last | escape }}{% else %}{{ section.settings.benefit_2 | escape }}{% endif %}</li><li>{% if section.settings.benefit_3 contains 'early-member pricing' %}{% assign benefit_3_parts = section.settings.benefit_3 | split: 'early-member pricing' %}{{ benefit_3_parts.first | escape }}<strong>early-member pricing</strong>{{ benefit_3_parts.last | escape }}{% else %}{{ section.settings.benefit_3 | escape }}{% endif %}</li><li>{{ section.settings.benefit_4 | escape }}</li>
       </ul>
-      {% form 'customer', id: 'FlowlinesPopupSignup', data-shopify-captcha: 'true' %}
+      {% form 'customer', id: 'FlowlinesPopupSignup' %}
         <input type="hidden" name="contact[tags]" value="newsletter,flowlines-early-access">
         <div class="fl-signup__fields">
           <label class="visually-hidden" for="FlowlinesPopupEmail-{{ section.id }}">Email address</label>
