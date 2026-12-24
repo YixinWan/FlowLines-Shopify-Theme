@@ -63,8 +63,19 @@
   const dialog = document.getElementById('FlowlinesWaitlistDialog-{{ section.id }}');
   if (!dialog || dialog.dataset.ready) return;
   dialog.dataset.ready = '1';
+  const shade = document.createElement('div');
+  shade.hidden = true;
+  shade.style.cssText = 'position:fixed;inset:0;background:#17120fcc;backdrop-filter:blur(5px);z-index:10000';
+  dialog.style.cssText = 'position:fixed;inset:0;margin:auto;z-index:10001;background:var(--fl-ink,#514b46)';
+  shade.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => { shade.hidden = true; });
+  dialog.addEventListener('keydown', event => { if (event.key === 'Escape') dialog.close(); });
   const open = () => {
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      document.body.append(shade, dialog);
+      shade.hidden = false;
+      dialog.show();
+    }
     const result = dialog.querySelector('[role="alert"], [role="status"]');
     if (result) { result.tabIndex = -1; result.focus(); }
     else dialog.querySelector('input[type=email]')?.focus();
