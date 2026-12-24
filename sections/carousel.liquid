@@ -25,6 +25,7 @@
   data-testid="carousel-section"
 >
   {% content_for 'block', type: 'group', id: 'static-header' %}
+  {% if section.settings.show_sample_disclaimer %}<p class="fl-testers-sample-note">Illustrative sample comments — not actual tester quotes.</p>{% endif %}
 
   {% content_for 'block', type: '_carousel-content', id: 'static-carousel-content', closest.product: null %}
 </div>
@@ -92,11 +93,28 @@
 {
   "name": "t:names.carousel",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "settings": [
-    {"type":"checkbox","id":"auto_scroll","label":"Automatically advance slides","default":false},
-    {"type":"range","id":"continuous_speed","label":"Scroll speed (px per second)","min":20,"max":80,"step":5,"unit":"px","default":35},
+    {
+      "type": "checkbox",
+      "id": "auto_scroll",
+      "label": "Automatically advance slides",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "continuous_speed",
+      "label": "Scroll speed (px per second)",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 35
+    },
     {
       "type": "range",
       "id": "columns",
@@ -230,6 +248,70 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sample_disclaimer",
+      "label": "Show sample comment disclaimer",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Section heading — desktop (px)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Section heading — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_desktop",
+      "label": "Review text — desktop (px)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_mobile",
+      "label": "Review text — mobile (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Top and bottom space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Top and bottom space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
     }
   ],
   "presets": [
@@ -289,7 +371,9 @@
               }
             }
           },
-          "block_order": ["heading"]
+          "block_order": [
+            "heading"
+          ]
         },
         "static-carousel-content": {
           "type": "_carousel-content",
@@ -332,7 +416,11 @@
                   }
                 }
               },
-              "block_order": ["image_1", "heading_1", "text_1"]
+              "block_order": [
+                "image_1",
+                "heading_1",
+                "text_1"
+              ]
             },
             "card_2": {
               "type": "_card",
@@ -358,7 +446,11 @@
                   }
                 }
               },
-              "block_order": ["image_2", "heading_2", "text_2"]
+              "block_order": [
+                "image_2",
+                "heading_2",
+                "text_2"
+              ]
             },
             "card_3": {
               "type": "_card",
@@ -384,7 +476,11 @@
                   }
                 }
               },
-              "block_order": ["image_3", "heading_3", "text_3"]
+              "block_order": [
+                "image_3",
+                "heading_3",
+                "text_3"
+              ]
             },
             "card_4": {
               "type": "_card",
@@ -410,13 +506,34 @@
                   }
                 }
               },
-              "block_order": ["image_4", "heading_4", "text_4"]
+              "block_order": [
+                "image_4",
+                "heading_4",
+                "text_4"
+              ]
             }
           },
-          "block_order": ["card_1", "card_2", "card_3", "card_4"]
+          "block_order": [
+            "card_1",
+            "card_2",
+            "card_3",
+            "card_4"
+          ]
         }
       }
     }
   ]
 }
 {% endschema %}
+
+<style>#shopify-section-{{ section.id }} h2{font-family:var(--font-heading--family,Arial,sans-serif);font-size:clamp(38px,4.7vw,68px);font-weight:700;line-height:1.06;letter-spacing:-.055em;color:#4b2419}@media(max-width:749px){#shopify-section-{{ section.id }} h2{font-size:clamp(35px,9vw,48px)}}</style>
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .section-carousel h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .section-carousel .flow-marquee-track .text-block.rte{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}#shopify-section-{{ section.id }} .section-carousel .flow-marquee-track .text-block.rte p{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .section-carousel h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .section-carousel .flow-marquee-track .text-block.rte{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}#shopify-section-{{ section.id }} .section-carousel .flow-marquee-track .text-block.rte p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .section-carousel{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .section-carousel{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_mobile | default: 32 }}px!important}}
+</style>
+
+<style>
+#shopify-section-{{ section.id }} .fl-testers-sample-note{text-align:center;margin:0 auto 14px;padding:0 16px;color:#8d7468;font-size:12px;line-height:1.35}
+#shopify-section-{{ section.id }} .flow-marquee-track .text-block.rte{text-align:center;font-style:italic;line-height:1.4}
+</style>

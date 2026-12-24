@@ -1,73 +1,371 @@
-<section class="flow-use-cases" aria-labelledby="flow-use-cases-title-{{ section.id }}">
+<section class="flow-use-cases" id="flow-values-{{ section.id }}" aria-labelledby="flow-values-title-{{ section.id }}">
   <div class="flow-use-cases__inner">
     <header class="flow-use-cases__intro">
-      <h2 id="flow-use-cases-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <h2 id="flow-values-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
       <p>{{ section.settings.subtitle | escape }}</p>
     </header>
-    <div class="flow-use-cases__grid" role="list">
-      {% for block in section.blocks %}
-        <article class="flow-use-cases__card" role="listitem" {{ block.shopify_attributes }}>
-          <div class="flow-use-cases__media">
-            {% if block.settings.image != blank %}
-              {{ block.settings.image | image_url: width: 900 | image_tag: widths: '320, 480, 640, 900', sizes: '(min-width: 1100px) 24vw, (min-width: 700px) 45vw, 90vw', alt: block.settings.image_alt, loading: 'lazy' }}
-            {% else %}
-              {{ 'image' | placeholder_svg_tag: 'flow-use-cases__placeholder' }}
-            {% endif %}
-          </div>
-          <div class="flow-use-cases__copy">
-            <h3>{{ block.settings.heading | escape }}</h3>
-            <p>{{ block.settings.description | escape }}</p>
-          </div>
-        </article>
-      {% endfor %}
+    <div class="flow-use-cases__layout">
+      <div class="flow-use-cases__projector">
+        <div class="flow-use-cases__projector-stage">
+          <img class="flow-use-cases__body" src="{{ 'flowlines-projector-new-front.png' | file_img_url: '1100x' }}" width="1638" height="2048" alt="Flowlines One drawing projector" loading="lazy">
+          <div class="flow-use-cases__beam" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="flow-use-cases__list" role="list">
+        {% for block in section.blocks %}
+          <article class="flow-use-cases__card is-lit" role="listitem" {{ block.shopify_attributes }}>
+            <div class="flow-use-cases__media">
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 700 | image_tag: widths: '300, 500, 700', sizes: '(min-width: 900px) 240px, 34vw', alt: block.settings.image_alt, loading: 'lazy' }}
+              {% else %}{{ 'image' | placeholder_svg_tag: 'flow-use-cases__placeholder' }}{% endif %}
+            </div>
+            <div class="flow-use-cases__copy"><h3>{{ block.settings.heading | escape }}</h3><p>{{ block.settings.description | escape }}</p></div>
+          </article>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>
 <style>
-.flow-use-cases{background:#fffcf7;color:#542318;padding:72px 24px 82px}
-.flow-use-cases__inner{max-width:1480px;margin:0 auto}
-.flow-use-cases__intro{text-align:center;margin:0 auto 48px}
-.flow-use-cases__intro h2{font-family:var(--font-heading--family,inherit);font-size:clamp(38px,4.65vw,66px);font-weight:500;line-height:1.08;letter-spacing:-.055em;color:#542318;margin:0 auto 12px;text-wrap:balance}
-.flow-use-cases__intro p{font-size:clamp(18px,1.7vw,24px);line-height:1.35;color:#755a51;margin:0}
-.flow-use-cases__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
-.flow-use-cases__card{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(12px,1.3vw,20px);min-width:0}
-.flow-use-cases__media{width:100%;aspect-ratio:.708;overflow:hidden;background:#eee7df;border-radius:44% 56% 57% 43% / 48% 39% 61% 52%;transition:border-radius 650ms cubic-bezier(.22,.68,.2,1),transform 650ms cubic-bezier(.22,.68,.2,1);will-change:border-radius,transform}
-.flow-use-cases__card:nth-child(2) .flow-use-cases__media{border-radius:57% 43% 49% 51% / 40% 55% 45% 60%}
-.flow-use-cases__card:nth-child(3) .flow-use-cases__media{border-radius:42% 58% 44% 56% / 58% 42% 59% 41%}
-.flow-use-cases__card:nth-child(4) .flow-use-cases__media{border-radius:54% 46% 59% 41% / 53% 40% 60% 47%}
-.flow-use-cases__media img,.flow-use-cases__placeholder{width:100%;height:100%;object-fit:cover;display:block;transition:transform 500ms cubic-bezier(.22,.68,.2,1)}
-.flow-use-cases__copy{text-align:left;min-width:0}
-.flow-use-cases__copy h3{font-size:clamp(18px,1.45vw,22px);line-height:1.14;letter-spacing:-.035em;margin:0 0 12px;color:#542318;text-wrap:balance}
-.flow-use-cases__copy p{font-size:clamp(13px,1.04vw,16px);line-height:1.42;color:#755a51;margin:0;text-wrap:pretty}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-.flow-use-cases__card:hover .flow-use-cases__media{border-radius:51% 49% 50% 50% / 43% 56% 44% 57%;transform:translateY(-4px)}
-.flow-use-cases__card:nth-child(2):hover .flow-use-cases__media{border-radius:48% 52% 56% 44% / 52% 44% 56% 48%}
-.flow-use-cases__card:nth-child(3):hover .flow-use-cases__media{border-radius:49% 51% 53% 47% / 49% 57% 43% 51%}
-.flow-use-cases__card:nth-child(4):hover .flow-use-cases__media{border-radius:47% 53% 48% 52% / 46% 54% 46% 54%}
-.flow-use-cases__card:hover .flow-use-cases__media img{transform:scale(1.06)}
-}
-@media(max-width:1099px){.flow-use-cases__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}.flow-use-cases__card{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:699px){.flow-use-cases{padding:54px 18px 64px}.flow-use-cases__intro{margin-bottom:32px}.flow-use-cases__intro h2{font-size:clamp(32px,8vw,42px)}.flow-use-cases__intro p{font-size:17px}.flow-use-cases__grid{grid-template-columns:1fr;gap:32px}.flow-use-cases__card{grid-template-columns:minmax(0,1fr);gap:16px}.flow-use-cases__copy h3{font-size:20px}.flow-use-cases__copy p{font-size:14px}}
-@keyframes flow-values-reveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:699px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.flow-use-cases__card{animation:flow-values-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 75%}}}
-@media(prefers-reduced-motion:reduce){.flow-use-cases__media,.flow-use-cases__media img,.flow-use-cases__placeholder,.flow-use-cases__card{transition:none!important;animation:none!important}}
+.flow-use-cases{background:#fffcf7;color:#542318;padding:80px 24px 100px;overflow:clip}
+.flow-use-cases__inner{max-width:1400px;margin:auto}
+.flow-use-cases__intro{text-align:center;margin:0 auto 65px}
+.flow-use-cases__intro h2{font-family:var(--font-heading--family,inherit);font-size:clamp(38px,4.65vw,66px);font-weight:500;line-height:1.08;letter-spacing:-.055em;margin:0 0 16px;text-wrap:balance}
+.flow-use-cases__intro p{display:inline-block;font-size:clamp(22px,2.35vw,34px);font-weight:750;line-height:1.24;color:#a65335;margin:0;text-wrap:balance}
+.flow-use-cases__layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(30px,5vw,90px);align-items:start;position:relative}
+.flow-use-cases__projector{position:sticky;top:12vh;height:76vh;min-height:520px;display:grid;place-items:center}
+.flow-use-cases__projector-stage{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.flow-use-cases__projector img{position:absolute;z-index:2;width:min(100%,480px);max-height:76%;object-fit:contain;filter:drop-shadow(0 24px 30px #503f3129)}
+.flow-use-cases__projector .flow-use-cases__body{clip-path:inset(31% 0 0 0)}
+.flow-use-cases__projector .flow-use-cases__head{clip-path:inset(0 0 67% 0);transform-origin:53% 31%;transform:rotate(calc(var(--flow-step,0) * 2deg));transition:transform .55s ease}
+.flow-use-cases__beam{position:absolute;z-index:3;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;transition:opacity .4s}
+.flow-use-cases.is-scanning .flow-use-cases__beam{opacity:1}
+.flow-use-cases__list{display:grid;gap:24px}
+.flow-use-cases__card{min-height:210px;display:grid;grid-template-columns:minmax(155px,38%) minmax(0,1fr);gap:25px;align-items:center;padding:17px;border:1px solid #eaded2;border-radius:24px;background:#fff;box-shadow:0 12px 30px #693b1b0b;opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease,box-shadow .6s ease}
+
+
+.flow-use-cases__media{aspect-ratio:1.14;overflow:hidden;border-radius:16px;background:#eee7df}
+.flow-use-cases__media img,.flow-use-cases__placeholder{display:block;width:100%;height:100%;object-fit:cover}
+.flow-use-cases__copy h3{font-size:clamp(20px,2vw,28px);line-height:1.13;letter-spacing:-.035em;margin:0 0 12px}
+.flow-use-cases__copy p{font-size:clamp(15px,1.2vw,18px);line-height:1.48;color:#755a51;margin:0}
+@media(max-width:850px){.flow-use-cases{padding:64px 18px}.flow-use-cases__intro{margin-bottom:36px}.flow-use-cases__layout{grid-template-columns:1fr;gap:20px}.flow-use-cases__projector{position:relative;top:auto;height:320px;min-height:0}.flow-use-cases__projector img{max-height:100%;width:min(75%,360px)}.flow-use-cases__beam{display:none}.flow-use-cases__card{min-height:150px;grid-template-columns:36% 1fr;gap:16px;padding:12px}.flow-use-cases__copy h3{font-size:20px}.flow-use-cases__copy p{font-size:14px}}
+@media(max-width:480px){.flow-use-cases__intro h2{font-size:32px}.flow-use-cases__intro p{font-size:22px}.flow-use-cases__card{grid-template-columns:34% 1fr}.flow-use-cases__copy h3{font-size:18px}.flow-use-cases__copy p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.flow-use-cases__card{opacity:1;transform:none;transition:none}.flow-use-cases__projector .flow-use-cases__head{transform:none;transition:none}.flow-use-cases.is-scanning .flow-use-cases__card{opacity:1;transform:none}.flow-use-cases__beam{display:none}}
 </style>
+<script>
+(()=>{const root=document.getElementById('flow-values-{{ section.id }}');if(!root||root.dataset.valuesReady)return;root.dataset.valuesReady='1';
+const stage=root.querySelector('.flow-use-cases__projector-stage');
+const image=root.querySelector('.flow-use-cases__body');
+const list=root.querySelector('.flow-use-cases__list');
+const cards=[...root.querySelectorAll('.flow-use-cases__card')];
+if(!stage||!image||!list||!cards.length)return;
+function alignBeam(){
+  const imageBox=image.getBoundingClientRect(),stageBox=stage.getBoundingClientRect(),listBox=list.getBoundingClientRect();
+  const ratio=(image.naturalWidth||1638)/(image.naturalHeight||2048);
+  const drawnWidth=Math.min(imageBox.width,imageBox.height*ratio);
+  const drawnHeight=drawnWidth/ratio;
+  const drawnLeft=imageBox.left+(imageBox.width-drawnWidth)/2;
+  const drawnTop=imageBox.top+(imageBox.height-drawnHeight)/2;
+  const lensX=drawnLeft-stageBox.left+drawnWidth*({{ section.settings.beam_lens_x | default: 75 }}/100);
+  const lensY=drawnTop-stageBox.top+drawnHeight*({{ section.settings.beam_lens_y | default: 20 }}/100);
+  stage.style.setProperty('--flow-lens-x',lensX+'px');
+  stage.style.setProperty('--flow-lens-y',lensY+'px');
+  stage.style.setProperty('--flow-beam-width',Math.max(0,listBox.right-(stageBox.left+lensX)+20)+'px');
+}
+alignBeam();
+if(!image.complete)image.addEventListener('load',alignBeam,{once:true});
+window.addEventListener('resize',alignBeam,{passive:true});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const onResize=typeof ResizeObserver==='function'?new ResizeObserver(alignBeam):null;
+onResize?.observe(stage);onResize?.observe(list);
+let observer;
+if('IntersectionObserver' in window && !reduce.matches){
+ observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   observer.unobserve(entry.target);
+   entry.target.classList.add('fv-enter');
+  }
+ },{threshold:0,rootMargin:'0px 0px -6% 0px'});
+ cards.forEach(card=>observer.observe(card));
+}
+function cleanup(event){
+ if(!event.target.contains(root))return;
+ observer?.disconnect();onResize?.disconnect();
+ window.removeEventListener('resize',alignBeam);
+ document.removeEventListener('shopify:section:unload',cleanup);
+}
+document.addEventListener('shopify:section:unload',cleanup);
+})();
+</script>
 {% schema %}
 {
   "name": "Flowlines use cases",
   "settings": [
-    {"type":"text","id":"heading","label":"Heading","default":"What You Can Do with Flowlines One"},
-    {"type":"text","id":"subtitle","label":"Subtitle","default":"Easy to start. Fun to explore. Meaningful to keep."}
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What You Can Do with Flowlines One"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Easy to start. Fun to explore. Meaningful to keep."
+    },
+    {
+      "type": "header",
+      "content": "Typography and spacing"
+    },
+    {
+      "type": "range",
+      "id": "flow_title_desktop",
+      "label": "Section heading — desktop (px)",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "flow_title_mobile",
+      "label": "Section heading — mobile (px)",
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_desktop",
+      "label": "Subtitle — desktop (px)",
+      "min": 16,
+      "max": 36,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_subtitle_mobile",
+      "label": "Subtitle — mobile (px)",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_card_desktop",
+      "label": "Card headings — desktop (px)",
+      "min": 18,
+      "max": 44,
+      "step": 1,
+      "default": 27
+    },
+    {
+      "type": "range",
+      "id": "flow_card_mobile",
+      "label": "Card headings — mobile (px)",
+      "min": 16,
+      "max": 34,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_desktop",
+      "label": "Card descriptions — desktop (px)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "flow_caption_mobile",
+      "label": "Card descriptions — mobile (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_desktop",
+      "label": "Top space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_bottom_desktop",
+      "label": "Bottom space — desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_mobile",
+      "label": "Top space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "flow_pad_bottom_mobile",
+      "label": "Bottom space — mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Projection light alignment"
+    },
+    {
+      "type": "range",
+      "id": "beam_lens_x",
+      "label": "Lens position — left to right (%)",
+      "min": 50,
+      "max": 90,
+      "step": 1,
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "beam_lens_y",
+      "label": "Lens position — top to bottom (%)",
+      "min": 10,
+      "max": 45,
+      "step": 1,
+      "default": 20
+    }
   ],
   "blocks": [
-    {"type":"use_case","name":"Use case","settings":[
-      {"type":"image_picker","id":"image","label":"Image"},
-      {"type":"text","id":"image_alt","label":"Image description"},
-      {"type":"text","id":"heading","label":"Card heading"},
-      {"type":"textarea","id":"description","label":"Description"}
-    ]}
+    {
+      "type": "use_case",
+      "name": "Use case",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image description"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Card heading"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
   ],
-  "max_blocks":4,
-  "presets":[{"name":"Flowlines use cases","blocks":[{"type":"use_case"},{"type":"use_case"},{"type":"use_case"},{"type":"use_case"}]}]
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Flowlines use cases",
+      "blocks": [
+        {
+          "type": "use_case"
+        },
+        {
+          "type": "use_case"
+        },
+        {
+          "type": "use_case"
+        },
+        {
+          "type": "use_case"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}
+
+<style>@media(min-width:851px){.flow-use-cases__beam{z-index:1}.flow-use-cases__card{position:relative;z-index:2}.flow-use-cases__projector{z-index:3}}@media(max-width:850px){.flow-use-cases__card{opacity:1!important;visibility:visible!important;transform:none!important}}</style>
+<style>
+.flow-use-cases__projector .flow-use-cases__body{clip-path:none;position:relative;width:min(100%,480px);max-height:76%;transform:none}
+.flow-use-cases__beam{display:block;position:absolute;z-index:1;left:31%;right:0;top:0;bottom:0;width:auto;height:auto;opacity:1!important;pointer-events:none;clip-path:polygon(0 31%,100% 0,100% 100%);background:radial-gradient(ellipse at 65% 50%,rgba(255,232,169,.19),transparent 75%),linear-gradient(90deg,rgba(246,197,105,.13),rgba(251,220,155,.22) 60%,rgba(252,226,177,.10));filter:blur(9px)}
+.flow-use-cases__projector{z-index:3}.flow-use-cases__card{position:relative;z-index:2}
+
+
+
+@media(max-width:850px){.flow-use-cases__beam{display:none}.flow-use-cases__card{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.flow-use-cases__card{opacity:1;transform:none}}
+</style>
+<style>
+@media(min-width:750px){#shopify-section-{{ section.id }} .flow-use-cases h2{font-size:{{ section.settings.flow_title_desktop | default: 64 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__intro p{font-size:{{ section.settings.flow_subtitle_desktop | default: 22 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy h3{font-size:{{ section.settings.flow_card_desktop | default: 27 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy p{font-size:{{ section.settings.flow_caption_desktop | default: 17 }}px!important}}
+@media(max-width:749px){#shopify-section-{{ section.id }} .flow-use-cases h2{font-size:{{ section.settings.flow_title_mobile | default: 36 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__intro p{font-size:{{ section.settings.flow_subtitle_mobile | default: 17 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy h3{font-size:{{ section.settings.flow_card_mobile | default: 22 }}px!important}#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__copy p{font-size:{{ section.settings.flow_caption_mobile | default: 15 }}px!important}}
+@media(min-width:750px){#shopify-section-{{ section.id }} .flow-use-cases{padding-top:{{ section.settings.flow_pad_desktop | default: 40 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_desktop | default: 40 }}px!important}}@media(max-width:749px){#shopify-section-{{ section.id }} .flow-use-cases{padding-top:{{ section.settings.flow_pad_mobile | default: 32 }}px!important;padding-bottom:{{ section.settings.flow_pad_bottom_mobile | default: 32 }}px!important}}
+</style>
+
+<style>
+@media(min-width:851px){
+#flow-values-{{ section.id }} .flow-use-cases__projector-stage{overflow:visible}
+#flow-values-{{ section.id }} .flow-use-cases__projector .flow-use-cases__body{clip-path:none!important}
+#flow-values-{{ section.id }} .flow-use-cases__beam{display:block;position:absolute;inset:auto;left:var(--flow-lens-x,55%);top:var(--flow-lens-y,35%);width:var(--flow-beam-width,900px);height:min(80vh,700px);transform:translateY(-50%);opacity:1;z-index:1;pointer-events:none;clip-path:polygon(0 50%,100% 0,100% 100%);background:radial-gradient(ellipse 105% 68% at 8% 50%,rgba(255,232,172,.35),rgba(255,226,157,.14) 55%,rgba(255,229,174,.04) 82%,transparent 100%),linear-gradient(90deg,rgba(255,238,191,.23),rgba(255,236,183,.06));filter:blur(5px)}
+#flow-values-{{ section.id }} .flow-use-cases__card{position:relative;z-index:2}
+
+
+}
+@media(max-width:850px){#flow-values-{{ section.id }} .flow-use-cases__projector .flow-use-cases__body{clip-path:none!important}#flow-values-{{ section.id }} .flow-use-cases__card{opacity:1!important;visibility:visible!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){#flow-values-{{ section.id }} .flow-use-cases__card{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important}}
+</style>
+
+<style>
+@media(min-width:851px){
+#flow-values-{{ section.id }} .flow-use-cases__layout{isolation:isolate}
+#flow-values-{{ section.id }} .flow-use-cases__projector{z-index:0}
+#flow-values-{{ section.id }} .flow-use-cases__list{position:relative;z-index:2}
+#flow-values-{{ section.id }} .flow-use-cases__beam{z-index:1;left:var(--flow-lens-x,75%);top:var(--flow-lens-y,20%)}
+}
+</style>
+
+<style>#flow-values-{{ section.id }} .flow-use-cases__card{border:0}</style>
+
+<style>
+#flow-values-{{ section.id }} .flow-use-cases__card{visibility:visible;opacity:1;transform:none;box-shadow:0 10px 32px #6943240d}
+@media(min-width:851px) and (prefers-reduced-motion:no-preference){
+#flow-values-{{ section.id }} .fv-enter .flow-use-cases__media{animation:fvPicture .68s cubic-bezier(.2,.7,.24,1)}
+#flow-values-{{ section.id }} .fv-enter .flow-use-cases__copy{animation:fvWords .6s .09s cubic-bezier(.2,.7,.24,1) backwards}
+#flow-values-{{ section.id }} .fv-enter::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;background:linear-gradient(105deg,#ffdfa35c,transparent 78%);animation:fvGlow .84s ease-out}
+}
+@keyframes fvPicture{from{opacity:.68;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fvWords{from{opacity:.8;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes fvGlow{0%,100%{opacity:0}35%{opacity:1}}
+</style>
+
+<style media="(max-width: 749px)">
+@media screen and (max-width:749px){
+#shopify-section-{{ section.id }} .flow-use-cases{padding-inline:16px}
+#shopify-section-{{ section.id }} .flow-use-cases__intro{margin-bottom:14px}
+#shopify-section-{{ section.id }} .flow-use-cases__layout{grid-template-columns:minmax(0,1fr);gap:12px}
+#shopify-section-{{ section.id }} .flow-use-cases__projector{height:clamp(166px,49vw,230px);min-height:0}
+#shopify-section-{{ section.id }} .flow-use-cases__projector img{height:100%;width:auto;max-width:100%;object-fit:contain}
+#shopify-section-{{ section.id }} .flow-use-cases__list{gap:14px}
+#shopify-section-{{ section.id }} .flow-use-cases .flow-use-cases__card{grid-template-columns:34% minmax(0,1fr);min-height:0;gap:13px;padding:12px;border-radius:18px;opacity:1!important;visibility:visible!important;box-shadow:0 5px 18px #6037200c}
+#shopify-section-{{ section.id }} .flow-use-cases__media{aspect-ratio:4/5;border-radius:12px}
+#shopify-section-{{ section.id }} .flow-use-cases__copy h3{margin-bottom:6px;line-height:1.14;overflow-wrap:anywhere}
+#shopify-section-{{ section.id }} .flow-use-cases__copy p{line-height:1.4}
+#shopify-section-{{ section.id }} h2{white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.1!important;max-width:100%;letter-spacing:-.04em!important}
+#shopify-section-{{ section.id }} p{overflow-wrap:anywhere;text-wrap:pretty}
+}
+</style>
