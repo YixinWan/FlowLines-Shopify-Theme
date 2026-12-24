@@ -38,3 +38,17 @@
 .fl-signup h2{max-width:none;font-size:clamp(25px,2.45vw,36px);white-space:nowrap}
 @media(max-width:800px){.fl-signup h2{font-size:clamp(18px,5.2vw,27px)}}
 </style>
+
+<script>
+(() => {
+  const tags = document.querySelector('#FlowlinesEarlySignup input[name="contact[tags]"]');
+  if (!tags) return;
+  const original = tags.defaultValue;
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.hash !== '#waitlist' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    tags.value = original + (link.matches('.fl-pains__cta') ? ',signup-try-flowlines-one' : '');
+  }, true);
+  window.addEventListener('pageshow', () => { tags.value = original; });
+})();
+</script>
