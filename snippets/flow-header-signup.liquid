@@ -1,6 +1,6 @@
 {% comment %} Compact early-access signup in the persistent header; shares Shopify customer list with the homepage form. {% endcomment %}
 <div class="flow-header-signup">
-  {% form 'customer', id: 'FlowlinesHeaderSignup', data-shopify-captcha: 'true' %}
+  {% form 'customer', id: 'FlowlinesHeaderSignup' %}
     <input type="hidden" name="contact[tags]" value="newsletter,flowlines-early-access,signup-header">
     <div class="flow-header-signup__fields">
       <label class="visually-hidden" for="FlowlinesHeaderEmail">Email address</label>
@@ -142,20 +142,16 @@
         if (pending) { event.preventDefault(); return; }
         joining();
       }, true);
-      // Shopify may finish verification by calling submit() directly.
-      const nativeSubmit = form.submit.bind(form);
-      function tryAsync() {
+      handlers.set(form, () => {
         if (pending) return true;
         if (nativeRetry || !form.checkValidity()) return false;
-        const data = new FormData(form);
-        if (!data.get('h-captcha-response') && !data.get('g-recaptcha-response')) return false;
-        send(data);
+        // If protection is re-enabled in Preferences, defer to Shopify.
+        if (form.querySelector('[name="h-captcha-response"], [name="g-recaptcha-response"]')) return false;
+        send(new FormData(form));
         return true;
-      }
-      form.submit = function () { if (!tryAsync()) nativeSubmit(); };
-      handlers.set(form, tryAsync);
+      });
     }
-    // Let Shopify handle verification first. Keep normal navigation as fallback.
+    // Respect native validation and any existing Shopify submit handlers.
     window.addEventListener('submit', event => {
       if (!event.defaultPrevented && handlers.get(event.target)?.()) event.preventDefault();
     });
