@@ -196,8 +196,8 @@
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32,
-        "beam_lens_x": 75,
-        "beam_lens_y": 20
+        "projector_image": "shopify://shop_images/2.png", "beam_lens_x": 51,
+        "beam_lens_y": 15
       }
     },
     "flow_creation_pains": {

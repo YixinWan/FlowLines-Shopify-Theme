@@ -7,7 +7,7 @@
     <div class="flow-use-cases__layout">
       <div class="flow-use-cases__projector">
         <div class="flow-use-cases__projector-stage">
-          <img class="flow-use-cases__body" src="{{ 'flowlines-projector-new-front.png' | file_img_url: '1100x' }}" width="1638" height="2048" alt="Flowlines One drawing projector" loading="lazy">
+          {% if section.settings.projector_image != blank %}{{ section.settings.projector_image | image_url: width: 1100 | image_tag: class: 'flow-use-cases__body', loading: 'lazy', alt: 'Flowlines One drawing projector' }}{% else %}<img class="flow-use-cases__body" src="{{ 'flowlines-projector-new-front.png' | file_img_url: '1100x' }}" width="1638" height="2048" alt="Flowlines One drawing projector" loading="lazy">{% endif %}
           <div class="flow-use-cases__beam" aria-hidden="true"></div>
         </div>
       </div>
@@ -101,7 +101,7 @@ document.addEventListener('shopify:section:unload',cleanup);
 {% schema %}
 {
   "name": "Flowlines use cases",
-  "settings": [
+  "settings": [{"type":"image_picker","id":"projector_image","label":"Projector image"},
     {
       "type": "text",
       "id": "heading",
