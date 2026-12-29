@@ -196,8 +196,8 @@
         "flow_pad_bottom_desktop": 40,
         "flow_pad_mobile": 32,
         "flow_pad_bottom_mobile": 32,
-        "projector_image": "shopify://shop_images/2.png", "beam_lens_x": 51,
-        "beam_lens_y": 15
+        "beam_lens_x": 75,
+        "beam_lens_y": 20
       }
     },
     "flow_creation_pains": {
@@ -321,6 +321,7 @@
       "settings": {
         "heading": "Easily fit it to your surface.",
         "intro": "Adjust the projection to your surface in seconds, then explore more ways to create.",
+        "main_image": "shopify://shop_images/3.png",
         "main_alt": "Adjusting a flower projection from a tablet onto paper",
         "feature_1": "Resize in seconds",
         "feature_2": "Match your canvas ratio",
