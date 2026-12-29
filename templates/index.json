@@ -13,7 +13,7 @@
       "type": "flow-hero-slideshow",
       "name": "Flowlines hero",
       "settings": {
-        "image_1": "shopify://shop_images/flowlines-creative-session.jpg",
+        "image_1": "shopify://shop_images/P1180417_Ohuhu_02.jpg",
         "title_1": "Find your flow.\nPaint your masterpiece.",
         "text_1": "An intelligent drawing assistant that helps beginners create original artwork on paper.",
         "flow_height_desktop": 800,
@@ -39,7 +39,13 @@
         "presale_claim": "",
         "show_presale_claim": false,
         "duration": 20,
-        "accessibility_label": "Flowlines brand and verified trust information"
+        "accessibility_label": "Flowlines brand and verified trust information",
+        "flow_text_desktop": 14,
+        "flow_text_mobile": 14,
+        "flow_pad_desktop": 40,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_breakout_gallery": {
@@ -91,9 +97,17 @@
       "name": "tvc",
       "settings": {
         "display_mode": "video",
-        "video": "shopify://files/videos/flowlines-video-draft.mp4",
+        "video": "shopify://files/videos/Flowlines_One_V19_EN_4K_UHD.mp4",
         "heading": "Less Screen Time. More Me Time.",
-        "description": "See how Flowlines One brings a little more creativity into your everyday life."
+        "description": "See how Flowlines One brings a little more creativity into your everyday life.",
+        "flow_title_desktop": 64,
+        "flow_title_mobile": 36,
+        "flow_subtitle_desktop": 22,
+        "flow_subtitle_mobile": 17,
+        "flow_pad_desktop": 40,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_email_signup": {
@@ -169,7 +183,21 @@
       "name": "main values",
       "settings": {
         "heading": "What You Can Do with Flowlines One",
-        "subtitle": "Easy to start. Fun to explore. Meaningful to keep."
+        "subtitle": "Easy to start. Fun to explore. Meaningful to keep.",
+        "flow_title_desktop": 64,
+        "flow_title_mobile": 36,
+        "flow_subtitle_desktop": 22,
+        "flow_subtitle_mobile": 17,
+        "flow_card_desktop": 27,
+        "flow_card_mobile": 22,
+        "flow_caption_desktop": 17,
+        "flow_caption_mobile": 15,
+        "flow_pad_desktop": 40,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32,
+        "beam_lens_x": 75,
+        "beam_lens_y": 20
       }
     },
     "flow_creation_pains": {
@@ -243,7 +271,19 @@
         "copy_2": "Bring a few memories together in one piece.",
         "label_3": "Try a new style",
         "copy_3": "Turn your image into a look that matches your taste.",
-        "art_1": "shopify://shop_images/f1c3213898e2_a_clean_modern_product_style_poster_card_on_a_lig.png"
+        "art_1": "shopify://shop_images/f1c3213898e2_a_clean_modern_product_style_poster_card_on_a_lig.png",
+        "flow_title_desktop": 64,
+        "flow_title_mobile": 36,
+        "flow_subtitle_desktop": 22,
+        "flow_subtitle_mobile": 17,
+        "flow_card_desktop": 27,
+        "flow_card_mobile": 22,
+        "flow_caption_desktop": 17,
+        "flow_caption_mobile": 15,
+        "flow_pad_desktop": 40,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_process": {
@@ -262,7 +302,17 @@
         "label_3": "Pick the right marker",
         "copy_3": "Tap to match the tool in seconds.",
         "image_3": "shopify://shop_images/flowlines-app-draw-4-color-match.gif",
-        "image_alt_3": "Art markers and drawing paper ready for coloring"
+        "image_alt_3": "Art markers and drawing paper ready for coloring",
+        "flow_title_desktop": 64,
+        "flow_title_mobile": 36,
+        "flow_card_desktop": 27,
+        "flow_card_mobile": 22,
+        "flow_caption_desktop": 17,
+        "flow_caption_mobile": 15,
+        "flow_pad_desktop": 40,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32
       }
     },
     "flow_adjust": {
@@ -297,7 +347,18 @@
     "flow_starter_cards": {
       "type": "flow-start-cards",
       "name": "What you get",
-      "settings": {}
+      "settings": {
+        "flow_title_desktop": 64,
+        "flow_title_mobile": 36,
+        "flow_card_desktop": 27,
+        "flow_card_mobile": 22,
+        "flow_caption_desktop": 17,
+        "flow_caption_mobile": 15,
+        "flow_pad_desktop": 40,
+        "flow_pad_bottom_desktop": 40,
+        "flow_pad_mobile": 32,
+        "flow_pad_bottom_mobile": 32
+      }
     },
     "flow_email_signup_6hKxrx": {
       "type": "flow-email-signup",
@@ -1054,7 +1115,14 @@
         "icons_style": "chevron",
         "icons_shape": "circle",
         "padding-block-start": 24,
-        "padding-block-end": 44
+        "padding-block-end": 44,
+        "show_sample_disclaimer": false,
+        "flow_title_desktop": 64,
+        "flow_title_mobile": 36,
+        "flow_caption_desktop": 17,
+        "flow_caption_mobile": 15,
+        "flow_pad_desktop": 40,
+        "flow_pad_mobile": 32
       }
     },
     "flow_faq_compact": {
@@ -1113,7 +1181,16 @@
       "type": "flow-motion-reels",
       "disabled": true,
       "name": "Flowlines motion reels",
-      "settings": {}
+      "settings": {
+        "flow_title_desktop": 64,
+        "flow_title_mobile": 36,
+        "flow_subtitle_desktop": 22,
+        "flow_subtitle_mobile": 17,
+        "flow_card_desktop": 27,
+        "flow_card_mobile": 22,
+        "flow_pad_desktop": 40,
+        "flow_pad_mobile": 32
+      }
     }
   },
   "order": [
