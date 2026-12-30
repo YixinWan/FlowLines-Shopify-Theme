@@ -1,4 +1,17 @@
 <section class="flow-use-cases" id="flow-values-{{ section.id }}" aria-labelledby="flow-values-title-{{ section.id }}">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="flow-orange-{{ section.id }}" color-interpolation-filters="sRGB">
+        <!-- Map silver midtones to #FF8B39, retaining dark optics and specular highlights. -->
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0 .1 .22 .38 .52 .65 .78 .91 1 1 1"/>
+          <feFuncG type="table" tableValues="0 .1 .18 .215 .26 .315 .38 .45 .545098 .655 .87"/>
+          <feFuncB type="table" tableValues="0 .1 .16 .135 .108 .11 .135 .17 .223529 .385 .73"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
   <div class="flow-use-cases__inner">
     <header class="flow-use-cases__intro">
       <h2 id="flow-values-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
@@ -27,6 +40,7 @@
   </div>
 </section>
 <style>
+#flow-values-{{ section.id }} .flow-use-cases__projector img.flow-use-cases__body{filter:url("#flow-orange-{{ section.id }}") drop-shadow(0 24px 30px #503f3129)}
 .flow-use-cases{background:#fffcf7;color:#542318;padding:80px 24px 100px;overflow:clip}
 .flow-use-cases__inner{max-width:1400px;margin:auto}
 .flow-use-cases__intro{text-align:center;margin:0 auto 65px}
