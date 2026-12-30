@@ -365,6 +365,16 @@ document.addEventListener('shopify:section:unload',cleanup);
 @keyframes fvPicture{from{opacity:.68;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes fvWords{from{opacity:.8;transform:translateY(9px)}to{opacity:1;transform:none}}
 @keyframes fvGlow{0%,100%{opacity:0}35%{opacity:1}}
+@media (min-width:851px){
+  #flow-values-{{ section.id }} .flow-use-cases__projector{
+    min-height:0;
+    grid-template: minmax(0,1fr) / minmax(0,1fr);
+  }
+  #flow-values-{{ section.id }} .flow-use-cases__projector-stage{min-height:0;min-width:0}
+  #flow-values-{{ section.id }} .flow-use-cases__projector img.flow-use-cases__body{
+    position:absolute;inset:0;margin:auto;height:100%;max-height:100%;object-fit:contain;object-position:center;
+  }
+}
 </style>
 
 <style media="(max-width: 749px)">
